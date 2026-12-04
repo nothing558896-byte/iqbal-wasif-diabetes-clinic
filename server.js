@@ -1,0 +1,332 @@
+// Iqbal Wasif Diabetes Clinic — server
+// Node + Express + Postgres (Neon). All secrets come from environment variables only.
+require('dotenv').config?.() || null;
+const express = require('express');
+const path = require('path');
+const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
+const nodemailer = require('nodemailer');
+const { Pool } = require('pg');
+
+const app = express();
+app.use(express.json({ limit: '1mb' }));
+app.use(express.static(path.join(__dirname, 'public')));
+
+const PORT = process.env.PORT || 3000;
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'drwasifdiabetes@gmail.com').toLowerCase();
+const ADMIN_HASH = process.env.ADMIN_PASSWORD_HASH || '';
+const SESSION_SECRET = process.env.SESSION_SECRET || 'dev-secret-change-me';
+const DATABASE_URL = process.env.DATABASE_URL || '';
+
+if (!DATABASE_URL) console.warn('[warn] DATABASE_URL is not set — API will fail until it is set.');
+if (!ADMIN_HASH) console.warn('[warn] ADMIN_PASSWORD_HASH is not set — admin login is disabled until it is set. See README.');
+
+// ---- DB ----
+const pool = new Pool({ connectionString: DATABASE_URL || undefined, ssl: DATABASE_URL ? { rejectUnauthorized: false } : false });
+let dbReady = false;
+
+const DEFAULT_BLOCKS = {
+  jampur: [
+    [11, 21, '9:00 - 10:00 AM'], [22, 32, '10:00 - 11:00 AM'], [33, 43, '11:00 AM - 12:00 PM'],
+    [44, 54, '12:00 - 1:00 PM'], [55, 65, '1:00 - 2:00 PM'],
+  ],
+  dgkhan: [
+    [1, 12, '4:30 - 5:30 PM'], [13, 23, '5:00 - 6:00 PM'], [24, 34, '6:00 - 7:00 PM'],
+    [35, 46, '7:00 - 8:00 PM'], [47, 55, '8:00 - 9:00 PM'],
+  ],
+};
+const DAILY_TOTAL = { jampur: 60, dgkhan: 50 };
+
+async function initDb() {
+  await pool.query(`CREATE TABLE IF NOT EXISTS bookings(
+    id SERIAL PRIMARY KEY, clinic TEXT NOT NULL, token_no INT NOT NULL,
+    patient_name TEXT NOT NULL, phone TEXT NOT NULL, date TEXT NOT NULL,
+    time_text TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'booked',
+    source TEXT NOT NULL DEFAULT 'online', created_at TIMESTAMPTZ DEFAULT NOW(),
+    UNIQUE(clinic, date, token_no))`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS blocked_tokens(
+    clinic TEXT NOT NULL, date TEXT NOT NULL, token_no INT NOT NULL, PRIMARY KEY(clinic,date,token_no))`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS token_times(
+    clinic TEXT NOT NULL, date TEXT NOT NULL, token_no INT NOT NULL, time_text TEXT NOT NULL,
+    PRIMARY KEY(clinic,date,token_no))`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS time_blocks(
+    id SERIAL PRIMARY KEY, clinic TEXT NOT NULL, from_token INT NOT NULL, to_token INT NOT NULL,
+    time_text TEXT NOT NULL, UNIQUE(clinic, from_token, to_token))`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS settings(
+    key TEXT PRIMARY KEY, value TEXT NOT NULL)`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS otps(
+    email TEXT PRIMARY KEY, code_hash TEXT NOT NULL, expires_at TIMESTAMPTZ NOT NULL)`);
+  for (const clinic of ['jampur', 'dgkhan']) {
+    for (const [from, to, time] of DEFAULT_BLOCKS[clinic]) {
+      await pool.query(
+        'INSERT INTO time_blocks(clinic,from_token,to_token,time_text) VALUES($1,$2,$3,$4) ON CONFLICT DO NOTHING',
+        [clinic, from, to, time]);
+    }
+    await pool.query(
+      "INSERT INTO settings(key,value) VALUES($1,$2) ON CONFLICT DO NOTHING",
+      ['total_' + clinic, String(DAILY_TOTAL[clinic])]);
+  }
+  dbReady = true;
+  console.log('[ok] database ready');
+}
+initDb().catch(e => console.error('[db error]', e.message));
+
+// ---- helpers ----
+function normPhone(p) {
+  let s = String(p || '').replace(/[^0-9+]/g, '');
+  if (s.startsWith('+92')) s = '0' + s.slice(3);
+  else if (s.startsWith('92') && s.length >= 11) s = '0' + s.slice(2);
+  return s;
+}
+function isSunday(dateStr) { return new Date(dateStr + 'T12:00:00').getDay() === 0; }
+function sign(payload) {
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(body).digest('base64url');
+  return body + '.' + sig;
+}
+function verify(token) {
+  try {
+    const [body, sig] = String(token || '').split('.');
+    if (crypto.createHmac('sha256', SESSION_SECRET).update(body).digest('base64url') !== sig) return null;
+    const p = JSON.parse(Buffer.from(body, 'base64url').toString());
+    return p.exp > Date.now() ? p : null;
+  } catch { return null; }
+}
+function requireAdmin(req, res, next) {
+  const t = (req.headers.authorization || '').replace('Bearer ', '');
+  const s = verify(t);
+  if (!s || s.email !== ADMIN_EMAIL) return res.status(401).json({ error: 'unauthorized' });
+  req.admin = s; next();
+}
+async function timeFor(clinic, date, tokenNo) {
+  const custom = await pool.query(
+    'SELECT time_text FROM token_times WHERE clinic=$1 AND date=$2 AND token_no=$3', [clinic, date, tokenNo]);
+  if (custom.rows.length) return { time: custom.rows[0].time_text, admin: true };
+  const blk = await pool.query(
+    'SELECT time_text FROM time_blocks WHERE clinic=$1 AND $2 BETWEEN from_token AND to_token ORDER BY from_token LIMIT 1',
+    [clinic, tokenNo]);
+  if (blk.rows.length) return { time: blk.rows[0].time_text, admin: false };
+  const fb = DEFAULT_BLOCKS[clinic].find(([a, b]) => tokenNo >= a && tokenNo <= b);
+  return { time: fb ? fb[2] : '', admin: false };
+}
+async function nextToken(clinic, date) {
+  const totalRow = await pool.query("SELECT value FROM settings WHERE key=$1", ['total_' + clinic]);
+  const total = parseInt(totalRow.rows[0]?.value || DAILY_TOTAL[clinic], 10);
+  const booked = await pool.query(
+    'SELECT token_no FROM bookings WHERE clinic=$1 AND date=$2', [clinic, date]);
+  const blocked = await pool.query(
+    'SELECT token_no FROM blocked_tokens WHERE clinic=$1 AND date=$2', [clinic, date]);
+  const used = new Set([...booked.rows.map(r => r.token_no), ...blocked.rows.map(r => r.token_no)]);
+  let n = 11;
+  if (booked.rows.length) n = Math.max(...booked.rows.map(r => r.token_no)) + 1;
+  while (used.has(n) && n <= total) n++;
+  if (n > total) return { token: null, total };
+  return { token: n, total };
+}
+function mailer() {
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) return null;
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST, port: parseInt(process.env.SMTP_PORT || '587', 10),
+    secure: parseInt(process.env.SMTP_PORT || '587', 10) === 465,
+    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+  });
+}
+
+// ---- public API ----
+app.get('/api/health', (req, res) => res.json({ ok: true, db: dbReady }));
+app.get('/api/next-token', async (req, res) => {
+  try {
+    const { clinic, date } = req.query;
+    if (!['jampur', 'dgkhan'].includes(clinic)) return res.status(400).json({ error: 'bad clinic' });
+    if (isSunday(date)) return res.json({ sunday: true });
+    const n = await nextToken(clinic, date);
+    if (!n.token) return res.json({ token: null, total: n.total, full: true });
+    const t = await timeFor(clinic, date, n.token);
+    res.json({ token: n.token, time: t.time, total: n.total });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/book', async (req, res) => {
+  try {
+    const { name, phone, clinic, date } = req.body || {};
+    if (!name || !phone || !['jampur', 'dgkhan'].includes(clinic) || !date) return res.status(400).json({ error: 'missing fields' });
+    if (isSunday(date)) return res.status(400).json({ error: 'Sunday closed' });
+    const n = await nextToken(clinic, date);
+    if (!n.token) return res.status(400).json({ error: 'Tokens full for today' });
+    const t = await timeFor(clinic, date, n.token);
+    const r = await pool.query(
+      'INSERT INTO bookings(clinic,token_no,patient_name,phone,date,time_text,status,source) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *',
+      [clinic, n.token, String(name).trim(), normPhone(phone), date, t.time, 'booked', 'online']);
+    res.json({ booking: r.rows[0] });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/my-token', async (req, res) => {
+  try {
+    const phone = normPhone(req.body?.phone);
+    if (!phone) return res.status(400).json({ error: 'phone required' });
+    const r = await pool.query(
+      'SELECT * FROM bookings WHERE phone=$1 ORDER BY date DESC, token_no DESC LIMIT 10', [phone]);
+    res.json({ bookings: r.rows });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/time-blocks', async (req, res) => {
+  try {
+    const r = await pool.query('SELECT * FROM time_blocks ORDER BY clinic, from_token');
+    res.json({ blocks: r.rows });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ---- admin auth ----
+app.post('/api/admin/login', async (req, res) => {
+  const { email, password, remember } = req.body || {};
+  // A hash set via OTP reset (stored in settings) takes priority over the env hash.
+  let hash = ADMIN_HASH;
+  try {
+    const s = await pool.query("SELECT value FROM settings WHERE key='admin_password_hash'");
+    if (s.rows.length) hash = s.rows[0].value;
+  } catch { /* db not ready — fall back to env hash */ }
+  if (!hash) return res.status(503).json({ error: 'Admin password not set on server (ADMIN_PASSWORD_HASH). See README.' });
+  if (String(email || '').toLowerCase() !== ADMIN_EMAIL) return res.status(401).json({ error: 'Wrong Gmail or password' });
+  if (!bcrypt.compareSync(String(password || ''), hash)) return res.status(401).json({ error: 'Wrong Gmail or password' });
+  const days = remember ? 30 : 1;
+  res.json({ token: sign({ email: ADMIN_EMAIL, exp: Date.now() + days * 864e5 }) });
+});
+
+app.post('/api/admin/forgot', async (req, res) => {
+  try {
+    const m = mailer();
+    if (!m) return res.status(503).json({ error: 'OTP email is not configured (SMTP). Set SMTP_HOST/USER/PASS in Render env vars.' });
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    await pool.query(
+      'INSERT INTO otps(email,code_hash,expires_at) VALUES($1,$2,NOW()+INTERVAL \'10 minutes\') ON CONFLICT(email) DO UPDATE SET code_hash=$2, expires_at=NOW()+INTERVAL \'10 minutes\'',
+      [ADMIN_EMAIL, bcrypt.hashSync(code, 10)]);
+    await m.sendMail({
+      from: process.env.SMTP_FROM || process.env.SMTP_USER, to: ADMIN_EMAIL,
+      subject: 'Iqbal Wasif Diabetes Clinic — password reset OTP',
+      text: `Your password reset code is ${code}. It is valid for 10 minutes. Do not share it.`,
+    });
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/admin/reset-password', async (req, res) => {
+  try {
+    const { otp, newPassword } = req.body || {};
+    if (!newPassword || newPassword.length < 6) return res.status(400).json({ error: 'Password must be at least 6 characters' });
+    const r = await pool.query('SELECT * FROM otps WHERE email=$1 AND expires_at > NOW()', [ADMIN_EMAIL]);
+    if (!r.rows.length || !bcrypt.compareSync(String(otp || ''), r.rows[0].code_hash)) {
+      return res.status(400).json({ error: 'Wrong or expired OTP' });
+    }
+    // NOTE: the new hash is stored in the database and used from now on.
+    // Also update the in-memory hash so the current server accepts it immediately.
+    const hash = bcrypt.hashSync(newPassword, 10);
+    await pool.query("INSERT INTO settings(key,value) VALUES('admin_password_hash',$1) ON CONFLICT(key) DO UPDATE SET value=$1", [hash]);
+    await pool.query('DELETE FROM otps WHERE email=$1', [ADMIN_EMAIL]);
+    res.json({ ok: true, token: sign({ email: ADMIN_EMAIL, exp: Date.now() + 864e5 }) });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// ---- admin API ----
+app.get('/api/admin/register', requireAdmin, async (req, res) => {
+  try {
+    const { date, clinic } = req.query;
+    const b = await pool.query('SELECT * FROM bookings WHERE date=$1 AND ($2::text IS NULL OR clinic=$2) ORDER BY clinic, token_no', [date, clinic || null]);
+    const bl = await pool.query('SELECT token_no, clinic FROM blocked_tokens WHERE date=$1', [date]);
+    const totals = await pool.query("SELECT key, value FROM settings WHERE key LIKE 'total_%'");
+    const nextJ = await nextToken('jampur', date); const nextD = await nextToken('dgkhan', date);
+    const tJ = nextJ.token ? await timeFor('jampur', date, nextJ.token) : null;
+    const tD = nextD.token ? await timeFor('dgkhan', date, nextD.token) : null;
+    res.json({ bookings: b.rows, blocked: bl.rows, totals: Object.fromEntries(totals.rows.map(r => [r.key, r.value])),
+      next: { jampur: { token: nextJ.token, time: tJ?.time || '' }, dgkhan: { token: nextD.token, time: tD?.time || '' } } });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/admin/add', requireAdmin, async (req, res) => {
+  try {
+    const { name, phone, clinic, date, token } = req.body || {};
+    if (!name || !phone || !['jampur', 'dgkhan'].includes(clinic)) return res.status(400).json({ error: 'missing fields' });
+    let tokenNo = parseInt(token, 10);
+    if (!tokenNo) { const n = await nextToken(clinic, date); if (!n.token) return res.status(400).json({ error: 'Tokens full' }); tokenNo = n.token; }
+    const t = await timeFor(clinic, date, tokenNo);
+    const r = await pool.query(
+      'INSERT INTO bookings(clinic,token_no,patient_name,phone,date,time_text,status,source) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(clinic,date,token_no) DO UPDATE SET patient_name=$3, phone=$4 RETURNING *',
+      [clinic, tokenNo, String(name).trim(), normPhone(phone), date, t.time, 'booked', 'walkin']);
+    res.json({ booking: r.rows[0] });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/admin/status', requireAdmin, async (req, res) => {
+  try {
+    const { id, status } = req.body || {};
+    if (!['booked', 'pending', 'complete'].includes(status)) return res.status(400).json({ error: 'bad status' });
+    const r = await pool.query('UPDATE bookings SET status=$1 WHERE id=$2 RETURNING *', [status, id]);
+    res.json({ booking: r.rows[0] });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/admin/delete', requireAdmin, async (req, res) => {
+  try { await pool.query('DELETE FROM bookings WHERE id=$1', [req.body?.id]); res.json({ ok: true }); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/admin/block', requireAdmin, async (req, res) => {
+  try {
+    const { clinic, date, token, blocked } = req.body || {};
+    if (blocked) await pool.query('INSERT INTO blocked_tokens VALUES($1,$2,$3) ON CONFLICT DO NOTHING', [clinic, date, token]);
+    else await pool.query('DELETE FROM blocked_tokens WHERE clinic=$1 AND date=$2 AND token_no=$3', [clinic, date, token]);
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/admin/time', requireAdmin, async (req, res) => {
+  try {
+    const { clinic, date, token, time, reset } = req.body || {};
+    if (reset) await pool.query('DELETE FROM token_times WHERE clinic=$1 AND date=$2 AND token_no=$3', [clinic, date, token]);
+    else await pool.query(
+      'INSERT INTO token_times VALUES($1,$2,$3,$4) ON CONFLICT(clinic,date,token_no) DO UPDATE SET time_text=$4',
+      [clinic, date, token, time]);
+    await pool.query('UPDATE bookings SET time_text=$4 WHERE clinic=$1 AND date=$2 AND token_no=$3', [clinic, date, token, time || '']);
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/admin/settings', requireAdmin, async (req, res) => {
+  try {
+    const { total_jampur, total_dgkhan } = req.body || {};
+    if (total_jampur) await pool.query("INSERT INTO settings VALUES('total_jampur',$1) ON CONFLICT(key) DO UPDATE SET value=$1", [String(total_jampur)]);
+    if (total_dgkhan) await pool.query("INSERT INTO settings VALUES('total_dgkhan',$1) ON CONFLICT(key) DO UPDATE SET value=$1", [String(total_dgkhan)]);
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.get('/api/admin/history', requireAdmin, async (req, res) => {
+  try {
+    const r = await pool.query(
+      `SELECT date, COUNT(*) AS total,
+       COUNT(*) FILTER (WHERE clinic='jampur') AS jampur,
+       COUNT(*) FILTER (WHERE clinic='dgkhan') AS dgkhan,
+       COUNT(*) FILTER (WHERE status='complete') AS attended
+       FROM bookings GROUP BY date ORDER BY date DESC`);
+    res.json({ dates: r.rows });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+app.post('/api/admin/time-blocks', requireAdmin, async (req, res) => {
+  try {
+    const { blocks } = req.body || {};
+    if (!Array.isArray(blocks)) return res.status(400).json({ error: 'blocks array required' });
+    await pool.query('DELETE FROM time_blocks');
+    for (const b of blocks) {
+      await pool.query('INSERT INTO time_blocks(clinic,from_token,to_token,time_text) VALUES($1,$2,$3,$4)',
+        [b.clinic, b.from_token, b.to_token, b.time_text]);
+    }
+    res.json({ ok: true });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+
+app.get('*', (req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
+
+app.listen(PORT, () => console.log(`Clinic site running on port ${PORT}`));
