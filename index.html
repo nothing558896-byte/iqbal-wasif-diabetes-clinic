@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ur"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iqbal Wasif Diabetes Clinic — Jampur &amp; DG Khan</title>
+<meta name="description" content="Dr Wasif Iqbal Diabetes Clinic — online token booking, Jampur 8am-2pm, DG Khan 4pm-9pm, Sunday closed. Call 0333 3162692.">
+<meta name="theme-color" content="#0b3d47">
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<div id="splash"><div id="flowers"></div><div class="emblem" style="width:90px;height:90px;font-size:34px">DW</div><h1>السلام علیکم / خوش آمدید</h1><p>Dr. Wasif Iqbal Diabetes Clinic mein aap ko dil se khush aamdeed kehte hain</p></div>
+<header><div class="emblem">DW</div><div><h1 data-i="title">Iqbal Wasif Diabetes Clinic</h1><p>Dr Wasif Iqbal — Jampur &amp; DG Khan</p></div><button class="menu-btn" id="menuBtn" aria-label="Menu">⋮</button>
+<div class="menu hidden" id="menu"><div class="lang-row"><button data-lang="ur">اردو</button><button data-lang="en">English</button><button data-lang="mix">Mix</button></div>
+<button id="mDoctor">Doctor &amp; Clinic</button><button id="mGuide">Tests &amp; Sugar Guide</button><button id="mAdmin">Admin Login</button></div></header>
+
+<main>
+<section class="card next-token"><h2 data-i="book">Book Online Token</h2><div class="muted" style="color:#cfe">Abhi ye token number mil raha hai</div><div class="num" id="nextNum">—</div><div id="nextInfo"></div>
+<div class="row" style="margin-top:10px"><button class="btn ghost" id="clinicJampur" style="color:#0b3d47">Jampur</button><button class="btn ghost" id="clinicDg" style="color:#0b3d47">DG Khan</button></div></section>
+
+<section class="card"><h2 data-i="book">Book Online Token</h2>
+<form id="bookForm">
+<label data-i="name">Patient Name</label><input id="pName" required>
+<label data-i="phone">Phone Number</label><input id="pPhone" required placeholder="03XX-XXXXXXX">
+<label>Date</label><div class="date3"><input id="dDay" inputmode="numeric" maxlength="2" placeholder="DD" required><input id="dMonth" inputmode="numeric" maxlength="2" placeholder="MM" required><input id="dYear" inputmode="numeric" maxlength="4" placeholder="YYYY" required></div><div class="muted" id="dateErr"></div>
+<button class="btn" type="submit" data-i="getToken">Token Lein</button></form>
+<div id="slip" class="hidden" style="margin-top:14px"><div class="token-slip"><div id="slipName"></div><div id="slipPhone"></div><div class="big" id="slipToken"></div><div id="slipMeta"></div><span class="pill booked" id="slipStatus"></span><br><br>
+<button class="btn wa" id="waConfirm">WhatsApp Confirm — 0333 3162692</button><br><br>
+<button class="btn ghost" id="liveBtn">Full Screen Live Display</button></div></div></section>
+
+<section class="card"><h2>Apna Token Check Karein</h2><label data-i="phone">Phone Number</label><input id="checkPhone" placeholder="03XX-XXXXXXX"><button class="btn" id="checkBtn" style="margin-top:10px">Check Karein</button><div id="checkOut" style="margin-top:10px"></div></section>
+
+<section class="card" id="doctorSec"><h2>Doctor &amp; Clinic</h2><p><b>Dr Wasif Iqbal</b> — Dr Wasif Iqbal Sugar Centre</p><div class="timings"><div><b>Jampur</b><br>8:00 AM – 2:00 PM<br>Near Tehsil Headquarters Hospital, Jampur<br>Sunday closed</div><div><b>DG Khan</b><br>4:00 PM – 9:00 PM<br>Sarwar, Street 2, Balakh, Opposite Trauma Centre, Dera Ghazi Khan 33000<br>Plus code: 3J2R+73 · Sunday closed</div></div><p>📞 <a href="tel:03333162692">0333 3162692</a> · <a href="tel:03356091111">0335 6091111</a></p><p><a href="https://maps.app.goo.gl/yUAxvXW1jpfdQsBy6?g_st=ac" target="_blank" rel="noopener">DG Khan — Live Location (Open in Maps)</a></p><iframe title="DG Khan map" src="https://www.google.com/maps?q=30.0506838,70.6401271&z=15&output=embed" style="width:100%;height:220px;border:0;border-radius:12px" loading="lazy"></iframe></section>
+
+<section class="card" id="guideSec"><h2>Tests &amp; Sugar Guide</h2>
+<p><b>HbA1c:</b> Normal below 5.7% · Pre-Diabetes 5.7–6.4% · Diabetes 6.5% or above · Patient target below 7%</p>
+<p><b>Fasting:</b> below 100 Normal · 100–125 Pre-Diabetes · 126+ Diabetes</p>
+<p><b>2 hours after food:</b> below 140 Normal · 140–199 Pre-Diabetes · 200+ Diabetes</p>
+<p><b>Random:</b> 200 or above — Diabetes range</p>
+<p>Regular tests: HbA1c, kidney, urine, cholesterol, BP, eye and foot checkups. Source: ADA Standards of Care.</p>
+<h3>Report Value Checker</h3><div class="row"><select id="rcType"><option value="hba1c">HbA1c (%)</option><option value="fasting">Fasting (mg/dL)</option><option value="after2h">2 hours after food (mg/dL)</option><option value="random">Random (mg/dL)</option></select><input id="rcVal" type="number" step="0.1" placeholder="Report value"></div><button class="btn" id="rcBtn" style="margin-top:10px">Search / Check</button><div id="rcOut" style="margin-top:10px"></div></section>
+
+<section class="card hidden" id="adminSec"><h2>Admin — Token Register</h2>
+<div class="row"><button class="btn small" id="histBtn">History</button><button class="btn small ghost" id="logoutBtn">Logout</button></div>
+<div id="histList" class="hidden" style="margin-top:10px"></div>
+<div class="row" style="margin-top:10px"><div><label>Date</label><div class="date3"><input id="aDay" inputmode="numeric" maxlength="2"><input id="aMonth" inputmode="numeric" maxlength="2"><input id="aYear" inputmode="numeric" maxlength="4"></div></div><div><label>Clinic</label><select id="aClinic"><option value="jampur">Jampur</option><option value="dgkhan">DG Khan</option></select></div></div>
+<div id="nextCards" style="margin-top:10px"></div>
+<div id="counts" style="margin-top:10px"></div>
+<h3>Add Patient (Walk-in)</h3><div class="row"><input id="wName" placeholder="Patient name"><input id="wPhone" placeholder="Phone"></div><div class="row"><input id="wToken" type="number" placeholder="Token (blank = next)"><button class="btn small" id="wWa">WhatsApp Greeting</button><button class="btn small sms" id="wSms">SMS Greeting</button></div><button class="btn" id="wSave" style="margin-top:10px">Patient Save Karein</button>
+<h3>Register</h3><div id="register"></div>
+<h3>Daily Totals</h3><div class="row"><input id="totJ" type="number"><input id="totD" type="number"><button class="btn small" id="totSave">Save Totals</button></div>
+<h3>Time Table</h3><div id="timeTable"></div><button class="btn small" id="ttSave">Save Time Table</button></section>
+</main>
+
+<div id="live"><div class="muted">Token — Live</div><div class="num" id="liveNum">—</div><div id="liveMeta"></div><button class="btn ghost" id="liveClose" style="width:auto;margin-top:20px">Close</button></div>
+
+<button id="guiderBtn" title="Guider">💬<span class="dot"></span></button>
+<div id="guiderPanel"><header><div class="emblem" style="width:40px;height:40px;font-size:16px">G</div><div><h1 style="font-size:16px">Guider</h1><p>Online • Dr Wasif Clinic</p></div></header><div id="guiderMsgs"></div><div style="padding:8px"><div id="chips"></div><div class="row"><input id="gInput" placeholder="Sawal likhein…"><button class="btn small" id="gMic">🎤</button><button class="btn small" id="gSend">➤</button></div></div></div>
+
+<div id="loginModal" class="hidden" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:flex;align-items:center;justify-content:center"><div class="card" style="width:min(400px,92vw)"><h2>Admin Login</h2><form id="loginForm"><label>Gmail</label><input id="lgEmail" type="email" autocomplete="off"><label>Password</label><input id="lgPass" type="password" autocomplete="off"><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lgRemember" style="width:auto"> Remember me</label><button class="btn" type="submit">Login</button></form><button class="btn ghost" id="forgotBtn" style="margin-top:8px">Forgot Password</button><div id="forgotBox" class="hidden" style="margin-top:10px"><p class="muted">6-digit OTP will be sent to drwasifdiabetes@gmail.com (valid 10 min).</p><button class="btn small" id="sendOtp">Send OTP</button><div class="row" style="margin-top:8px"><input id="otpCode" placeholder="OTP"><input id="newPass" type="password" placeholder="New password"></div><button class="btn small" id="resetBtn" style="margin-top:8px">Set New Password &amp; Login</button></div><div class="muted" id="loginErr"></div><button class="btn ghost" id="loginClose" style="margin-top:8px">Close</button></div></div>
+<script src="/app.js"></script></body></html>
