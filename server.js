@@ -307,6 +307,17 @@ app.post('/api/admin/status', requireAdmin, async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+app.post('/api/admin/edit', requireAdmin, async (req, res) => {
+  try {
+    const { id, name, phone } = req.body || {};
+    if (!id || !name || String(name).trim().length < 2 || !phone) return res.status(400).json({ error: 'missing fields' });
+    const r = await pool.query('UPDATE bookings SET patient_name=$1, phone=$2 WHERE id=$3 RETURNING *',
+      [String(name).trim(), normPhone(phone), id]);
+    if (!r.rows.length) return res.status(404).json({ error: 'booking not found' });
+    res.json({ booking: r.rows[0] });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
 app.post('/api/admin/delete', requireAdmin, async (req, res) => {
   try { await pool.query('DELETE FROM bookings WHERE id=$1', [req.body?.id]); res.json({ ok: true }); }
   catch (e) { res.status(500).json({ error: e.message }); }
@@ -348,7 +359,9 @@ app.get('/api/admin/history', requireAdmin, async (req, res) => {
       `SELECT date, COUNT(*) AS total,
        COUNT(*) FILTER (WHERE clinic='jampur') AS jampur,
        COUNT(*) FILTER (WHERE clinic='dgkhan') AS dgkhan,
-       COUNT(*) FILTER (WHERE status='complete') AS attended
+       COUNT(*) FILTER (WHERE status='complete') AS attended,
+       COUNT(*) FILTER (WHERE clinic='jampur' AND status='complete') AS jatt,
+       COUNT(*) FILTER (WHERE clinic='dgkhan' AND status='complete') AS datt
        FROM bookings GROUP BY date ORDER BY date DESC`);
     res.json({ dates: r.rows });
   } catch (e) { res.status(500).json({ error: e.message }); }

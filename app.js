@@ -106,6 +106,12 @@ mix: {
   locErrDenied: 'Location permission was not allowed. Tap Try Again to allow it.',
   locErrOff: 'Location could not be found — your GPS may be off. Turn it on and tap Try Again.',
   locErrUnsupported: 'This browser cannot share location. Please open the site in Chrome on your phone.',
+  selectOneTitle: 'Select one', selectOneSub: 'Clinic chunein',
+  histSelectSub: 'Kis clinic ki history dekhni hai?', histChange: 'Clinic Change Karein',
+  histEmptyClinic: 'Is clinic ki koi purani booking nahi mili.',
+  weekdayToday: 'Aaj', weekdayTomorrow: 'Kal', sundayOff: 'Sunday is Off', liveFrom: 'Logged in from',
+  editTitle: 'Token {n} — Edit karein', saveEdit: 'Save Karein',
+  editErrName: 'Patient ka naam likhein.', editErrPhone: 'Sahi phone number likhein.',
 },
 en: {
   title: 'Iqbal Wasif Diabetes Clinic', headerSub: 'Dr. Wasif Iqbal · Jampur & DG Khan · Sunday Closed',
@@ -206,6 +212,12 @@ en: {
   locErrDenied: 'Location permission was not allowed. Tap Try Again to allow it.',
   locErrOff: 'Location could not be found — your GPS may be off. Turn it on and tap Try Again.',
   locErrUnsupported: 'This browser cannot share location. Please open the site in Chrome on your phone.',
+  selectOneTitle: 'Select one', selectOneSub: 'Choose a clinic',
+  histSelectSub: 'Which clinic’s history do you want to see?', histChange: 'Change Clinic',
+  histEmptyClinic: 'No past bookings for this clinic yet.',
+  weekdayToday: 'Today', weekdayTomorrow: 'Tomorrow', sundayOff: 'Sunday is Off', liveFrom: 'Logged in from',
+  editTitle: 'Edit Token {n}', saveEdit: 'Save',
+  editErrName: 'Please enter the patient’s name.', editErrPhone: 'Please enter a correct phone number.',
 },
 ur: {
   title: 'اقبال واصف ذیابیطس کلینک', headerSub: 'ڈاکٹر واصف اقبال · جام پور اور ڈی جی خان · اتوار بند',
@@ -307,6 +319,12 @@ ur: {
   locErrDenied: 'لوکیشن کی اجازت نہیں ملی۔ اجازت دینے کے لیے Try Again دبائیں۔',
   locErrOff: 'لوکیشن نہیں مل سکی — شاید GPS بند ہے۔ آن کر کے Try Again دبائیں۔',
   locErrUnsupported: 'یہ براؤزر لوکیشن شیئر نہیں کر سکتا۔ سائٹ فون پر Chrome میں کھولیں۔',
+  selectOneTitle: 'ایک منتخب کریں', selectOneSub: 'کلینک منتخب کریں',
+  histSelectSub: 'کس کلینک کی ہسٹری دیکھنی ہے؟', histChange: 'کلینک تبدیل کریں',
+  histEmptyClinic: 'اس کلینک کی کوئی پرانی بکنگ نہیں ملی۔',
+  weekdayToday: 'آج', weekdayTomorrow: 'کل', sundayOff: 'Sunday is Off', liveFrom: 'لاگ ان کی جگہ',
+  editTitle: 'ٹوکن {n} میں ترمیم کریں', saveEdit: 'محفوظ کریں',
+  editErrName: 'مریض کا نام لکھیں۔', editErrPhone: 'درست فون نمبر لکھیں۔',
 },
 };
 const REGULAR_TESTS = {
@@ -364,6 +382,9 @@ function applyLang() {
   $('#chips').innerHTML = T.aiQuick.map(c => `<button class="chip" type="button">${c}</button>`).join('');
   document.querySelectorAll('#chips .chip').forEach(c => c.onclick = () => guiderAsk(c.textContent));
   renderRcPick();
+  refreshClinicTrigger();
+  updateWeekdayHint('#d', '#weekdayHint');
+  updateWeekdayHint('#a', '#adminWeekdayHint', { banner: true });
 }
 function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function dateFromBoxes(d, m, y) {
@@ -382,6 +403,37 @@ function formatDateForLang(dateStr) {
   if (isNaN(d)) return dateStr;
   if (lang === 'ur') { try { return d.toLocaleDateString('ur-PK', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { /* fall through */ } }
   return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+// ---- Weekday guidance: a live strip under the Day/Month/Year boxes ----
+// Shows the weekday + full date of the typed date (e.g. "Saturday —
+// 5 December 2026") with a Today/Tomorrow tag, so a patient booking
+// for tomorrow or a week ahead knows which day that date falls on.
+// Same strip under the admin register's date boxes. A Sunday turns
+// RED on both sides; on the admin side it also says "Sunday is Off"
+// (English) and shows a red banner above the register — the clinic
+// is closed on Sundays and takes no bookings that day.
+function tomorrowStr() {
+  const d = new Date(); d.setDate(d.getDate() + 1);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function selectedDateFrom(prefix) { return dateFromBoxes($(prefix + 'Day').value, $(prefix + 'Month').value, $(prefix + 'Year').value); }
+function updateWeekdayHint(prefix, hintId, opts) {
+  const el = $(hintId);
+  if (!el) return;
+  const banner = opts && opts.banner ? $('#adminOffBanner') : null;
+  const date = selectedDateFrom(prefix);
+  if (!date) {
+    el.classList.add('hidden');
+    if (banner) banner.classList.add('hidden');
+    return;
+  }
+  const d = new Date(date + 'T12:00:00');
+  const isSun = d.getDay() === 0;
+  const tag = date === todayStr() ? t().weekdayToday : date === tomorrowStr() ? t().weekdayTomorrow : '';
+  el.classList.toggle('sunday', isSun);
+  el.innerHTML = `📅 ${esc(formatDateForLang(date))}${tag ? ` <span class="tag">${esc(tag)}</span>` : ''}${isSun ? ` <span class="tag">${esc(t().sundayOff)}</span>` : ''}`;
+  el.classList.remove('hidden');
+  if (banner) banner.classList.toggle('hidden', !isSun);
 }
 // Original Urdu greeting helpers (clinic.ts)
 const URDU_WEEKDAYS = ['اتوار', 'پیر', 'منگل', 'بدھ', 'جمعرات', 'جمعہ', 'ہفتہ'];
@@ -485,10 +537,21 @@ function wireDateBoxes(dayId, monthId, yearId) {
 }
 wireDateBoxes('#dDay', '#dMonth', '#dYear');
 wireDateBoxes('#aDay', '#aMonth', '#aYear');
+// Patient date boxes: weekday strip + next token follow the typed date,
+// so booking for tomorrow / next week shows that date's weekday and
+// that date's next token right away.
+['#dDay', '#dMonth', '#dYear'].forEach(sel => $(sel).addEventListener('input', () => {
+  updateWeekdayHint('#d', '#weekdayHint');
+  if (selectedDateFrom('#d')) loadNext();
+}));
 
 // ---- Next token + booking ----
+// The next-token box follows the date in the booking boxes (not just
+// today): a patient booking in advance sees that future date's next
+// token. An invalid or past date falls back to today.
 async function loadNext() {
-  const date = todayStr();
+  let date = selectedDateFrom('#d');
+  if (!date || date < todayStr()) date = todayStr();
   let r;
   try { r = await fetch(`/api/next-token?clinic=${clinic}&date=${date}`).then(r => r.json()); }
   catch (e) { $('#nextNum').textContent = '—'; $('#nextTime').textContent = t().tokenLoadError; return; }
@@ -497,12 +560,40 @@ async function loadNext() {
   $('#nextNum').textContent = r.token;
   $('#nextTime').innerHTML = `🕐 ${t().timeWord}: <span dir="ltr">${esc(r.time)}</span>`;
 }
+// ---- White bottom sheets (clinic select + History clinic select) ----
+// Both choices open as a white sheet sliding up from the bottom, over a
+// dimmed overlay — never as an inline line of buttons. Tap outside,
+// Cancel, or Escape closes the sheet.
+function openSheet(id) {
+  closeSheets();
+  $('#sheetOverlay').classList.remove('hidden');
+  $('#' + id).classList.remove('hidden');
+}
+function closeSheets() {
+  $('#sheetOverlay').classList.add('hidden');
+  document.querySelectorAll('.sheet').forEach(s => s.classList.add('hidden'));
+}
+$('#sheetOverlay').onclick = closeSheets;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
+$('#clinicSheetCancel').onclick = closeSheets;
+$('#histSheetCancel').onclick = closeSheets;
+
+// Booking clinic: one select-style field; tapping it opens the sheet.
+function refreshClinicTrigger() {
+  const c = CLINIC[clinic];
+  const n = $('#ctName'), tm = $('#ctTime');
+  if (n) n.textContent = c.name;
+  if (tm) tm.textContent = c.hours;
+}
 function setClinic(c) {
   clinic = c;
   $('#clinicJampur').classList.toggle('on', c === 'jampur');
   $('#clinicDg').classList.toggle('on', c === 'dgkhan');
+  refreshClinicTrigger();
+  closeSheets();
   loadNext();
 }
+$('#clinicTrigger').onclick = () => openSheet('clinicSheet');
 $('#clinicJampur').onclick = () => setClinic('jampur');
 $('#clinicDg').onclick = () => setClinic('dgkhan');
 
@@ -649,6 +740,11 @@ $('#rcForm').addEventListener('submit', e => {
 $('#menuBtn').onclick = () => $('#menu').classList.toggle('hidden');
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('site-lang', lang); applyLang(); $('#menu').classList.add('hidden'); loadNext(); });
 ['mBook', 'mCheck', 'mLoc', 'mDoctor', 'mGuide'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = () => $('#menu').classList.add('hidden'); });
+// The ONLY way into the admin side: the admin deliberately taps Admin
+// Panel / Admin Login in the three-dot menu. With a saved session the
+// panel opens after the location prompt (showAdmin gates on location);
+// without one, the login form opens first. Location is never requested
+// anywhere else — never on the patient site, never on page load.
 $('#mAdmin').onclick = () => { $('#menu').classList.add('hidden'); if (adminToken) showAdmin(); else openLogin(); };
 
 // ---- Admin: a completely separate full view, like the original ----
@@ -678,12 +774,14 @@ async function showAdmin() {
   loadAdmin();
   startPresence();
   startSync();
+  startAdminClock();
   window.scrollTo(0, 0);
 }
 function showSite() {
   hideLocGate();
   stopPresence();
   stopSync();
+  stopAdminClock();
   $('#adminView').classList.add('hidden');
   $('#siteView').classList.remove('hidden');
   applyLang();
@@ -733,6 +831,46 @@ $('#resetBtn').onclick = async () => {
 };
 $('#logoutBtn').onclick = () => doLogout();
 $('#backToSite').onclick = () => showSite();
+// ---- Admin header clock — small live pill, 12-hour time with seconds ----
+// e.g. "🕐 5:42:18 PM". Never 24-hour. Ticks every second while the
+// admin panel is open; the automatic day-change system itself stays
+// silent — no visible box anywhere.
+let clockTimer = null;
+function tickAdminClock() {
+  const el = $('#adminClock');
+  if (!el) return;
+  el.textContent = '🕐 ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+}
+function startAdminClock() { stopAdminClock(); tickAdminClock(); clockTimer = setInterval(tickAdminClock, 1000); }
+function stopAdminClock() { if (clockTimer) { clearInterval(clockTimer); clockTimer = null; } }
+
+// ---- Automatic day change (silent, hidden) ----
+// No box, no banner: the system works inside only. Every 20s, on tab
+// focus and on visibility return, it checks the real clock — when the
+// day has rolled over, the patient booking boxes and (if the admin was
+// looking at the old "today") the register switch to the new date, and
+// the old day's register is already in History (bookings are stored
+// per date on the server). A date the admin or patient chose on purpose
+// is never overwritten, and a future date's register is never rebuilt
+// or cleared — advance bookings keep their token numbers.
+let currentDay = todayStr();
+function checkDayChange() {
+  const now = todayStr();
+  if (now === currentDay) return;
+  const old = currentDay;
+  currentDay = now;
+  if (selectedDateFrom('#d') === old) fillDateBoxes('#d', now);
+  updateWeekdayHint('#d', '#weekdayHint');
+  loadNext();
+  if (!$('#adminView').classList.contains('hidden')) {
+    if (adminDate() === old) { fillDateBoxes('#a', now); loadAdmin(); }
+    updateWeekdayHint('#a', '#adminWeekdayHint', { banner: true });
+  }
+}
+setInterval(checkDayChange, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkDayChange(); });
+window.addEventListener('focus', checkDayChange);
+
 async function api(path, body) { return fetch(path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + adminToken }, body: body ? JSON.stringify(body) : undefined }).then(r => r.json()); }
 function adminDate() { return dateFromBoxes($('#aDay').value, $('#aMonth').value, $('#aYear').value) || todayStr(); }
 function formatDateLong(dateStr) {
@@ -870,13 +1008,13 @@ function renderLive(admins) {
   $('#liveList').innerHTML = sorted.length ? sorted.map(a => {
     const since = a.since ? fmtLiveTime(a.since) : '';
     const mins = a.since ? liveMins(a.since) : '';
-    const loc = a.area ? '📍 ' + a.area : (a.lat != null && a.lng != null ? `📍 ${a.lat}, ${a.lng}` : '');
+    const loc = a.area ? '📍 ' + t().liveFrom + ': ' + a.area : (a.lat != null && a.lng != null ? `📍 ${a.lat}, ${a.lng}` : '');
     const bits = [a.device || '', since ? since + ' se live' : '', mins ? '(' + mins + ')' : '', loc].filter(Boolean);
     return `<div class="live-row"><span class="live-row-dot"></span><div class="live-row-main"><b>${names[a.clinic] || a.clinic}</b><span>${esc(bits.join(' · '))}</span></div></div>`;
   }).join('') : '<p class="muted">Koi admin online nahi.</p>';
 }
 $('#liveInd').onclick = () => { const p = $('#livePanel'); p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) presencePing(); };
-$('#liveClose').onclick = () => $('#livePanel').classList.add('hidden');
+$('#livePanelClose').onclick = () => $('#livePanel').classList.add('hidden');
 
 // ---- Live data sync: quiet register refresh every 5s while admin is open ----
 // Only re-renders when the data actually changed, and never while the
@@ -887,7 +1025,7 @@ function stopSync() { if (syncTimer) { clearInterval(syncTimer); syncTimer = nul
 function adminBusy() {
   const ae = document.activeElement;
   if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT') && $('#adminView').contains(ae)) return true;
-  if (document.querySelector('#register .time-editor:not(.hidden), #register .add-form:not(.hidden)')) return true;
+  if (document.querySelector('#register .time-editor:not(.hidden), #register .add-form:not(.hidden), #register .edit-editor:not(.hidden)')) return true;
   return false;
 }
 async function refreshAdminData(quiet) {
@@ -901,8 +1039,24 @@ async function refreshAdminData(quiet) {
   if (quiet && key === lastAdminKey) return; // nothing changed — leave the screen alone
   lastAdminKey = key;
   const y = window.scrollY;
-  renderAdmin(data, date);
+  try { renderAdmin(data, date); } catch (e) { return; } // keep the last good view on a bad refresh
   window.scrollTo(0, y);
+}
+
+// A fetch that hangs (e.g. database waking up) must never leave a blank
+// page: give up after 20s and show a visible error with a retry button.
+function withTimeout(promise, ms, label) {
+  return Promise.race([promise, new Promise((_, reject) => setTimeout(() => reject(new Error(label || 'Request timed out.')), ms))]);
+}
+function showAdminError(title, text, btnLabel, onRetry) {
+  $('#adminLoading').classList.add('hidden');
+  $('#adminBody').classList.add('hidden');
+  $('#adminErrorTitle').textContent = title;
+  $('#adminErrorText').textContent = text;
+  const btn = $('#adminErrorBtn');
+  btn.textContent = btnLabel;
+  btn.onclick = onRetry;
+  $('#adminError').classList.remove('hidden');
 }
 
 async function loadAdmin() {
@@ -913,19 +1067,15 @@ async function loadAdmin() {
   const date = adminDate();
   let data, tb;
   try {
-    data = await api(`/api/admin/register?date=${date}`);
-    tb = await api('/api/time-blocks');
-  } catch (e) { data = { error: 'Data load nahi ho saka.' }; }
+    data = await withTimeout(api(`/api/admin/register?date=${date}`), 20000, 'Register load nahi ho saka — server ne 20 second mein jawab nahi diya.');
+    tb = await withTimeout(api('/api/time-blocks'), 20000, 'Time Table load nahi ho saka.');
+  } catch (e) { data = { error: (e && e.message) || 'Data load nahi ho saka.' }; }
   $('#adminLoading').classList.add('hidden');
   if (!data || data.error) {
     const msg = String((data && data.error) || '');
     const expired = /unauthorized|login|401/i.test(msg);
-    $('#adminErrorTitle').textContent = expired ? 'Login session khatam ho gaya hai.' : 'Data load nahi ho saka.';
-    $('#adminErrorText').textContent = expired ? 'Dobara login karein.' : msg;
-    const btn = $('#adminErrorBtn');
-    btn.textContent = expired ? 'Login Page Par Jayein' : 'Dobara Try Karein';
-    btn.onclick = expired ? () => { doLogout(); openLogin(); } : () => loadAdmin();
-    $('#adminError').classList.remove('hidden');
+    if (expired) showAdminError('Login session khatam ho gaya hai.', 'Dobara login karein.', 'Login Page Par Jayein', () => { doLogout(); openLogin(); });
+    else showAdminError('Data load nahi ho saka.', msg, 'Dobara Try Karein', () => loadAdmin());
     return;
   }
   if (tb && Array.isArray(tb.blocks)) {
@@ -939,7 +1089,14 @@ async function loadAdmin() {
   $('#settingsMsg').textContent = '';
   $('#settingsMsg').classList.add('hidden');
   lastAdminKey = JSON.stringify([data.bookings, data.blocked, data.totals, data.next]);
-  renderAdmin(data, date);
+  // If rendering itself fails (bad data shape), show the error box with
+  // retry — never leave a blank page behind the header.
+  try {
+    renderAdmin(data, date);
+  } catch (e) {
+    showAdminError('Register dikhaya nahi ja saka.', 'Kuch data samajh nahi aaya — dobara try karein. Agar phir bhi na khule to dobara login karein.', 'Dobara Try Karein', () => loadAdmin());
+    return;
+  }
   $('#adminBody').classList.remove('hidden');
 }
 
@@ -984,6 +1141,7 @@ function renderAdmin(data, date) {
   $('#register').innerHTML = html;
   wireRegister(data, date);
   renderTimeTable();
+  updateWeekdayHint('#a', '#adminWeekdayHint', { banner: true });
 }
 
 function regRowBooked(b) {
@@ -1019,12 +1177,14 @@ function regRowBooked(b) {
       <p class="reg-phone"><span dir="ltr">${esc(b.phone)}</span> · ${b.source === 'online' ? 'Online' : 'Clinic par'}</p>
       ${stagePill}
       <div class="inline-form time-editor hidden" data-time-editor="${b.id}"></div>
+      <div class="inline-form edit-editor hidden" data-edit-editor="${b.id}"></div>
     </div>
     <div class="reg-side">
       <a class="abtn wa" data-wa="${b.id}">💬 Greeting</a>
       <a class="abtn" data-sms="${b.id}">✉️ SMS</a>
       ${action}
       ${sideExtra}
+      <button type="button" class="abtn" data-edit="${b.id}">✏️ Edit</button>
       <button type="button" class="abtn danger" data-del="${b.id}">🗑 Delete</button>
     </div></div>`;
 }
@@ -1066,6 +1226,7 @@ function wireRegister(data, date) {
     await api('/api/admin/delete', { id: +btn.dataset.del }); loadAdmin();
   });
   reg.querySelectorAll('[data-time]').forEach(btn => btn.onclick = () => { const b = byId(btn.dataset.time); if (b) openTimeEditor(b, date); });
+  reg.querySelectorAll('[data-edit]').forEach(btn => btn.onclick = () => { const b = byId(btn.dataset.edit); if (b) openEditForm(b); });
   reg.querySelectorAll('[data-add]').forEach(btn => btn.onclick = () => openAddForm(+btn.dataset.add, date));
 }
 
@@ -1096,6 +1257,34 @@ function openTimeEditor(b, date) {
   };
   const resetBtn = box.querySelector('[data-te-reset]');
   if (resetBtn) resetBtn.onclick = async () => { await api('/api/admin/time', { clinic: b.clinic, date, token: b.token_no, reset: true }); loadAdmin(); };
+}
+
+// ---- Edit a booked patient (name / phone) ----
+// Opens a small inline form in the row. Saving updates the booking in
+// the database, so the patient's own token check shows the new details
+// too. The token number and its time are not changed here (time has
+// its own separate Time Change editor).
+function openEditForm(b) {
+  const box = document.querySelector(`[data-edit-editor="${b.id}"]`);
+  if (!box) return;
+  box.innerHTML = `<p class="ef-title">${esc(t().editTitle.replace('{n}', b.token_no))}</p>
+    <div class="row" style="margin-top:8px"><div><label>${esc(t().patientName)}</label><input data-edit-name autocomplete="off" value="${esc(b.patient_name)}"></div>
+    <div><label>${esc(t().phoneNumber)}</label><input data-edit-phone inputmode="tel" autocomplete="off" value="${esc(b.phone)}"></div></div>
+    <p class="err hidden" data-edit-err></p>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn small" data-edit-save>${esc(t().saveEdit)}</button>
+    <button type="button" class="btn small ghost" data-edit-cancel>${esc(t().cancelT)}</button></div>`;
+  box.classList.remove('hidden');
+  const errEl = box.querySelector('[data-edit-err]');
+  box.querySelector('[data-edit-cancel]').onclick = () => box.classList.add('hidden');
+  box.querySelector('[data-edit-save]').onclick = async () => {
+    const name = box.querySelector('[data-edit-name]').value.trim();
+    const phone = box.querySelector('[data-edit-phone]').value.trim();
+    if (name.length < 2) { errEl.textContent = t().editErrName; errEl.classList.remove('hidden'); return; }
+    if (!/^[0-9+\-\s]{10,16}$/.test(phone)) { errEl.textContent = t().editErrPhone; errEl.classList.remove('hidden'); return; }
+    const r = await api('/api/admin/edit', { id: b.id, name, phone });
+    if (r.error) { errEl.textContent = r.error; errEl.classList.remove('hidden'); return; }
+    loadAdmin();
+  };
 }
 
 function openAddForm(n, date) {
@@ -1152,33 +1341,50 @@ $('#settingsForm').addEventListener('submit', async e => {
 
 // ---- Admin date boxes: a full valid date reloads the register ----
 ['#aDay', '#aMonth', '#aYear'].forEach(sel => $(sel).addEventListener('input', () => {
+  updateWeekdayHint('#a', '#adminWeekdayHint', { banner: true });
   const d = dateFromBoxes($('#aDay').value, $('#aMonth').value, $('#aYear').value);
   if (d) { $('#aDateErr').classList.add('hidden'); loadAdmin(); }
   else if ($('#aDay').value && $('#aMonth').value && $('#aYear').value) $('#aDateErr').classList.remove('hidden');
 }));
 
-// ---- History: small button at the top, dates newest first ----
-$('#histBtn').onclick = async () => {
+// ---- History: small button at the top; the clinic choice opens as a
+// white sheet (never an inline line inside the panel). Picking a clinic
+// opens only that clinic's dates, newest first, with that clinic's
+// Total / Complete counts. "Change Clinic" reopens the same sheet.
+let histClinic = 'jampur';
+$('#histBtn').onclick = () => {
   const sec = $('#histSec');
   if (!sec.classList.contains('hidden')) { sec.classList.add('hidden'); $('#adminBody').classList.remove('hidden'); return; }
+  openSheet('histSheet');
+};
+$('#histChange').onclick = () => openSheet('histSheet');
+$('#histPickJ').onclick = () => pickHistClinic('jampur');
+$('#histPickD').onclick = () => pickHistClinic('dgkhan');
+async function pickHistClinic(c) {
+  histClinic = c;
+  closeSheets();
+  const sec = $('#histSec');
   $('#adminBody').classList.add('hidden');
   sec.classList.remove('hidden');
+  $('#histTitle').textContent = '📜 History — ' + CLINIC[c].name;
   const list = $('#histList');
   list.innerHTML = '<p class="muted" style="padding:16px">History load ho rahi hai…</p>';
   const r = await api('/api/admin/history');
   if (r.error) { list.innerHTML = `<p class="err">${esc(r.error)}</p>`; return; }
-  const days = r.dates || [];
-  if (!days.length) { list.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Abhi tak koi patient save nahi hua — pehli booking ke baad us ki date yahan aa jayegi.</p>'; return; }
+  const days = (r.dates || []).filter(d => +d[c] > 0);
+  if (!days.length) { list.innerHTML = `<p class="muted" style="text-align:center;padding:24px 0">${esc(t().histEmptyClinic)}</p>`; return; }
   const cur = adminDate();
+  const attKey = c === 'jampur' ? 'jatt' : 'datt';
   list.innerHTML = days.map(d => `<button type="button" class="hist-row" data-hist="${d.date}">
     <div class="hist-main"><p class="hist-date">${esc(formatDateLong(d.date))}${d.date === cur ? '<span class="hist-tag">Register mein khula hai</span>' : ''}</p>
-    <p class="hist-counts">${d.total} patient${+d.total === 1 ? '' : 's'} · Jampur ${d.jampur} · DG Khan ${d.dgkhan} · Complete ${d.attended}</p></div>
+    <p class="hist-counts">Total ${d[c]} · Complete ${d[attKey] || 0}</p></div>
     <span class="hist-chev">›</span></button>`).join('');
   list.querySelectorAll('[data-hist]').forEach(b => b.onclick = () => {
+    adminLoc = histClinic; // open that clinic's register for the picked date
     fillDateBoxes('#a', b.dataset.hist);
     sec.classList.add('hidden'); $('#adminBody').classList.remove('hidden'); loadAdmin();
   });
-};
+}
 $('#histClose').onclick = () => { $('#histSec').classList.add('hidden'); $('#adminBody').classList.remove('hidden'); };
 
 // ---- Editable Time Table (very end of the admin page) ----
@@ -1312,9 +1518,13 @@ $('#gClose').onclick = () => { try { speechSynthesis.cancel(); } catch (e) { /* 
 })();
 
 // ---- Init ----
+// ALWAYS start on the patient site — even when a saved admin session
+// exists. The admin view opens ONLY when the admin deliberately taps
+// "Admin Panel" in the three-dot menu (which then asks for location).
+// NEVER auto-open the admin view and NEVER ask for location on page
+// load: patients must never see a location prompt.
 fillDateBoxes('#d', todayStr()); fillDateBoxes('#a', todayStr());
 applyLang(); loadNext();
 // Patient site next-token card refreshes live every 5s while it is open,
 // so a token taken at the clinic shows up here too.
 setInterval(() => { if (!$('#siteView').classList.contains('hidden')) loadNext(); }, 5000);
-if (adminToken) showAdmin();

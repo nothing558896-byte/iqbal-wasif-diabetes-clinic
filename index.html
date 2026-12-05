@@ -49,10 +49,7 @@
     <p class="sub" data-i="bookSubtitle">Sirf naam aur phone number likhein — aap ko foran token number aur us ka time mil jayega.</p>
     <form id="bookForm">
       <div class="field"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:8px" data-i="chooseClinic">Clinic choose karein</span>
-        <div class="clinic-grid" role="group" aria-label="Clinic location">
-          <button type="button" class="clinic-btn on" id="clinicJampur"><b>Jampur</b><span>8:00 AM – 2:00 PM</span></button>
-          <button type="button" class="clinic-btn" id="clinicDg"><b>DG Khan</b><span>4:00 PM – 9:00 PM</span></button>
-        </div>
+        <button type="button" class="clinic-trigger" id="clinicTrigger"><span class="ct-main"><b id="ctName">Jampur</b><span id="ctTime">8:00 AM – 2:00 PM</span></span><span class="ct-chev">⌄</span></button>
       </div>
       <div class="field"><label for="pName" data-i="patientName">Patient ka naam</label><input id="pName" required placeholder="e.g. Muhammad Ahmad" autocomplete="name"></div>
       <div class="field"><label for="pPhone" data-i="phoneNumber">Phone number</label><input id="pPhone" required placeholder="03XX XXXXXXX" dir="ltr" inputmode="tel" autocomplete="tel"></div>
@@ -65,6 +62,7 @@
           <div class="box wide"><label for="dYear" data-i="yearLabel">Year</label><input id="dYear" inputmode="numeric" maxlength="4" placeholder="YYYY" required autocomplete="off"></div>
         </div>
         <div class="err hidden" id="dateErr"></div>
+        <div id="weekdayHint" class="weekday-hint hidden"></div>
       </div>
       <div class="field"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:8px" data-i="yourToken">Aap ko ye token milega</span>
         <div id="nextBox"><div class="next-box"><p class="k" data-i="nextKicker">Abhi ye token number mil raha hai</p><p class="n" id="nextNum">—</p><p class="t" id="nextTime"></p><p class="note" id="nextNote" data-i="nextNote">Neeche booking karein — aap ko yehi agla number milega.</p></div></div>
@@ -197,22 +195,27 @@
 <!-- Admin — a completely separate full view, like the original: the patient site is NOT shown below it -->
 <div id="adminView" class="hidden">
   <header class="admin-head"><div class="wrap">
-    <button type="button" id="backToSite" class="btn small ghost" style="width:auto">← Website</button>
-    <p class="admin-title">Admin Panel</p>
-    <button type="button" id="liveInd" class="live-ind" aria-label="Live admins — kon online hai"><span class="live-dot"></span><span id="liveText">LIVE</span></button>
-    <div class="admin-actions">
-      <button type="button" id="histBtn" class="btn small" style="width:auto">📜 History</button>
-      <button type="button" id="logoutBtn" class="btn small ghost" style="width:auto">Logout</button>
+    <div class="admin-head-row">
+      <button type="button" id="backToSite" class="btn small ghost" style="width:auto">← Website</button>
+      <p class="admin-title">Admin Panel</p>
+      <button type="button" id="liveInd" class="live-ind" aria-label="Live admins — kon online hai"><span class="live-dot"></span><span id="liveText">LIVE</span></button>
+    </div>
+    <div class="admin-head-row admin-head-actions">
+      <div class="admin-actions">
+        <button type="button" id="histBtn" class="btn small" style="width:auto">📜 History</button>
+        <button type="button" id="logoutBtn" class="btn small ghost" style="width:auto">Logout</button>
+        <span id="adminClock" class="admin-clock" dir="ltr">🕐 --:--:--</span>
+      </div>
     </div>
   </div></header>
   <div id="livePanel" class="hidden"><div class="lp-card">
-    <div class="lp-head"><b>Live Admins — abhi online</b><button type="button" id="liveClose" class="abtn" aria-label="Close">✕</button></div>
+    <div class="lp-head"><b>Live Admins — abhi online</b><button type="button" id="livePanelClose" class="abtn" aria-label="Close">✕</button></div>
     <div id="liveList"></div>
     <p class="note" data-i="liveNote">Location shown is approximate area only — never an exact address.</p>
   </div></div>
   <main class="admin-main">
     <section id="histSec" class="hidden">
-      <div class="hist-top"><h2 class="sec">📜 History — Pichhle Din</h2><button type="button" id="histClose" class="btn small ghost" style="width:auto">✕ Band Karein</button></div>
+      <div class="hist-top"><h2 class="sec" id="histTitle">📜 History — Pichhle Din</h2><div style="display:flex;gap:8px;flex-shrink:0"><button type="button" id="histChange" class="btn small" style="width:auto" data-i="histChange">Change Clinic</button><button type="button" id="histClose" class="btn small ghost" style="width:auto">✕ Band Karein</button></div></div>
       <p class="sub">Jis din ke patients dekhne hain, us date par tap karein — woh din register ki tarah khul jayega.</p>
       <div id="histList" class="hist-list"></div>
     </section>
@@ -244,6 +247,7 @@
             <div class="box wide"><label for="aYear">Year</label><input id="aYear" inputmode="numeric" maxlength="4" autocomplete="off"></div>
           </div>
           <div class="err hidden" id="aDateErr">Sahi date likhein — din, mahina aur saal teeno durust hon.</div>
+          <div id="adminWeekdayHint" class="weekday-hint hidden"></div>
         </div>
       </div>
       <form id="settingsForm" class="card" style="margin-top:16px">
@@ -263,6 +267,7 @@
       <div class="loc-tabs" id="locTabs" role="group" aria-label="Clinic location"></div>
       <p id="adminNotice" class="err hidden"></p>
       <div class="stat-grid" id="counts" style="margin-top:16px"></div>
+      <div id="adminOffBanner" class="off-banner hidden">🔴 Sunday is Off — Clinic Closed — no bookings on this day</div>
       <div class="reg-list" id="register"></div>
       <section class="tt-sec">
         <h2 class="sec" data-i="ttTitle">🕐 Time Table</h2>
@@ -295,4 +300,23 @@
   <button class="btn" id="locRetry" style="margin-top:12px" data-i="locTryAgain">Try Again</button>
   <button class="btn ghost" id="locBack" style="margin-top:8px" data-i="locBack">← Back to Website</button>
 </div></div>
+<!-- White bottom sheets — clinic select (patient booking) and History clinic select.
+     They slide up over the page; nothing inline, no line of buttons. -->
+<div id="sheetOverlay" class="sheet-overlay hidden"></div>
+<div id="clinicSheet" class="sheet hidden" role="dialog" aria-label="Select clinic">
+  <div class="grab"></div>
+  <h3 data-i="selectOneTitle">Select one</h3>
+  <p class="sub" data-i="selectOneSub">Clinic chunein</p>
+  <button type="button" class="sheet-opt on" id="clinicJampur"><span><b>Jampur</b><small>8:00 AM – 2:00 PM</small></span><span class="tick">✓</span></button>
+  <button type="button" class="sheet-opt" id="clinicDg"><span><b>DG Khan</b><small>4:00 PM – 9:00 PM</small></span><span class="tick">✓</span></button>
+  <button type="button" class="btn ghost sheet-cancel" id="clinicSheetCancel" data-i="cancelT">Cancel</button>
+</div>
+<div id="histSheet" class="sheet hidden" role="dialog" aria-label="Select clinic for history">
+  <div class="grab"></div>
+  <h3 data-i="selectOneTitle">Select one</h3>
+  <p class="sub" data-i="histSelectSub">Kis clinic ki history dekhni hai?</p>
+  <button type="button" class="sheet-opt" id="histPickJ"><span><b>Jampur</b><small>8:00 AM – 2:00 PM</small></span><span class="tick">✓</span></button>
+  <button type="button" class="sheet-opt" id="histPickD"><span><b>DG Khan</b><small>4:00 PM – 9:00 PM</small></span><span class="tick">✓</span></button>
+  <button type="button" class="btn ghost sheet-cancel" id="histSheetCancel" data-i="cancelT">Cancel</button>
+</div>
 <script src="/app.js"></script></body></html>

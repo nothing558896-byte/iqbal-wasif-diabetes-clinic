@@ -238,8 +238,11 @@ footer.site .s{margin-top:4px;font-size:12px;color:var(--dim)}
 /* Admin — a completely separate full view, like the original */
 #adminView{min-height:100vh;background:var(--bg);color:var(--text)}
 .admin-head{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--border);background:var(--bg);opacity:.97;backdrop-filter:blur(6px)}
-.admin-head .wrap{max-width:768px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:12px 16px}
-.admin-title{font-family:"Archivo",system-ui,sans-serif;font-size:16px;font-weight:800;margin:0;flex:1;text-align:center;min-width:0}
+.admin-head .wrap{max-width:768px;margin:0 auto;padding:12px 16px}
+.admin-head-row{display:flex;align-items:center;gap:8px}
+.admin-head-row + .admin-head-row{margin-top:8px}
+.admin-head-actions{justify-content:flex-end}
+.admin-title{font-family:"Archivo",system-ui,sans-serif;font-size:16px;font-weight:800;margin:0;flex:1;text-align:center;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .admin-actions{display:flex;gap:8px}
 .admin-actions .btn{width:auto}
 .admin-main{max-width:768px;margin:0 auto;padding:16px 16px 40px}
@@ -362,3 +365,38 @@ footer.site .s{margin-top:4px;font-size:12px;color:var(--dim)}
 #loginModal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
 #loginModal .box{background:var(--surface);border-radius:16px;padding:20px;width:min(420px,94vw);max-height:90vh;overflow:auto}
 #loginModal h2{font-family:"Archivo",system-ui,sans-serif;font-size:22px;font-weight:900;margin:0 0 12px}
+
+/* Clinic trigger — one select-style field; the choice opens a white sheet */
+.clinic-trigger{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:12px;text-align:start;color:var(--text)}
+.clinic-trigger .ct-main b{font-family:"Archivo",system-ui,sans-serif;display:block;font-size:18px;font-weight:800}
+.clinic-trigger .ct-main span{display:block;font-size:12px;color:var(--dim);margin-top:2px}
+.clinic-trigger .ct-chev{font-size:20px;color:var(--dim);flex-shrink:0}
+
+/* White bottom sheets — slide up over the page, dimmed overlay behind */
+.sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:70}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:71;max-width:480px;margin:0 auto;background:var(--surface);border-radius:20px 20px 0 0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25);animation:sheet-up .25s ease}
+@keyframes sheet-up{from{transform:translateY(40px);opacity:.5}to{transform:translateY(0);opacity:1}}
+.sheet .grab{width:40px;height:4px;border-radius:4px;background:var(--border);margin:0 auto 12px}
+.sheet h3{font-family:"Archivo",system-ui,sans-serif;font-size:18px;font-weight:800;margin:0;text-align:center}
+.sheet .sub{text-align:center}
+.sheet-opt{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:14px;margin-top:8px;font-size:16px;font-weight:700;color:var(--text);text-align:start}
+.sheet-opt b{font-family:"Archivo",system-ui,sans-serif;display:block;font-size:18px;font-weight:800}
+.sheet-opt small{display:block;font-size:12px;font-weight:500;color:var(--dim);margin-top:2px}
+.sheet-opt .tick{font-size:18px;visibility:hidden;flex-shrink:0}
+.sheet-opt.on{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)}
+.sheet-opt.on small{color:var(--accent-ink);opacity:.85}
+.sheet-opt.on .tick{visibility:visible}
+.sheet-cancel{margin-top:12px}
+
+/* Weekday guidance strip — under the Day/Month/Year boxes, patient + admin */
+.weekday-hint{margin-top:8px;border-radius:12px;background:var(--surface-alt);padding:8px 12px;font-size:14px;font-weight:600;text-align:center}
+.weekday-hint .tag{display:inline-block;margin-inline-start:8px;border-radius:20px;background:var(--accent);color:var(--accent-ink);padding:2px 10px;font-size:12px;font-weight:700}
+.weekday-hint.sunday{background:rgba(179,53,43,.1);color:var(--danger);border:1px solid var(--danger)}
+.weekday-hint.sunday .tag{background:var(--danger);color:#fff}
+
+/* Sunday-off banner — red, directly above the admin register list */
+.off-banner{margin-top:12px;border:1px solid var(--danger);background:rgba(179,53,43,.1);color:var(--danger);border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;text-align:center}
+
+/* Admin header clock — small live pill, 12-hour time, top corner */
+.admin-clock{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
+
