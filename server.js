@@ -8,10 +8,25 @@ const bcrypt = require('bcryptjs');
 const nodemailer = require('nodemailer');
 const { Pool } = require('pg');
 
+// Build number — bump on every deploy, together with the ?v= in
+// index.html and the BUILD const in public/app.js. The app checks
+// /api/version on load and reloads once if the running code is stale.
+const BUILD = '4';
+
 const app = express();
 app.use(express.json({ limit: '1mb' }));
+// Never let a browser keep a stale copy of the site's own files after a
+// deploy: revalidate every time (ETag still gives a cheap 304 when
+// nothing changed). This is what stops a phone that had the site open
+// from running yesterday's app.js against today's index.html.
+app.use((req, res, next) => {
+  if (req.path === '/' || /\.(js|css|html)$/.test(req.path)) res.set('Cache-Control', 'no-cache');
+  next();
+});
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname)); // also serve index.html/app.js/style.css if uploaded at repo root
+
+app.get('/api/version', (req, res) => res.json({ build: BUILD }));
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'drwasifdiabetes@gmail.com').toLowerCase();

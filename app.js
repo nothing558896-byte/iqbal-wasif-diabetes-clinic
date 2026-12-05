@@ -1,7 +1,38 @@
 // Iqbal Wasif Diabetes Clinic — frontend (no secrets here)
 // Look & wording restored to match the original site: cream/teal theme,
 // real emblem, full Mix/English/Urdu text, original WhatsApp greetings.
+// BUILD 4 — 2026-12-05. Bump this (and the ?v= in index.html) on every
+// deploy, so a phone that had the site open can never keep running a
+// stale cached app.js after a new deploy.
+const BUILD = '4';
 const $ = s => document.querySelector(s);
+// Guarded bindings: a missing element must NEVER kill the whole script
+// at load (e.g. if a cached old index.html meets a new app.js, or the
+// other way round). `on`/`onClick` silently skip a missing element.
+function on(id, ev, fn) { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); }
+function onClick(id, fn) { on(id, 'click', fn); }
+// Stale-build check (silent): if the server is on a newer build than the
+// code actually running in this tab (cached old app.js after a deploy),
+// reload ONCE so the tab picks up the new files. Only while the patient
+// site is showing — never while the admin panel is open, so no work is
+// ever lost. Guarded by sessionStorage so it can never loop.
+async function checkBuildFresh() {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 4000);
+    const r = await fetch('/api/version', { signal: ctl.signal });
+    clearTimeout(timer);
+    const j = await r.json();
+    if (!j || !j.build) return;
+    const serverBuild = String(j.build);
+    // Reload at most ONCE per server build: if we already reloaded for
+    // this exact server build and still run old code, do NOT loop.
+    if (serverBuild !== BUILD && sessionStorage.getItem('reloaded-for-build') !== serverBuild) {
+      sessionStorage.setItem('reloaded-for-build', serverBuild);
+      location.reload();
+    }
+  } catch (e) { /* offline or old server — carry on with what we have */ }
+}
 const CLINIC = { jampur: { name: 'Jampur', total: 60, hours: '8:00 AM – 2:00 PM' }, dgkhan: { name: 'DG Khan', total: 50, hours: '4:00 PM – 9:00 PM' } };
 const WA_NUM = '923333162692';
 const I18N = {
@@ -515,14 +546,14 @@ function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;
     ['66%', '28px', '#fbcfe8', '3.8s', '3.1s'], ['90%', '24px', '#f9a8d4', '3.3s', '3.3s'],
   ];
   const box = $('#fallingFlowers');
-  FALLING.forEach(f => {
+  if (box) FALLING.forEach(f => {
     const s = document.createElement('span'); s.className = 'flower'; s.textContent = '✿';
     s.style.left = f[0]; s.style.fontSize = f[1]; s.style.color = f[2];
     s.style.animationDuration = f[3]; s.style.animationDelay = f[4];
     box.appendChild(s);
   });
   setTimeout(() => { const el = $('#splash'); if (el) el.remove(); }, 3700);
-  $('#splash').addEventListener('click', () => { const el = $('#splash'); if (el) el.remove(); });
+  on('splash', 'click', () => { const el = $('#splash'); if (el) el.remove(); });
 })();
 
 // ---- Date boxes: digits only, auto-advance (original DateParts behaviour) ----
@@ -540,10 +571,10 @@ wireDateBoxes('#aDay', '#aMonth', '#aYear');
 // Patient date boxes: weekday strip + next token follow the typed date,
 // so booking for tomorrow / next week shows that date's weekday and
 // that date's next token right away.
-['#dDay', '#dMonth', '#dYear'].forEach(sel => $(sel).addEventListener('input', () => {
+['#dDay', '#dMonth', '#dYear'].forEach(sel => { const el = $(sel); if (!el) return; el.addEventListener('input', () => {
   updateWeekdayHint('#d', '#weekdayHint');
   if (selectedDateFrom('#d')) loadNext();
-}));
+}); });
 
 // ---- Next token + booking ----
 // The next-token box follows the date in the booking boxes (not just
@@ -573,10 +604,10 @@ function closeSheets() {
   $('#sheetOverlay').classList.add('hidden');
   document.querySelectorAll('.sheet').forEach(s => s.classList.add('hidden'));
 }
-$('#sheetOverlay').onclick = closeSheets;
+onClick('sheetOverlay', closeSheets);
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheets(); });
-$('#clinicSheetCancel').onclick = closeSheets;
-$('#histSheetCancel').onclick = closeSheets;
+onClick('clinicSheetCancel', closeSheets);
+onClick('histSheetCancel', closeSheets);
 
 // Booking clinic: one select-style field; tapping it opens the sheet.
 function refreshClinicTrigger() {
@@ -593,9 +624,9 @@ function setClinic(c) {
   closeSheets();
   loadNext();
 }
-$('#clinicTrigger').onclick = () => openSheet('clinicSheet');
-$('#clinicJampur').onclick = () => setClinic('jampur');
-$('#clinicDg').onclick = () => setClinic('dgkhan');
+onClick('clinicTrigger', () => openSheet('clinicSheet'));
+onClick('clinicJampur', () => setClinic('jampur'));
+onClick('clinicDg', () => setClinic('dgkhan'));
 
 function renderSlip(b) {
   const T = t();
@@ -631,12 +662,13 @@ function openLive() {
   $('#live').style.display = 'flex';
   try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch (e) { /* fullscreen is a bonus */ }
 }
-$('#liveClose').onclick = () => {
-  $('#live').style.display = 'none';
+onClick('liveClose', () => {
+  const lv = $('#live');
+  if (lv) lv.style.display = 'none';
   try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { /* ignore */ }
-};
+});
 
-$('#bookForm').addEventListener('submit', async e => {
+on('bookForm', 'submit', async e => {
   e.preventDefault();
   const T = t();
   const errBox = $('#formErr'); errBox.classList.add('hidden'); errBox.textContent = '';
@@ -661,7 +693,7 @@ $('#bookForm').addEventListener('submit', async e => {
 });
 
 // ---- Token check ----
-$('#checkForm').addEventListener('submit', async e => {
+on('checkForm', 'submit', async e => {
   e.preventDefault();
   const T = t();
   const errBox = $('#checkErr'); errBox.classList.add('hidden');
@@ -721,7 +753,7 @@ function evaluateReport(testId, v) {
   if (v >= 200) return { tone: 'bad', title: T.resRandomHigh, detail: T.randomHighDetail };
   return { tone: 'info', title: T.resBelow200, detail: T.randomLowDetail };
 }
-$('#rcForm').addEventListener('submit', e => {
+on('rcForm', 'submit', e => {
   e.preventDefault();
   const T = t();
   const errBox = $('#rcErr'); errBox.classList.add('hidden');
@@ -737,7 +769,7 @@ $('#rcForm').addEventListener('submit', e => {
 });
 
 // ---- Menu / language ----
-$('#menuBtn').onclick = () => $('#menu').classList.toggle('hidden');
+onClick('menuBtn', () => { const m = $('#menu'); if (m) m.classList.toggle('hidden'); });
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('site-lang', lang); applyLang(); $('#menu').classList.add('hidden'); loadNext(); });
 ['mBook', 'mCheck', 'mLoc', 'mDoctor', 'mGuide'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = () => $('#menu').classList.add('hidden'); });
 // The ONLY way into the admin side: the admin deliberately taps Admin
@@ -745,7 +777,7 @@ document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang =
 // panel opens after the location prompt (showAdmin gates on location);
 // without one, the login form opens first. Location is never requested
 // anywhere else — never on the patient site, never on page load.
-$('#mAdmin').onclick = () => { $('#menu').classList.add('hidden'); if (adminToken) showAdmin(); else openLogin(); };
+onClick('mAdmin', () => { const m = $('#menu'); if (m) m.classList.add('hidden'); if (adminToken) showAdmin(); else openLogin(); });
 
 // ---- Admin: a completely separate full view, like the original ----
 // When the admin is logged in, the ENTIRE patient site is hidden
@@ -770,18 +802,44 @@ async function showAdmin() {
   $('#siteView').classList.add('hidden');
   $('#adminView').classList.remove('hidden');
   $('#livePanel').classList.add('hidden');
-  applyLang();
+  // Clock FIRST: it must tick even if anything below throws, so the
+  // header can never again sit frozen at "--:--:--" on a blank page.
+  startAdminClock();
+  // Language must never block the panel: one bad label or missing
+  // element used to abort everything after it (register load, clock).
+  try { applyLang(); } catch (e) { /* carry on — the register still loads */ }
   loadAdmin();
   startPresence();
   startSync();
-  startAdminClock();
+  // Watchdog: the admin body must NEVER stay blank. Loads are capped at
+  // 20s by withTimeout, so if 25s after opening NOTHING is visible
+  // (no loading spinner, no error, no register) something went wrong
+  // outside the load path — force the visible error box with retry.
+  armAdminWatchdog();
   window.scrollTo(0, 0);
+}
+// If the admin view is open and History is not showing, one of the
+// loading / error / body blocks must be visible. Otherwise show the
+// error box with a retry button — never a blank cream page.
+let adminWatchdogTimer = null;
+function armAdminWatchdog() {
+  if (adminWatchdogTimer) clearTimeout(adminWatchdogTimer);
+  adminWatchdogTimer = setTimeout(() => {
+    adminWatchdogTimer = null;
+    const view = $('#adminView');
+    if (!view || view.classList.contains('hidden')) return;
+    const hist = $('#histSec');
+    if (hist && !hist.classList.contains('hidden')) return; // History is showing — body is hidden on purpose
+    const anyVisible = ['#adminLoading', '#adminError', '#adminBody'].some(sel => { const el = $(sel); return el && !el.classList.contains('hidden'); });
+    if (!anyVisible) showAdminError('Data load nahi ho saka.', 'Register khul nahi saka — internet ya server ka masla ho sakta hai. Dobara try karein.', 'Dobara Try Karein', () => loadAdmin());
+  }, 25000);
 }
 function showSite() {
   hideLocGate();
   stopPresence();
   stopSync();
   stopAdminClock();
+  if (adminWatchdogTimer) { clearTimeout(adminWatchdogTimer); adminWatchdogTimer = null; }
   $('#adminView').classList.add('hidden');
   $('#siteView').classList.remove('hidden');
   applyLang();
@@ -802,9 +860,9 @@ function openLogin() {
   const saved = localStorage.getItem('admin_email');
   if (saved) { $('#lgEmail').value = saved; $('#lgRemember').checked = true; }
 }
-$('#loginClose').onclick = () => $('#loginModal').classList.add('hidden');
-$('#forgotBtn').onclick = () => $('#forgotBox').classList.toggle('hidden');
-$('#loginForm').addEventListener('submit', async e => {
+onClick('loginClose', () => { const m = $('#loginModal'); if (m) m.classList.add('hidden'); });
+onClick('forgotBtn', () => { const b = $('#forgotBox'); if (b) b.classList.toggle('hidden'); });
+on('loginForm', 'submit', async e => {
   e.preventDefault();
   const remember = $('#lgRemember').checked;
   const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -816,11 +874,11 @@ $('#loginForm').addEventListener('submit', async e => {
   $('#loginModal').classList.add('hidden');
   completeLoginIfLocated();
 });
-$('#sendOtp').onclick = async () => {
+onClick('sendOtp', async () => {
   const r = await fetch('/api/admin/forgot', { method: 'POST' }).then(r => r.json());
   alert(r.error || 'OTP sent to drwasifdiabetes@gmail.com — check Inbox / Spam. Valid 10 minutes.');
-};
-$('#resetBtn').onclick = async () => {
+});
+onClick('resetBtn', async () => {
   const r = await fetch('/api/admin/reset-password', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ otp: $('#otpCode').value, newPassword: $('#newPass').value }) }).then(r => r.json());
   if (r.error) { $('#loginErr').textContent = r.error; return; }
@@ -828,18 +886,20 @@ $('#resetBtn').onclick = async () => {
   pendingLogin = { token: r.token, remember: $('#lgRemember').checked, email: $('#lgEmail').value };
   $('#loginModal').classList.add('hidden');
   completeLoginIfLocated();
-};
-$('#logoutBtn').onclick = () => doLogout();
-$('#backToSite').onclick = () => showSite();
+});
+onClick('logoutBtn', () => doLogout());
+onClick('backToSite', () => showSite());
 // ---- Admin header clock — small live pill, 12-hour time with seconds ----
 // e.g. "🕐 5:42:18 PM". Never 24-hour. Ticks every second while the
 // admin panel is open; the automatic day-change system itself stays
 // silent — no visible box anywhere.
 let clockTimer = null;
 function tickAdminClock() {
-  const el = $('#adminClock');
-  if (!el) return;
-  el.textContent = '🕐 ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+  try {
+    const el = $('#adminClock');
+    if (!el) return;
+    el.textContent = '🕐 ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit', hour12: true });
+  } catch (e) { /* the clock must never kill the panel */ }
 }
 function startAdminClock() { stopAdminClock(); tickAdminClock(); clockTimer = setInterval(tickAdminClock, 1000); }
 function stopAdminClock() { if (clockTimer) { clearInterval(clockTimer); clockTimer = null; } }
@@ -945,13 +1005,16 @@ async function ensureAdminLocation() {
 function showLocGate(reason, showSteps) {
   const T = t();
   const err = $('#locGateErr');
-  err.textContent = reason === 'denied' ? T.locErrDenied : reason === 'unsupported' ? T.locErrUnsupported : T.locErrOff;
-  err.classList.remove('hidden');
+  if (err) {
+    err.textContent = reason === 'denied' ? T.locErrDenied : reason === 'unsupported' ? T.locErrUnsupported : T.locErrOff;
+    err.classList.remove('hidden');
+  }
   const steps = document.querySelector('#locGate .loc-steps');
   if (steps) steps.classList.toggle('hidden', !showSteps);
-  $('#locGate').classList.remove('hidden');
+  const gate = $('#locGate');
+  if (gate) gate.classList.remove('hidden');
 }
-function hideLocGate() { $('#locGate').classList.add('hidden'); }
+function hideLocGate() { const g = $('#locGate'); if (g) g.classList.add('hidden'); }
 // Called after a successful Gmail+password login (or password reset):
 // location first — only once it is allowed does the login complete.
 async function completeLoginIfLocated() {
@@ -963,8 +1026,8 @@ async function completeLoginIfLocated() {
   if (p.remember) localStorage.setItem('admin_email', p.email); else localStorage.removeItem('admin_email');
   showAdmin();
 }
-$('#locRetry').onclick = () => { hideLocGate(); if (pendingLogin) completeLoginIfLocated(); else showAdmin(); };
-$('#locBack').onclick = () => { pendingLogin = null; hideLocGate(); showSite(); };
+onClick('locRetry', () => { hideLocGate(); if (pendingLogin) completeLoginIfLocated(); else showAdmin(); });
+onClick('locBack', () => { pendingLogin = null; hideLocGate(); showSite(); });
 
 // ---- LIVE presence: heartbeat every 15s, list of live admins ----
 // One presence id per browser tab (sessionStorage), so two admins sharing
@@ -1013,8 +1076,8 @@ function renderLive(admins) {
     return `<div class="live-row"><span class="live-row-dot"></span><div class="live-row-main"><b>${names[a.clinic] || a.clinic}</b><span>${esc(bits.join(' · '))}</span></div></div>`;
   }).join('') : '<p class="muted">Koi admin online nahi.</p>';
 }
-$('#liveInd').onclick = () => { const p = $('#livePanel'); p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) presencePing(); };
-$('#livePanelClose').onclick = () => $('#livePanel').classList.add('hidden');
+onClick('liveInd', () => { const p = $('#livePanel'); if (!p) return; p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) presencePing(); });
+onClick('livePanelClose', () => { const p = $('#livePanel'); if (p) p.classList.add('hidden'); });
 
 // ---- Live data sync: quiet register refresh every 5s while admin is open ----
 // Only re-renders when the data actually changed, and never while the
@@ -1060,6 +1123,10 @@ function showAdminError(title, text, btnLabel, onRetry) {
 }
 
 async function loadAdmin() {
+  // Outer guard: ANY unexpected throw in here (a missing element, a bad
+  // data shape) must end in the visible error box with retry — never a
+  // silent blank page behind the header.
+  try {
   $('#histSec').classList.add('hidden');
   $('#adminBody').classList.add('hidden');
   $('#adminError').classList.add('hidden');
@@ -1098,6 +1165,9 @@ async function loadAdmin() {
     return;
   }
   $('#adminBody').classList.remove('hidden');
+  } catch (e) {
+    try { showAdminError('Register dikhaya nahi ja saka.', 'Kuch ghalat ho gaya — dobara try karein.', 'Dobara Try Karein', () => loadAdmin()); } catch (_) { /* last resort: never fail silently */ }
+  }
 }
 
 function countsFor(data, c) {
@@ -1124,7 +1194,7 @@ function renderAdmin(data, date) {
     const k = countsFor(data, c);
     return `<button type="button" class="loc-tab ${adminLoc === c ? 'on' : ''}" data-loc="${c}"><b>${CLINIC[c].name}</b><span>Booked ${k.booked} / ${k.total} · Pending ${k.pending} · Complete ${k.complete}</span></button>`;
   }).join('');
-  document.querySelectorAll('#locTabs .loc-tab').forEach(b => b.onclick = () => { adminLoc = b.dataset.loc; renderAdmin(data, date); presencePing(); });
+  document.querySelectorAll('#locTabs .loc-tab').forEach(b => b.onclick = () => { adminLoc = b.dataset.loc; try { renderAdmin(data, date); } catch (e) { /* keep the last good view */ } presencePing(); });
   // Stats: Total Token / Booked / Pending (Laal) / Complete (Sabz) / Baqi
   const k = countsFor(data, adminLoc);
   $('#counts').innerHTML = [
@@ -1324,7 +1394,7 @@ function openAddForm(n, date) {
 }
 
 // ---- Settings (daily totals) ----
-$('#settingsForm').addEventListener('submit', async e => {
+on('settingsForm', 'submit', async e => {
   e.preventDefault();
   const j = parseInt($('#totJ').value, 10), d = parseInt($('#totD').value, 10);
   const msg = $('#settingsMsg');
@@ -1340,26 +1410,27 @@ $('#settingsForm').addEventListener('submit', async e => {
 });
 
 // ---- Admin date boxes: a full valid date reloads the register ----
-['#aDay', '#aMonth', '#aYear'].forEach(sel => $(sel).addEventListener('input', () => {
+['#aDay', '#aMonth', '#aYear'].forEach(sel => { const el = $(sel); if (!el) return; el.addEventListener('input', () => {
   updateWeekdayHint('#a', '#adminWeekdayHint', { banner: true });
   const d = dateFromBoxes($('#aDay').value, $('#aMonth').value, $('#aYear').value);
   if (d) { $('#aDateErr').classList.add('hidden'); loadAdmin(); }
   else if ($('#aDay').value && $('#aMonth').value && $('#aYear').value) $('#aDateErr').classList.remove('hidden');
-}));
+}); });
 
 // ---- History: small button at the top; the clinic choice opens as a
 // white sheet (never an inline line inside the panel). Picking a clinic
 // opens only that clinic's dates, newest first, with that clinic's
 // Total / Complete counts. "Change Clinic" reopens the same sheet.
 let histClinic = 'jampur';
-$('#histBtn').onclick = () => {
+onClick('histBtn', () => {
   const sec = $('#histSec');
-  if (!sec.classList.contains('hidden')) { sec.classList.add('hidden'); $('#adminBody').classList.remove('hidden'); return; }
+  if (!sec) return;
+  if (!sec.classList.contains('hidden')) { sec.classList.add('hidden'); const b = $('#adminBody'); if (b) b.classList.remove('hidden'); return; }
   openSheet('histSheet');
-};
-$('#histChange').onclick = () => openSheet('histSheet');
-$('#histPickJ').onclick = () => pickHistClinic('jampur');
-$('#histPickD').onclick = () => pickHistClinic('dgkhan');
+});
+onClick('histChange', () => openSheet('histSheet'));
+onClick('histPickJ', () => pickHistClinic('jampur'));
+onClick('histPickD', () => pickHistClinic('dgkhan'));
 async function pickHistClinic(c) {
   histClinic = c;
   closeSheets();
@@ -1385,7 +1456,7 @@ async function pickHistClinic(c) {
     sec.classList.add('hidden'); $('#adminBody').classList.remove('hidden'); loadAdmin();
   });
 }
-$('#histClose').onclick = () => { $('#histSec').classList.add('hidden'); $('#adminBody').classList.remove('hidden'); };
+onClick('histClose', () => { const h = $('#histSec'), b = $('#adminBody'); if (h) h.classList.add('hidden'); if (b) b.classList.remove('hidden'); });
 
 // ---- Editable Time Table (very end of the admin page) ----
 function renderTimeTable() {
@@ -1478,22 +1549,26 @@ function guiderAsk(q) {
   msgs.scrollTop = msgs.scrollHeight;
   setTimeout(() => { thinking.remove(); guiderSay(guiderAnswer(q)); }, 350);
 }
-$('#gSend').onclick = () => { guiderAsk($('#gInput').value); $('#gInput').value = ''; };
-$('#gInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('#gSend').click(); });
-$('#gMic').onclick = () => {
+onClick('gSend', () => { const i = $('#gInput'); if (!i) return; guiderAsk(i.value); i.value = ''; });
+on('gInput', 'keydown', e => { if (e.key === 'Enter') { const b = $('#gSend'); if (b) b.click(); } });
+onClick('gMic', () => {
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) { alert('Is browser mein voice input nahi hai — sawal likh kar poochein.'); return; }
   const rec = new SR(); rec.lang = lang === 'en' ? 'en-US' : 'ur-PK';
-  $('#gMic').classList.add('live'); $('#gInput').placeholder = t().aiListening;
+  const mic = $('#gMic'), inp = $('#gInput');
+  if (mic) mic.classList.add('live');
+  if (inp) inp.placeholder = t().aiListening;
   rec.onresult = e => guiderAsk(e.results[0][0].transcript);
-  rec.onend = rec.onerror = () => { $('#gMic').classList.remove('live'); $('#gInput').placeholder = t().aiPlaceholder; };
-  try { rec.start(); } catch (e) { $('#gMic').classList.remove('live'); }
-};
-$('#gClose').onclick = () => { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } speakingIdx = null; $('#guiderPanel').classList.remove('open'); };
+  rec.onend = rec.onerror = () => { if (mic) mic.classList.remove('live'); if (inp) inp.placeholder = t().aiPlaceholder; };
+  try { rec.start(); } catch (e) { if (mic) mic.classList.remove('live'); }
+});
+onClick('gClose', () => { try { speechSynthesis.cancel(); } catch (e) { /* ignore */ } speakingIdx = null; const p = $('#guiderPanel'); if (p) p.classList.remove('open'); });
 // draggable Guider button
 (function () {
   const btn = $('#guiderBtn'), panel = $('#guiderPanel');
-  const saved = JSON.parse(localStorage.getItem('guider-pos') || 'null');
+  if (!btn || !panel) return; // missing element must never kill the script
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem('guider-pos') || 'null'); } catch (e) { saved = null; }
   if (saved) { btn.style.right = 'auto'; btn.style.left = saved.x + 'px'; btn.style.top = saved.y + 'px'; btn.style.bottom = 'auto'; }
   let sx, sy, ox, oy, moved = false, suppress = false, suppressClick = false;
   btn.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; const r = btn.getBoundingClientRect(); ox = r.left; oy = r.top; moved = false; btn.setPointerCapture(e.pointerId); });
@@ -1524,7 +1599,16 @@ $('#gClose').onclick = () => { try { speechSynthesis.cancel(); } catch (e) { /* 
 // NEVER auto-open the admin view and NEVER ask for location on page
 // load: patients must never see a location prompt.
 fillDateBoxes('#d', todayStr()); fillDateBoxes('#a', todayStr());
-applyLang(); loadNext();
+// Language must never kill the page at load: if applyLang throws, the
+// booking form and the admin menu still have to work.
+try { applyLang(); } catch (e) { /* carry on in the default language */ }
+loadNext();
+// If this tab is running a stale cached build after a deploy, reload
+// once so it picks up the new files (silent; only on the patient site).
+checkBuildFresh();
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && $('#siteView') && !$('#siteView').classList.contains('hidden')) checkBuildFresh();
+});
 // Patient site next-token card refreshes live every 5s while it is open,
 // so a token taken at the clinic shows up here too.
 setInterval(() => { if (!$('#siteView').classList.contains('hidden')) loadNext(); }, 5000);
