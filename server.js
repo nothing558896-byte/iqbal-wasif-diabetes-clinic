@@ -229,6 +229,46 @@ app.post('/api/admin/reset-password', async (req, res) => {
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
+// ---- admin presence (LIVE indicator) ----
+// In-memory only: each admin client heartbeats every 15s with its clinic
+// and a per-device id (one id per browser tab). Entries expire after 45s
+// of silence, so the LIVE list only shows admins who are actually online
+// right now. `since` is when that device first heartbeated (went live).
+// Keyed by device id so two admins sharing one account still count as
+// two devices, even from the same clinic.
+// LOCATION IS MANDATORY: the client only opens the admin panel after the
+// admin allows location. The heartbeat therefore carries the admin's
+// approximate location — rounded coordinates (2 decimals, area-level
+// only) plus an approximate area/city name from client-side reverse
+// geocoding. Never an exact address, never precise coordinates, and
+// nothing is stored in the database — memory only, 45s expiry.
+const presence = new Map();
+function round2(v) {
+  const n = Number(v);
+  if (!Number.isFinite(n)) return null;
+  return Math.round(n * 100) / 100;
+}
+app.post('/api/admin/presence', requireAdmin, (req, res) => {
+  const { clinic, device, deviceId, lat, lng, area } = req.body || {};
+  const now = Date.now();
+  if ((clinic === 'jampur' || clinic === 'dgkhan') && deviceId) {
+    const prev = presence.get(deviceId);
+    const rlat = round2(lat), rlng = round2(lng);
+    const loc = (rlat !== null && rlng !== null && Math.abs(rlat) <= 90 && Math.abs(rlng) <= 180)
+      ? { lat: rlat, lng: rlng } : null;
+    const cleanArea = typeof area === 'string' && area.trim() ? area.trim().slice(0, 80) : '';
+    presence.set(deviceId, {
+      clinic, device: device || '', since: prev ? prev.since : now, lastSeen: now,
+      lat: loc ? loc.lat : (prev ? prev.lat : null),
+      lng: loc ? loc.lng : (prev ? prev.lng : null),
+      area: cleanArea || (prev ? prev.area : ''),
+    });
+  }
+  for (const [k, v] of presence) if (now - v.lastSeen > 45000) presence.delete(k);
+  const admins = [...presence.values()].map(v => ({ clinic: v.clinic, device: v.device, since: v.since, lat: v.lat ?? null, lng: v.lng ?? null, area: v.area || '' }));
+  res.json({ online: [...new Set(admins.map(a => a.clinic))], admins });
+});
+
 // ---- admin API ----
 app.get('/api/admin/register', requireAdmin, async (req, res) => {
   try {

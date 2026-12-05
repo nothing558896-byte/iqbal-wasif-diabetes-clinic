@@ -85,6 +85,27 @@ mix: {
   aiQuick: ['Token kaise book karoon?', 'Clinic ki timings kya hain?', 'Apna token kaise check karoon?', 'HbA1c kitna hona chahiye?'],
   aiMicLabel: 'Bol kar sawal poochhein', aiMicStopLabel: 'Sunna band karein', aiListening: 'Sun raha hoon — boliye…',
   aiSpeakLabel: 'Jawab sunein', aiStopSpeakLabel: 'Awaaz band karein',
+  guideTitle: 'Register Guide',
+  guideText: 'All changes made here apply to the patient site instantly. Token times and WhatsApp messages are generated from the Settings and Time Table below.',
+  lgNotArr: 'Not Arrived', lgPend: 'Pending — Arrived', lgComp: 'Complete',
+  lgHint: 'Side button: 1st tap = Arrived · 2nd tap = Complete',
+  setTitle: '⚙️ Daily Token Settings', setSub: 'Daily token limit for each clinic.',
+  totJ: 'Jampur — tokens per day', totD: 'DG Khan — tokens per day',
+  saveSettings: 'Save Settings', nextTitle: 'Next Token — Patient Site',
+  ttTitle: '🕐 Time Table', ttSub: 'Token ranges and their times — for both clinics.',
+  loginTitle: 'Admin Login', lblEmail: 'Admin Email', lblPass: 'Password', rememberT: 'Remember me', loginBtn: 'Login', forgotT: 'Forgot Password',
+  forgotText: 'A 6-digit verification code will be sent to the admin email address. The code is valid for 10 minutes.',
+  sendCode: 'Send Code', resetBtn: 'Set New Password & Login', cancelT: 'Cancel',
+  liveNote: 'Location shown is approximate area only — never an exact address.',
+  locGateTitle: 'Location Required',
+  locGateText: 'Location must be turned on before the Admin Panel opens, so the LIVE list can show which admin is online and from where. Only an approximate area is shown — never an exact address.',
+  locStep1: 'Turn on your phone Location / GPS.',
+  locStep2: 'In Chrome: Site settings → Location → Allow.',
+  locStep3: 'Then tap Try Again below.',
+  locTryAgain: 'Try Again', locBack: '← Back to Website',
+  locErrDenied: 'Location permission was not allowed. Tap Try Again to allow it.',
+  locErrOff: 'Location could not be found — your GPS may be off. Turn it on and tap Try Again.',
+  locErrUnsupported: 'This browser cannot share location. Please open the site in Chrome on your phone.',
 },
 en: {
   title: 'Iqbal Wasif Diabetes Clinic', headerSub: 'Dr. Wasif Iqbal · Jampur & DG Khan · Sunday Closed',
@@ -164,6 +185,27 @@ en: {
   aiQuick: ['How do I book a token?', 'What are the clinic timings?', 'How do I check my token?', 'What should my HbA1c be?'],
   aiMicLabel: 'Ask by speaking', aiMicStopLabel: 'Stop listening', aiListening: 'Listening — please speak…',
   aiSpeakLabel: 'Listen to the answer', aiStopSpeakLabel: 'Stop the voice',
+  guideTitle: 'Register Guide',
+  guideText: 'All changes made here apply to the patient site instantly. Token times and WhatsApp messages are generated from the Settings and Time Table below.',
+  lgNotArr: 'Not Arrived', lgPend: 'Pending — Arrived', lgComp: 'Complete',
+  lgHint: 'Side button: 1st tap = Arrived · 2nd tap = Complete',
+  setTitle: '⚙️ Daily Token Settings', setSub: 'Daily token limit for each clinic.',
+  totJ: 'Jampur — tokens per day', totD: 'DG Khan — tokens per day',
+  saveSettings: 'Save Settings', nextTitle: 'Next Token — Patient Site',
+  ttTitle: '🕐 Time Table', ttSub: 'Token ranges and their times — for both clinics.',
+  loginTitle: 'Admin Login', lblEmail: 'Admin Email', lblPass: 'Password', rememberT: 'Remember me', loginBtn: 'Login', forgotT: 'Forgot Password',
+  forgotText: 'A 6-digit verification code will be sent to the admin email address. The code is valid for 10 minutes.',
+  sendCode: 'Send Code', resetBtn: 'Set New Password & Login', cancelT: 'Cancel',
+  liveNote: 'Location shown is approximate area only — never an exact address.',
+  locGateTitle: 'Location Required',
+  locGateText: 'Location must be turned on before the Admin Panel opens, so the LIVE list can show which admin is online and from where. Only an approximate area is shown — never an exact address.',
+  locStep1: 'Turn on your phone Location / GPS.',
+  locStep2: 'In Chrome: Site settings → Location → Allow.',
+  locStep3: 'Then tap Try Again below.',
+  locTryAgain: 'Try Again', locBack: '← Back to Website',
+  locErrDenied: 'Location permission was not allowed. Tap Try Again to allow it.',
+  locErrOff: 'Location could not be found — your GPS may be off. Turn it on and tap Try Again.',
+  locErrUnsupported: 'This browser cannot share location. Please open the site in Chrome on your phone.',
 },
 ur: {
   title: 'اقبال واصف ذیابیطس کلینک', headerSub: 'ڈاکٹر واصف اقبال · جام پور اور ڈی جی خان · اتوار بند',
@@ -244,6 +286,27 @@ ur: {
   aiQuick: ['ٹوکن کیسے بک کروں؟', 'کلینک کی ٹائمنگ کیا ہے؟', 'اپنا ٹوکن کیسے چیک کروں؟', 'HbA1c کتنا ہونا چاہیے؟'],
   aiMicLabel: 'بول کر سوال پوچھیں', aiMicStopLabel: 'سننا بند کریں', aiListening: 'سن رہا ہوں — بولیے…',
   aiSpeakLabel: 'جواب سنیں', aiStopSpeakLabel: 'آواز بند کریں',
+  guideTitle: 'رجسٹر گائیڈ',
+  guideText: 'یہاں کی گئی ہر تبدیلی مریضوں کی سائٹ پر فوراً لاگو ہوتی ہے۔ ٹوکن کا وقت اور واٹس ایپ پیغامات نیچے والی سیٹنگز اور ٹائم ٹیبل سے بنتے ہیں۔',
+  lgNotArr: 'نہیں آئے', lgPend: 'زیر التوا — آ گئے', lgComp: 'مکمل',
+  lgHint: 'سائیڈ بٹن: پہلا کلک = آ گئے · دوسرا کلک = مکمل',
+  setTitle: '⚙️ روزانہ ٹوکن سیٹنگز', setSub: 'ہر کلینک کے روزانہ ٹوکن کی حد۔',
+  totJ: 'جامپور — روزانہ ٹوکن', totD: 'ڈی جی خان — روزانہ ٹوکن',
+  saveSettings: 'سیٹنگز محفوظ کریں', nextTitle: 'اگلا ٹوکن — مریض سائٹ',
+  ttTitle: '🕐 ٹائم ٹیبل', ttSub: 'ٹوکن کی حدیں اور ان کے اوقات — دونوں کلینکس کے لیے۔',
+  loginTitle: 'ایڈمن لاگ ان', lblEmail: 'ایڈمن ای میل', lblPass: 'پاس ورڈ', rememberT: 'مجھے یاد رکھیں', loginBtn: 'لاگ ان', forgotT: 'پاس ورڈ بھول گئے',
+  forgotText: 'ایڈمن ای میل پر 6 ہندسوں کا تصدیقی کوڈ بھیجا جائے گا۔ کوڈ 10 منٹ کے لیے کارآمد ہے۔',
+  sendCode: 'کوڈ بھیجیں', resetBtn: 'نیا پاس ورڈ لگائیں اور لاگ ان کریں', cancelT: 'منسوخ کریں',
+  liveNote: 'لوکیشن صرف تقریبی علاقہ دکھاتی ہے — درست پتہ کبھی نہیں۔',
+  locGateTitle: 'لوکیشن درکار ہے',
+  locGateText: 'ایڈمن پینل کھولنے سے پہلے لوکیشن آن کرنا ضروری ہے، تاکہ LIVE لسٹ میں دکھایا جا سکے کہ کون سا ایڈمن کہاں سے آن لائن ہے۔ صرف تقریبی علاقہ دکھایا جاتا ہے — درست پتہ نہیں۔',
+  locStep1: 'فون کی Location / GPS آن کریں۔',
+  locStep2: 'Chrome میں سائٹ سیٹنگز کھولیں → Location → Allow کریں۔',
+  locStep3: 'پھر نیچے Try Again دبائیں۔',
+  locTryAgain: 'دوبارہ کوشش کریں', locBack: '← ویب سائٹ پر واپس',
+  locErrDenied: 'لوکیشن کی اجازت نہیں ملی۔ اجازت دینے کے لیے Try Again دبائیں۔',
+  locErrOff: 'لوکیشن نہیں مل سکی — شاید GPS بند ہے۔ آن کر کے Try Again دبائیں۔',
+  locErrUnsupported: 'یہ براؤزر لوکیشن شیئر نہیں کر سکتا۔ سائٹ فون پر Chrome میں کھولیں۔',
 },
 };
 const REGULAR_TESTS = {
@@ -259,7 +322,26 @@ const CONTROL_TIPS = {
 
 let lang = localStorage.getItem('site-lang') || 'mix';
 let clinic = 'jampur';
-let adminToken = localStorage.getItem('admin_token') || '';
+let adminToken = loadSession();
+// "Remember me" sessions live in localStorage (they survive the browser
+// closing); without it the session lives in sessionStorage and ends with
+// the browser session — like the original. The old 'admin_token' key is
+// still read once, for sessions saved by the earlier package.
+function loadSession() {
+  try {
+    return localStorage.getItem('admin_session') || sessionStorage.getItem('admin_session') || localStorage.getItem('admin_token') || '';
+  } catch (e) { return ''; }
+}
+function storeSession(token, remember) {
+  try {
+    localStorage.removeItem('admin_session'); sessionStorage.removeItem('admin_session'); localStorage.removeItem('admin_token');
+    if (remember) localStorage.setItem('admin_session', token);
+    else sessionStorage.setItem('admin_session', token);
+  } catch (e) { try { localStorage.setItem('admin_token', token); } catch (_) { /* ignore */ } }
+}
+function clearSession() {
+  try { localStorage.removeItem('admin_session'); sessionStorage.removeItem('admin_session'); localStorage.removeItem('admin_token'); } catch (e) { /* ignore */ }
+}
 let lastBooking = null;
 const t = () => I18N[lang] || I18N.mix;
 
@@ -275,6 +357,8 @@ function applyLang() {
     b.classList.toggle('on', b.dataset.lang === lang);
     const c = b.querySelector('.lang-check'); if (c) c.style.visibility = b.dataset.lang === lang ? 'visible' : 'hidden';
   });
+  // Menu shows "Admin Panel" while a session exists, "Admin Login" otherwise (original).
+  const ml = $('#mAdminLabel'); if (ml) ml.textContent = adminToken ? T.menuAdminPanel : T.menuAdminLogin;
   $('#regularTests').innerHTML = REGULAR_TESTS[lang].map(x => `<li>${x}</li>`).join('');
   $('#tipsList').innerHTML = CONTROL_TIPS[lang].map(x => `<li>${x}</li>`).join('');
   $('#chips').innerHTML = T.aiQuick.map(c => `<button class="chip" type="button">${c}</button>`).join('');
@@ -565,9 +649,56 @@ $('#rcForm').addEventListener('submit', e => {
 $('#menuBtn').onclick = () => $('#menu').classList.toggle('hidden');
 document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; localStorage.setItem('site-lang', lang); applyLang(); $('#menu').classList.add('hidden'); loadNext(); });
 ['mBook', 'mCheck', 'mLoc', 'mDoctor', 'mGuide'].forEach(id => { const el = document.getElementById(id); if (el) el.onclick = () => $('#menu').classList.add('hidden'); });
-$('#mAdmin').onclick = () => { $('#menu').classList.add('hidden'); openLogin(); };
+$('#mAdmin').onclick = () => { $('#menu').classList.add('hidden'); if (adminToken) showAdmin(); else openLogin(); };
 
-// ---- Admin (API unchanged) ----
+// ---- Admin: a completely separate full view, like the original ----
+// When the admin is logged in, the ENTIRE patient site is hidden
+// (header, splash, booking, token check, locations, sugar guide, Guider,
+// footer) and ONLY the admin panel shows. Logout / "Website" returns to
+// the patient site. The login modal itself is unchanged.
+let adminLoc = 'dgkhan'; // original Admin.tsx default location tab
+let adminBlocks = []; // chart blocks from /api/time-blocks
+let ttDrafts = { jampur: [], dgkhan: [] };
+let ttDirty = { jampur: false, dgkhan: false };
+let presenceTimer = null;
+let syncTimer = null;
+let lastAdminKey = '';
+
+async function showAdmin() {
+  // Location is mandatory: the panel opens only after it is allowed.
+  if (!adminLocInfo) {
+    const ok = await ensureAdminLocation();
+    if (!ok) return; // gate is showing; Try Again resumes from here
+  }
+  hideLocGate();
+  $('#siteView').classList.add('hidden');
+  $('#adminView').classList.remove('hidden');
+  $('#livePanel').classList.add('hidden');
+  applyLang();
+  loadAdmin();
+  startPresence();
+  startSync();
+  window.scrollTo(0, 0);
+}
+function showSite() {
+  hideLocGate();
+  stopPresence();
+  stopSync();
+  $('#adminView').classList.add('hidden');
+  $('#siteView').classList.remove('hidden');
+  applyLang();
+  loadNext();
+  window.scrollTo(0, 0);
+}
+function doLogout() {
+  adminToken = '';
+  pendingLogin = null;
+  adminLocInfo = null;
+  locDenyCount = 0;
+  clearSession();
+  try { sessionStorage.removeItem('presence_id'); } catch (e) { /* ignore */ }
+  showSite();
+}
 function openLogin() {
   $('#loginModal').classList.remove('hidden');
   const saved = localStorage.getItem('admin_email');
@@ -581,9 +712,11 @@ $('#loginForm').addEventListener('submit', async e => {
   const r = await fetch('/api/admin/login', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email: $('#lgEmail').value, password: $('#lgPass').value, remember }) }).then(r => r.json());
   if (r.error) { $('#loginErr').textContent = r.error; return; }
-  adminToken = r.token; localStorage.setItem('admin_token', adminToken);
-  if (remember) localStorage.setItem('admin_email', $('#lgEmail').value); else localStorage.removeItem('admin_email');
-  $('#loginModal').classList.add('hidden'); $('#adminSec').classList.remove('hidden'); loadAdmin();
+  // Login is held here — it completes only after location is allowed
+  // (see completeLoginIfLocated), so no panel opens before that.
+  pendingLogin = { token: r.token, remember, email: $('#lgEmail').value };
+  $('#loginModal').classList.add('hidden');
+  completeLoginIfLocated();
 });
 $('#sendOtp').onclick = async () => {
   const r = await fetch('/api/admin/forgot', { method: 'POST' }).then(r => r.json());
@@ -593,82 +726,508 @@ $('#resetBtn').onclick = async () => {
   const r = await fetch('/api/admin/reset-password', { method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ otp: $('#otpCode').value, newPassword: $('#newPass').value }) }).then(r => r.json());
   if (r.error) { $('#loginErr').textContent = r.error; return; }
-  adminToken = r.token; localStorage.setItem('admin_token', adminToken);
-  $('#loginModal').classList.add('hidden'); $('#adminSec').classList.remove('hidden'); loadAdmin();
+  // Same as login: held until location is allowed, then it completes.
+  pendingLogin = { token: r.token, remember: $('#lgRemember').checked, email: $('#lgEmail').value };
+  $('#loginModal').classList.add('hidden');
+  completeLoginIfLocated();
 };
-$('#logoutBtn').onclick = () => { adminToken = ''; localStorage.removeItem('admin_token'); $('#adminSec').classList.add('hidden'); };
+$('#logoutBtn').onclick = () => doLogout();
+$('#backToSite').onclick = () => showSite();
 async function api(path, body) { return fetch(path, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + adminToken }, body: body ? JSON.stringify(body) : undefined }).then(r => r.json()); }
 function adminDate() { return dateFromBoxes($('#aDay').value, $('#aMonth').value, $('#aYear').value) || todayStr(); }
+function formatDateLong(dateStr) {
+  const d = new Date(dateStr + 'T12:00:00');
+  if (isNaN(d)) return dateStr;
+  return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+}
+function chartTimeFor(clinic, tokenNo) {
+  const b = adminBlocks.find(b => b.clinic === clinic && tokenNo >= b.from_token && tokenNo <= b.to_token);
+  return b ? b.time_text : '';
+}
+function chartSlotsFor(clinic) {
+  const seen = [];
+  adminBlocks.filter(b => b.clinic === clinic).forEach(b => { if (!seen.includes(b.time_text)) seen.push(b.time_text); });
+  return seen;
+}
+
+// ---- LIVE presence + MANDATORY location ----
+// Order (like a bank app): the admin types Gmail + password and taps
+// Login FIRST; only then is location requested. The panel opens only
+// after location is allowed, and the login only completes then — the
+// login is held in memory (pendingLogin) until location is allowed.
+// If location is denied by mistake, a small box offers Try Again, so
+// the admin can re-request location WITHOUT re-typing Gmail/password.
+// If permission is blocked in browser settings, the box also shows
+// the short enable-steps. Location is approximate only: coordinates
+// rounded to 2 decimals + an area/city name from client-side reverse
+// geocoding (Nominatim, best effort). Nothing exact is sent or stored.
+let adminLocInfo = null; // {lat, lng, area} — set once per login
+let pendingLogin = null; // {token, remember, email} — held until location is allowed
+let locDenyCount = 0;
+
+function round2(v) { const n = Number(v); return Number.isFinite(n) ? Math.round(n * 100) / 100 : null; }
+async function reverseGeocode(lat, lng) {
+  try {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 5000);
+    const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&zoom=10`, { signal: ctl.signal, headers: { Accept: 'application/json' } });
+    clearTimeout(timer);
+    const j = await r.json();
+    const a = j && j.address ? j.address : {};
+    const place = a.city || a.town || a.village || a.county || a.state || '';
+    const region = a.state && a.state !== place ? a.state : '';
+    return [place, region, a.country || ''].filter(Boolean).join(', ');
+  } catch (e) { return ''; }
+}
+function requestLocationOnce() {
+  return new Promise((resolve, reject) => {
+    if (!('geolocation' in navigator)) { reject({ code: 0, unsupported: true }); return; }
+    navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 });
+  });
+}
+async function ensureAdminLocation() {
+  if (adminLocInfo) return true;
+  try {
+    const pos = await requestLocationOnce();
+    const lat = round2(pos.coords.latitude), lng = round2(pos.coords.longitude);
+    adminLocInfo = { lat, lng, area: await reverseGeocode(lat, lng) };
+    locDenyCount = 0;
+    return true;
+  } catch (e) {
+    locDenyCount++;
+    if (e && e.unsupported) { showLocGate('unsupported', true); return false; }
+    const code = e && e.code;
+    const reason = code === 1 ? 'denied' : (code === 3 ? 'timeout' : 'unavailable');
+    // First accidental denial: small message + Try Again only.
+    // Denied again (blocked in settings): also show the enable-steps.
+    showLocGate(reason, reason !== 'denied' || locDenyCount > 1);
+    return false;
+  }
+}
+function showLocGate(reason, showSteps) {
+  const T = t();
+  const err = $('#locGateErr');
+  err.textContent = reason === 'denied' ? T.locErrDenied : reason === 'unsupported' ? T.locErrUnsupported : T.locErrOff;
+  err.classList.remove('hidden');
+  const steps = document.querySelector('#locGate .loc-steps');
+  if (steps) steps.classList.toggle('hidden', !showSteps);
+  $('#locGate').classList.remove('hidden');
+}
+function hideLocGate() { $('#locGate').classList.add('hidden'); }
+// Called after a successful Gmail+password login (or password reset):
+// location first — only once it is allowed does the login complete.
+async function completeLoginIfLocated() {
+  const ok = await ensureAdminLocation();
+  if (!ok) return; // gate is showing; Try Again resumes from here
+  const p = pendingLogin; pendingLogin = null;
+  if (!p) return;
+  adminToken = p.token; storeSession(adminToken, p.remember);
+  if (p.remember) localStorage.setItem('admin_email', p.email); else localStorage.removeItem('admin_email');
+  showAdmin();
+}
+$('#locRetry').onclick = () => { hideLocGate(); if (pendingLogin) completeLoginIfLocated(); else showAdmin(); };
+$('#locBack').onclick = () => { pendingLogin = null; hideLocGate(); showSite(); };
+
+// ---- LIVE presence: heartbeat every 15s, list of live admins ----
+// One presence id per browser tab (sessionStorage), so two admins sharing
+// one account still count as two devices — even from the same clinic.
+function presenceId() {
+  try {
+    let id = sessionStorage.getItem('presence_id');
+    if (!id) { id = 'd-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10); sessionStorage.setItem('presence_id', id); }
+    return id;
+  } catch (e) { return 'd-fallback'; }
+}
+function deviceType() { return /Mobi|Android|iPhone|iPad|iPod/.test(navigator.userAgent) ? 'Mobile' : 'Computer'; }
+async function presencePing() {
+  try {
+    const body = { clinic: adminLoc, device: deviceType(), deviceId: presenceId() };
+    if (adminLocInfo) {
+      body.lat = adminLocInfo.lat; body.lng = adminLocInfo.lng;
+      if (adminLocInfo.area) body.area = adminLocInfo.area;
+    }
+    const r = await api('/api/admin/presence', body);
+    if (r && Array.isArray(r.admins)) renderLive(r.admins);
+  } catch (e) { /* keep the last shown state */ }
+}
+function startPresence() { stopPresence(); presencePing(); presenceTimer = setInterval(presencePing, 15000); }
+function stopPresence() { if (presenceTimer) { clearInterval(presenceTimer); presenceTimer = null; } }
+function fmtLiveTime(ts) { if (!ts) return ''; try { return new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+function liveMins(ts) { if (!ts) return ''; const m = Math.max(0, Math.floor((Date.now() - ts) / 60000)); return m < 1 ? 'abhi se' : m + ' min se'; }
+// LIVE dot rule (user's exact rule):
+//   1 admin device online  -> dot STILL (no blink), RED.
+//   2+ admin devices online -> dot GREEN and BLINKING (devices connected).
+function renderLive(admins) {
+  const names = { jampur: 'Jampur', dgkhan: 'DG Khan' };
+  const clinics = [...new Set(admins.map(a => a.clinic))];
+  const multi = admins.length >= 2;
+  const ind = $('#liveInd');
+  ind.classList.toggle('multi', multi);
+  $('#liveText').textContent = multi
+    ? 'LIVE · ' + clinics.map(c => (names[c] || c) + ' online').join(' · ') + ` (${admins.length} admins online)`
+    : 'LIVE · ' + (names[adminLoc] || '') + ' online';
+  const sorted = [...admins].sort((a, b) => (a.clinic === 'jampur' ? -1 : 1));
+  $('#liveList').innerHTML = sorted.length ? sorted.map(a => {
+    const since = a.since ? fmtLiveTime(a.since) : '';
+    const mins = a.since ? liveMins(a.since) : '';
+    const loc = a.area ? '📍 ' + a.area : (a.lat != null && a.lng != null ? `📍 ${a.lat}, ${a.lng}` : '');
+    const bits = [a.device || '', since ? since + ' se live' : '', mins ? '(' + mins + ')' : '', loc].filter(Boolean);
+    return `<div class="live-row"><span class="live-row-dot"></span><div class="live-row-main"><b>${names[a.clinic] || a.clinic}</b><span>${esc(bits.join(' · '))}</span></div></div>`;
+  }).join('') : '<p class="muted">Koi admin online nahi.</p>';
+}
+$('#liveInd').onclick = () => { const p = $('#livePanel'); p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) presencePing(); };
+$('#liveClose').onclick = () => $('#livePanel').classList.add('hidden');
+
+// ---- Live data sync: quiet register refresh every 5s while admin is open ----
+// Only re-renders when the data actually changed, and never while the
+// admin is typing in a form or has a time/add form open — so scroll
+// position and open forms are never reset.
+function startSync() { stopSync(); syncTimer = setInterval(() => refreshAdminData(true), 5000); }
+function stopSync() { if (syncTimer) { clearInterval(syncTimer); syncTimer = null; } }
+function adminBusy() {
+  const ae = document.activeElement;
+  if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA' || ae.tagName === 'SELECT') && $('#adminView').contains(ae)) return true;
+  if (document.querySelector('#register .time-editor:not(.hidden), #register .add-form:not(.hidden)')) return true;
+  return false;
+}
+async function refreshAdminData(quiet) {
+  if ($('#adminView').classList.contains('hidden')) return;
+  if (quiet && adminBusy()) return;
+  const date = adminDate();
+  let data;
+  try { data = await api(`/api/admin/register?date=${date}`); } catch (e) { return; }
+  if (!data || data.error) return;
+  const key = JSON.stringify([data.bookings, data.blocked, data.totals, data.next]);
+  if (quiet && key === lastAdminKey) return; // nothing changed — leave the screen alone
+  lastAdminKey = key;
+  const y = window.scrollY;
+  renderAdmin(data, date);
+  window.scrollTo(0, y);
+}
 
 async function loadAdmin() {
+  $('#histSec').classList.add('hidden');
+  $('#adminBody').classList.add('hidden');
+  $('#adminError').classList.add('hidden');
+  $('#adminLoading').classList.remove('hidden');
   const date = adminDate();
-  const data = await api(`/api/admin/register?date=${date}`);
-  if (data.error) { alert(data.error); return; }
-  $('#nextCards').innerHTML = ['jampur', 'dgkhan'].map(c => `<div class="card" style="margin:0"><b>${CLINIC[c].name}</b> — Next token: <b>${data.next[c].token ?? '—'}</b> ${esc(data.next[c].time || '')}</div>`).join('');
-  const total = data.bookings.length, booked = data.bookings.filter(b => b.status === 'booked').length;
-  const pending = data.bookings.filter(b => b.status === 'pending').length, attended = data.bookings.filter(b => b.status === 'complete').length;
-  $('#counts').innerHTML = `<div class="stat"><b>${booked}</b><span>Booked</span></div><div class="stat"><b>${pending}</b><span>Pending (Laal)</span></div><div class="stat"><b>${attended}</b><span>Complete (Sabz)</span></div>`;
-  const clinicSel = $('#aClinic').value;
-  const rows = data.bookings.filter(b => b.clinic === clinicSel);
-  const blocked = new Set(data.blocked.filter(b => b.clinic === clinicSel).map(b => b.token_no));
-  const totalN = parseInt(data.totals['total_' + clinicSel] || CLINIC[clinicSel].total, 10);
-  let html = '<table><tr><th>Token</th><th>Patient</th><th>Time</th><th>Status</th><th></th></tr>';
-  for (let n = 1; n <= totalN; n++) {
-    const b = rows.find(x => x.token_no === n);
-    if (b) {
-      const action = b.status === 'booked'
-        ? `<button class="btn small" data-status="${b.id}" data-next="pending">✓ Aa Gaye — Pending</button>`
-        : b.status === 'pending'
-          ? `<button class="btn small" data-status="${b.id}" data-next="complete">✓ Complete ✓</button>`
-          : `<span class="pill complete">Complete ✓</span>`;
-      html += `<tr class="st-${b.status}"><td><b>${n}</b></td><td>${esc(b.patient_name)}<br><span class="muted">${esc(b.phone)}</span></td><td>${esc(b.time_text)}<br><button class="btn small ghost" data-time="${b.id}">Time Change</button></td><td>${action}</td><td><button class="btn small" data-wa="${b.id}">WhatsApp</button> <a class="btn small sms" data-sms="${b.id}" style="text-decoration:none">SMS</a>${b.status === 'booked' ? ` <button class="btn small ghost" data-nahi="${b.id}">Nahi Aaye</button>` : ''}${b.status === 'complete' ? ` <button class="btn small" data-shukriya="${b.id}">Shukriya</button>` : ''}</td></tr>`;
-    } else {
-      html += `<tr><td><b>${n}</b></td><td class="muted">— empty —</td><td></td><td><button class="switch ${blocked.has(n) ? 'off' : ''}" data-block="${n}">${blocked.has(n) ? 'Band' : 'On'}</button></td><td></td></tr>`;
+  let data, tb;
+  try {
+    data = await api(`/api/admin/register?date=${date}`);
+    tb = await api('/api/time-blocks');
+  } catch (e) { data = { error: 'Data load nahi ho saka.' }; }
+  $('#adminLoading').classList.add('hidden');
+  if (!data || data.error) {
+    const msg = String((data && data.error) || '');
+    const expired = /unauthorized|login|401/i.test(msg);
+    $('#adminErrorTitle').textContent = expired ? 'Login session khatam ho gaya hai.' : 'Data load nahi ho saka.';
+    $('#adminErrorText').textContent = expired ? 'Dobara login karein.' : msg;
+    const btn = $('#adminErrorBtn');
+    btn.textContent = expired ? 'Login Page Par Jayein' : 'Dobara Try Karein';
+    btn.onclick = expired ? () => { doLogout(); openLogin(); } : () => loadAdmin();
+    $('#adminError').classList.remove('hidden');
+    return;
+  }
+  if (tb && Array.isArray(tb.blocks)) {
+    adminBlocks = tb.blocks;
+    for (const c of ['jampur', 'dgkhan']) {
+      if (!ttDirty[c]) ttDrafts[c] = adminBlocks.filter(b => b.clinic === c).map(b => ({ start: String(b.from_token), end: String(b.to_token), label: b.time_text }));
     }
   }
-  html += '</table>';
+  $('#totJ').value = (data.totals && data.totals.total_jampur) || '60';
+  $('#totD').value = (data.totals && data.totals.total_dgkhan) || '50';
+  $('#settingsMsg').textContent = '';
+  $('#settingsMsg').classList.add('hidden');
+  lastAdminKey = JSON.stringify([data.bookings, data.blocked, data.totals, data.next]);
+  renderAdmin(data, date);
+  $('#adminBody').classList.remove('hidden');
+}
+
+function countsFor(data, c) {
+  const rows = data.bookings.filter(b => b.clinic === c);
+  return {
+    booked: rows.length,
+    pending: rows.filter(b => b.status === 'pending').length,
+    complete: rows.filter(b => b.status === 'complete').length,
+    total: parseInt((data.totals && data.totals['total_' + c]) || CLINIC[c].total, 10),
+  };
+}
+
+function renderAdmin(data, date) {
+  // Next-token guide — "Patient Website Par Agla Token"
+  $('#nextCards').innerHTML = ['jampur', 'dgkhan'].map(c => {
+    const n = data.next && data.next[c];
+    const inner = n && n.token
+      ? `<p class="next-num">Token ${n.token}</p><p class="next-time">Time: ${esc(n.time || '—')}</p>`
+      : `<p class="next-time">Is din ke tamam token lag chuke hain (ya Sunday hai).</p>`;
+    return `<div class="next-card"><p class="next-lbl">${CLINIC[c].name} — website par ab ye token milega</p>${inner}</div>`;
+  }).join('');
+  // Location tabs
+  $('#locTabs').innerHTML = ['jampur', 'dgkhan'].map(c => {
+    const k = countsFor(data, c);
+    return `<button type="button" class="loc-tab ${adminLoc === c ? 'on' : ''}" data-loc="${c}"><b>${CLINIC[c].name}</b><span>Booked ${k.booked} / ${k.total} · Pending ${k.pending} · Complete ${k.complete}</span></button>`;
+  }).join('');
+  document.querySelectorAll('#locTabs .loc-tab').forEach(b => b.onclick = () => { adminLoc = b.dataset.loc; renderAdmin(data, date); presencePing(); });
+  // Stats: Total Token / Booked / Pending (Laal) / Complete (Sabz) / Baqi
+  const k = countsFor(data, adminLoc);
+  $('#counts').innerHTML = [
+    ['Total Token', k.total], ['Booked', k.booked], ['Pending (Laal)', k.pending], ['Complete (Sabz)', k.complete], ['Baqi', Math.max(0, k.total - k.booked)],
+  ].map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+  // Register rows
+  const rows = data.bookings.filter(b => b.clinic === adminLoc);
+  const blocked = new Set(data.blocked.filter(b => b.clinic === adminLoc).map(b => b.token_no));
+  let html = '';
+  for (let n = 1; n <= k.total; n++) {
+    const b = rows.find(x => x.token_no === n);
+    html += b ? regRowBooked(b) : regRowEmpty(n, blocked.has(n));
+  }
   $('#register').innerHTML = html;
-  $('#register').querySelectorAll('[data-status]').forEach(btn => btn.onclick = async () => {
+  wireRegister(data, date);
+  renderTimeTable();
+}
+
+function regRowBooked(b) {
+  const chart = chartTimeFor(b.clinic, b.token_no);
+  const overridden = !!chart && !!b.time_text && b.time_text !== chart;
+  const chip = b.status === 'pending' ? 'pending' : b.status === 'complete' ? 'complete' : 'booked';
+  const rowBg = b.status === 'pending' ? ' row-pending' : b.status === 'complete' ? ' row-complete' : '';
+  const stagePill = b.status === 'pending'
+    ? `<span class="reg-pill pending">Pending — clinic par hain, baari ka intezaar</span>`
+    : b.status === 'complete'
+      ? `<span class="reg-pill complete">Complete ✓ — visit ho gaya, ghar chale gaye</span>` : '';
+  // All small action buttons live together in ONE side column, like the
+  // original first version: stage, Greeting, Not Arrived?, Thank You.
+  const sideExtra = b.status === 'booked'
+    ? `<a class="abtn danger" data-nahi-wa="${b.id}">💬 Not Arrived?</a>
+       <a class="abtn danger" data-nahi-sms="${b.id}">✉️ SMS</a>`
+    : b.status === 'complete'
+      ? `<a class="abtn wa" data-shukriya-wa="${b.id}">💬 Thank You</a>
+         <a class="abtn wa" data-shukriya-sms="${b.id}">✉️ SMS</a>`
+      : '';
+  const action = b.status === 'booked'
+    ? `<button type="button" class="abtn black" data-status="${b.id}" data-next="pending">✓ Aa Gaye — Pending</button>`
+    : b.status === 'pending'
+      ? `<button type="button" class="abtn red" data-status="${b.id}" data-next="complete">✓ Complete ✓</button>
+         <button type="button" class="abtn" data-status="${b.id}" data-next="booked">↺ Undo</button>`
+      : `<button type="button" class="abtn" data-status="${b.id}" data-next="pending">↺ Undo</button>`;
+  return `<div class="reg-row${rowBg}" data-row="${b.id}">
+    <div class="reg-chip ${chip}"><b>${b.token_no}</b><span>Token</span></div>
+    <div class="reg-main">
+      <p class="reg-time">${esc(b.time_text || '—')}${overridden ? ' · Admin time' : ''}</p>
+      <button type="button" class="reg-timechange" data-time="${b.id}">✏️ Time Change</button>
+      <p class="reg-name">${esc(b.patient_name)}</p>
+      <p class="reg-phone"><span dir="ltr">${esc(b.phone)}</span> · ${b.source === 'online' ? 'Online' : 'Clinic par'}</p>
+      ${stagePill}
+      <div class="inline-form time-editor hidden" data-time-editor="${b.id}"></div>
+    </div>
+    <div class="reg-side">
+      <a class="abtn wa" data-wa="${b.id}">💬 Greeting</a>
+      <a class="abtn" data-sms="${b.id}">✉️ SMS</a>
+      ${action}
+      ${sideExtra}
+      <button type="button" class="abtn danger" data-del="${b.id}">🗑 Delete</button>
+    </div></div>`;
+}
+
+function regRowEmpty(n, isBlocked) {
+  const slot = chartTimeFor(adminLoc, n);
+  const chip = isBlocked ? 'blocked' : 'empty';
+  return `<div class="reg-row" data-row="empty-${n}">
+    <div class="reg-chip ${chip}"><b>${n}</b><span>Token</span></div>
+    <div class="reg-main">
+      <p class="reg-time">${esc(slot || '—')}</p>
+      ${isBlocked ? '<p class="reg-blocked">Band hai — ye number kisi ko nahi milega</p>' : '<p class="reg-empty">Khali — koi patient nahi</p>'}
+      <div class="inline-form add-form hidden" data-add-form="empty-${n}"></div>
+    </div>
+    <div class="reg-side">
+      ${isBlocked ? '' : `<button type="button" class="abtn accent" data-add="${n}">＋ Add</button>`}
+      <button type="button" class="toggle ${isBlocked ? 'off' : ''}" role="switch" aria-checked="${!isBlocked}" data-block="${n}"><span class="track"><span class="knob"></span></span><span class="lbl2">${isBlocked ? 'Band' : 'Milega'}</span></button>
+    </div></div>`;
+}
+
+function wireRegister(data, date) {
+  const reg = $('#register');
+  const rows = data.bookings.filter(b => b.clinic === adminLoc);
+  const byId = id => rows.find(x => x.id === +id);
+  reg.querySelectorAll('[data-status]').forEach(btn => btn.onclick = async () => {
     await api('/api/admin/status', { id: +btn.dataset.status, status: btn.dataset.next }); loadAdmin();
   });
-  $('#register').querySelectorAll('[data-block]').forEach(btn => btn.onclick = async () => {
-    await api('/api/admin/block', { clinic: clinicSel, date, token: +btn.dataset.block, blocked: !btn.classList.contains('off') }); loadAdmin();
+  reg.querySelectorAll('[data-block]').forEach(btn => btn.onclick = async () => {
+    await api('/api/admin/block', { clinic: adminLoc, date, token: +btn.dataset.block, blocked: !btn.classList.contains('off') }); loadAdmin();
   });
-  $('#register').querySelectorAll('[data-wa]').forEach(btn => btn.onclick = () => { const b = rows.find(x => x.id === +btn.dataset.wa); window.open(waLink(b.phone, greeting(b)), '_blank'); });
-  $('#register').querySelectorAll('[data-sms]').forEach(a => { const b = rows.find(x => x.id === +a.dataset.sms); a.href = smsLink(b.phone, greeting(b)); });
-  $('#register').querySelectorAll('[data-nahi]').forEach(btn => btn.onclick = () => { const b = rows.find(x => x.id === +btn.dataset.nahi); window.open(waLink(b.phone, missedMsg(b)), '_blank'); });
-  $('#register').querySelectorAll('[data-shukriya]').forEach(btn => btn.onclick = () => { const b = rows.find(x => x.id === +btn.dataset.shukriya); window.open(waLink(b.phone, thankYou(b)), '_blank'); });
-  $('#register').querySelectorAll('[data-time]').forEach(btn => btn.onclick = async () => {
-    const b = rows.find(x => x.id === +btn.dataset.time);
-    const time = prompt('New time for token ' + b.token_no + ' (blank = reset to chart time):', b.time_text);
-    if (time === null) return;
-    await api('/api/admin/time', { clinic: b.clinic, date, token: b.token_no, time, reset: !time }); loadAdmin();
+  reg.querySelectorAll('[data-wa]').forEach(btn => btn.onclick = () => { const b = byId(btn.dataset.wa); if (b) window.open(waLink(b.phone, greeting(b)), '_blank'); });
+  reg.querySelectorAll('[data-sms]').forEach(a => { const b = byId(a.dataset.sms); if (b) a.href = smsLink(b.phone, greeting(b)); });
+  reg.querySelectorAll('[data-nahi-wa]').forEach(btn => btn.onclick = () => { const b = byId(btn.dataset.nahiWa); if (b) window.open(waLink(b.phone, missedMsg(b)), '_blank'); });
+  reg.querySelectorAll('[data-nahi-sms]').forEach(a => { const b = byId(a.dataset.nahiSms); if (b) a.href = smsLink(b.phone, missedMsg(b)); });
+  reg.querySelectorAll('[data-shukriya-wa]').forEach(btn => btn.onclick = () => { const b = byId(btn.dataset.shukriyaWa); if (b) window.open(waLink(b.phone, thankYou(b)), '_blank'); });
+  reg.querySelectorAll('[data-shukriya-sms]').forEach(a => { const b = byId(a.dataset.shukriyaSms); if (b) a.href = smsLink(b.phone, thankYou(b)); });
+  reg.querySelectorAll('[data-del]').forEach(btn => btn.onclick = async () => {
+    if (!btn.dataset.confirm) { btn.dataset.confirm = '1'; btn.textContent = 'Confirm?'; return; }
+    await api('/api/admin/delete', { id: +btn.dataset.del }); loadAdmin();
   });
-  const tb = await api('/api/time-blocks');
-  $('#timeTable').innerHTML = ['jampur', 'dgkhan'].map(c => `<h4>${CLINIC[c].name}</h4>` + tb.blocks.filter(b => b.clinic === c).map((b, i) => `<div class="row" style="margin-top:4px"><input data-tt="${c}-${i}-from" type="number" value="${b.from_token}"><input data-tt="${c}-${i}-to" type="number" value="${b.to_token}"><input data-tt="${c}-${i}-time" value="${esc(b.time_text)}"></div>`).join('')).join('');
-  $('#timeTable').dataset.blocks = JSON.stringify(tb.blocks);
+  reg.querySelectorAll('[data-time]').forEach(btn => btn.onclick = () => { const b = byId(btn.dataset.time); if (b) openTimeEditor(b, date); });
+  reg.querySelectorAll('[data-add]').forEach(btn => btn.onclick = () => openAddForm(+btn.dataset.add, date));
 }
-$('#aClinic').onchange = loadAdmin;
-$('#wSave').onclick = async () => {
-  const date = adminDate();
-  const r = await api('/api/admin/add', { name: $('#wName').value, phone: $('#wPhone').value, clinic: $('#aClinic').value, date, token: $('#wToken').value || undefined });
-  if (r.error) { alert(r.error); return; }
-  alert('Saved — Token ' + r.booking.token_no); loadAdmin();
-};
-$('#wWa').onclick = () => { const b = { clinic: $('#aClinic').value, date: adminDate(), token_no: $('#wToken').value || '?', time_text: '' }; window.open(waLink($('#wPhone').value, greeting(b)), '_blank'); };
-$('#wSms').onclick = () => { const b = { clinic: $('#aClinic').value, date: adminDate(), token_no: $('#wToken').value || '?', time_text: '' }; location.href = smsLink($('#wPhone').value, greeting(b)); };
-$('#totSave').onclick = async () => { await api('/api/admin/settings', { total_jampur: $('#totJ').value, total_dgkhan: $('#totD').value }); loadAdmin(); };
-$('#ttSave').onclick = async () => {
-  const blocks = JSON.parse($('#timeTable').dataset.blocks || '[]');
-  const out = blocks.map((b, i) => ({ clinic: b.clinic, from_token: +document.querySelector(`[data-tt="${b.clinic}-${i}-from"]`).value, to_token: +document.querySelector(`[data-tt="${b.clinic}-${i}-to"]`).value, time_text: document.querySelector(`[data-tt="${b.clinic}-${i}-time"]`).value }));
-  await api('/api/admin/time-blocks', { blocks: out }); alert('Time Table saved'); loadAdmin();
-};
+
+function openTimeEditor(b, date) {
+  const box = document.querySelector(`[data-time-editor="${b.id}"]`);
+  if (!box) return;
+  const slots = chartSlotsFor(b.clinic);
+  const current = b.time_text || '';
+  const inChart = slots.includes(current);
+  const chart = chartTimeFor(b.clinic, b.token_no);
+  box.innerHTML = `<p class="ef-title">Token ${b.token_no} ka time set karein</p>
+    <p class="ef-note">Ye time patient ko bhi show hoga — website, token check aur WhatsApp message mein.</p>
+    <div class="row" style="margin-top:8px"><div><label>Table time choose karein</label>
+      <select data-te-select>${slots.map(s => `<option ${s === (inChart ? current : slots[0]) ? 'selected' : ''}>${esc(s)}</option>`).join('')}</select></div>
+    <div><label>Ya apna time likhein (ye choose wale par jeetega)</label>
+      <input data-te-custom placeholder="e.g. 10:30 AM" value="${esc(inChart ? '' : current)}"></div></div>
+    <p class="err hidden" data-te-err></p>
+    <div class="row" style="margin-top:8px"><button type="button" class="btn small" data-te-save>Save Time</button>
+    ${chart && current !== chart ? '<button type="button" class="btn small ghost" data-te-reset>Table Time Par Reset</button>' : ''}
+    <button type="button" class="btn small ghost" data-te-cancel>Cancel</button></div>`;
+  box.classList.remove('hidden');
+  box.querySelector('[data-te-cancel]').onclick = () => box.classList.add('hidden');
+  box.querySelector('[data-te-save]').onclick = async () => {
+    const errEl = box.querySelector('[data-te-err]');
+    const label = (box.querySelector('[data-te-custom]').value || '').trim() || box.querySelector('[data-te-select]').value;
+    if (!label) { errEl.textContent = 'Time choose karein ya apna time likhein.'; errEl.classList.remove('hidden'); return; }
+    await api('/api/admin/time', { clinic: b.clinic, date, token: b.token_no, time: label }); loadAdmin();
+  };
+  const resetBtn = box.querySelector('[data-te-reset]');
+  if (resetBtn) resetBtn.onclick = async () => { await api('/api/admin/time', { clinic: b.clinic, date, token: b.token_no, reset: true }); loadAdmin(); };
+}
+
+function openAddForm(n, date) {
+  const box = document.querySelector(`[data-add-form="empty-${n}"]`);
+  if (!box) return;
+  const slot = chartTimeFor(adminLoc, n);
+  box.innerHTML = `<p class="ef-title">Token ${n} — ${esc(slot || 'Walk-in')}</p>
+    <div class="row" style="margin-top:8px"><div><label>Patient ka naam</label><input data-add-name autocomplete="off"></div>
+    <div><label>Phone number</label><input data-add-phone inputmode="tel" autocomplete="off"></div></div>
+    <p class="err hidden" data-add-err></p>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="abtn wa" data-add-wa>💬 WhatsApp Greeting</button>
+      <a class="abtn" data-add-sms>✉️ SMS Greeting</a>
+      <button type="button" class="btn small" data-add-save>Add Patient</button></div>`;
+  box.classList.remove('hidden');
+  const errEl = box.querySelector('[data-add-err]');
+  const validPhone = () => /^[0-9+\-\s]{10,16}$/.test(box.querySelector('[data-add-phone]').value.trim());
+  box.querySelector('[data-add-wa]').onclick = () => {
+    if (!validPhone()) { errEl.textContent = 'Greeting bhejne ke liye pehle upar sahi phone number likhein.'; errEl.classList.remove('hidden'); return; }
+    const b = { clinic: adminLoc, date, token_no: n, time_text: slot };
+    window.open(waLink(box.querySelector('[data-add-phone]').value.trim(), greeting(b)), '_blank');
+  };
+  box.querySelector('[data-add-sms]').onclick = e => {
+    if (!validPhone()) { e.preventDefault(); errEl.textContent = 'Greeting bhejne ke liye pehle upar sahi phone number likhein.'; errEl.classList.remove('hidden'); return; }
+    const b = { clinic: adminLoc, date, token_no: n, time_text: slot };
+    e.currentTarget.href = smsLink(box.querySelector('[data-add-phone]').value.trim(), greeting(b));
+  };
+  box.querySelector('[data-add-save]').onclick = async () => {
+    const name = box.querySelector('[data-add-name]').value.trim();
+    const phone = box.querySelector('[data-add-phone]').value.trim();
+    if (name.length < 2) { errEl.textContent = 'Patient ka naam likhein.'; errEl.classList.remove('hidden'); return; }
+    if (!/^[0-9+\-\s]{10,16}$/.test(phone)) { errEl.textContent = 'Sahi phone number likhein.'; errEl.classList.remove('hidden'); return; }
+    const r = await api('/api/admin/add', { name, phone, clinic: adminLoc, date, token: n });
+    if (r.error) { errEl.textContent = r.error; errEl.classList.remove('hidden'); return; }
+    loadAdmin();
+  };
+}
+
+// ---- Settings (daily totals) ----
+$('#settingsForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const j = parseInt($('#totJ').value, 10), d = parseInt($('#totD').value, 10);
+  const msg = $('#settingsMsg');
+  if (!Number.isInteger(j) || !Number.isInteger(d) || j < 11 || d < 11 || j > 200 || d > 200) {
+    msg.textContent = 'Har clinic ke daily token 11 se 200 ke darmiyan likhein.';
+    msg.classList.remove('hidden'); return;
+  }
+  msg.textContent = 'Save ho raha hai…'; msg.classList.remove('hidden'); msg.style.color = '';
+  const r = await api('/api/admin/settings', { total_jampur: j, total_dgkhan: d });
+  msg.textContent = r.error ? r.error : '✓ Settings saved.';
+  msg.style.color = r.error ? '' : 'var(--wa)';
+  if (!r.error) loadAdmin();
+});
+
+// ---- Admin date boxes: a full valid date reloads the register ----
+['#aDay', '#aMonth', '#aYear'].forEach(sel => $(sel).addEventListener('input', () => {
+  const d = dateFromBoxes($('#aDay').value, $('#aMonth').value, $('#aYear').value);
+  if (d) { $('#aDateErr').classList.add('hidden'); loadAdmin(); }
+  else if ($('#aDay').value && $('#aMonth').value && $('#aYear').value) $('#aDateErr').classList.remove('hidden');
+}));
+
+// ---- History: small button at the top, dates newest first ----
 $('#histBtn').onclick = async () => {
+  const sec = $('#histSec');
+  if (!sec.classList.contains('hidden')) { sec.classList.add('hidden'); $('#adminBody').classList.remove('hidden'); return; }
+  $('#adminBody').classList.add('hidden');
+  sec.classList.remove('hidden');
+  const list = $('#histList');
+  list.innerHTML = '<p class="muted" style="padding:16px">History load ho rahi hai…</p>';
   const r = await api('/api/admin/history');
-  const list = $('#histList'); list.classList.toggle('hidden');
-  list.innerHTML = (r.dates || []).map(d => `<button class="btn ghost" data-hist="${d.date}" style="margin:4px 0">${d.date} · ${d.total} patients · Jampur ${d.jampur} · DG Khan ${d.dgkhan} · Attended ${d.attended}</button>`).join('') || 'No history yet.';
-  list.querySelectorAll('[data-hist]').forEach(b => b.onclick = () => { fillDateBoxes('#a', b.dataset.hist); list.classList.add('hidden'); loadAdmin(); });
+  if (r.error) { list.innerHTML = `<p class="err">${esc(r.error)}</p>`; return; }
+  const days = r.dates || [];
+  if (!days.length) { list.innerHTML = '<p class="muted" style="text-align:center;padding:24px 0">Abhi tak koi patient save nahi hua — pehli booking ke baad us ki date yahan aa jayegi.</p>'; return; }
+  const cur = adminDate();
+  list.innerHTML = days.map(d => `<button type="button" class="hist-row" data-hist="${d.date}">
+    <div class="hist-main"><p class="hist-date">${esc(formatDateLong(d.date))}${d.date === cur ? '<span class="hist-tag">Register mein khula hai</span>' : ''}</p>
+    <p class="hist-counts">${d.total} patient${+d.total === 1 ? '' : 's'} · Jampur ${d.jampur} · DG Khan ${d.dgkhan} · Complete ${d.attended}</p></div>
+    <span class="hist-chev">›</span></button>`).join('');
+  list.querySelectorAll('[data-hist]').forEach(b => b.onclick = () => {
+    fillDateBoxes('#a', b.dataset.hist);
+    sec.classList.add('hidden'); $('#adminBody').classList.remove('hidden'); loadAdmin();
+  });
 };
+$('#histClose').onclick = () => { $('#histSec').classList.add('hidden'); $('#adminBody').classList.remove('hidden'); };
+
+// ---- Editable Time Table (very end of the admin page) ----
+function renderTimeTable() {
+  const wrap = $('#timeTable');
+  wrap.innerHTML = ['jampur', 'dgkhan'].map(c => {
+    const rows = ttDrafts[c];
+    return `<div class="card tt-card"><h3>${CLINIC[c].name}<span class="tt-hours">${CLINIC[c].hours}</span></h3>
+      <div class="tt-grid tt-head"><span>Token se</span><span>Token tak</span><span>Time</span><span></span></div>
+      ${rows.map((d, i) => `<div class="tt-grid"><input data-tt="${c}-${i}-from" inputmode="numeric" value="${esc(d.start)}"><input data-tt="${c}-${i}-to" inputmode="numeric" value="${esc(d.end)}"><input data-tt="${c}-${i}-time" value="${esc(d.label)}"><button type="button" class="abtn danger" data-tt-del="${c}-${i}" aria-label="Delete block">🗑</button></div>`).join('') || '<p class="muted">Koi block nahi — neeche se naya block add karein.</p>'}
+      <p class="err hidden" data-tt-msg="${c}"></p>
+      <button type="button" class="abtn" data-tt-add="${c}" style="margin-top:8px">➕ Add Block</button>
+      <button type="button" class="btn" data-tt-save="${c}" style="margin-top:8px">Save Time Table</button></div>`;
+  }).join('');
+  wrap.querySelectorAll('[data-tt-add]').forEach(b => b.onclick = () => {
+    const c = b.dataset.ttAdd, rows = ttDrafts[c], last = rows[rows.length - 1];
+    const start = last && /^\d+$/.test(last.end) ? +last.end + 1 : 1;
+    rows.push({ start: String(start), end: '', label: '' }); ttDirty[c] = true; renderTimeTable();
+  });
+  wrap.querySelectorAll('[data-tt-del]').forEach(b => b.onclick = () => {
+    const [c, i] = b.dataset.ttDel.split('-');
+    ttDrafts[c].splice(+i, 1); ttDirty[c] = true; renderTimeTable();
+  });
+  wrap.querySelectorAll('input[data-tt]').forEach(inp => inp.oninput = () => {
+    const [c, i, f] = inp.dataset.tt.split('-');
+    ttDrafts[c][+i][f === 'from' ? 'start' : f === 'to' ? 'end' : 'label'] = inp.value; ttDirty[c] = true;
+  });
+  wrap.querySelectorAll('[data-tt-save]').forEach(b => b.onclick = async () => {
+    const c = b.dataset.ttSave;
+    const msgEl = wrap.querySelector(`[data-tt-msg="${c}"]`);
+    const fail = m => { msgEl.textContent = m; msgEl.classList.remove('hidden'); };
+    const rows = ttDrafts[c];
+    if (!rows.length) return fail('Kam az kam ek time block rakhein.');
+    for (const d of rows) {
+      const s = +d.start, e = +d.end;
+      if (!Number.isInteger(s) || !Number.isInteger(e) || s < 1 || e < 1) return fail("Har block mein 'Token se' aur 'Token tak' sahi number likhein.");
+      if (!String(d.label).trim()) return fail('Har block ka time likhein, e.g. 9:00 – 10:00 AM.');
+    }
+    msgEl.classList.add('hidden');
+    const blocks = ['jampur', 'dgkhan'].flatMap(cc => ttDrafts[cc].map(d => ({ clinic: cc, from_token: +d.start, to_token: +d.end, time_text: d.label.trim() })));
+    const r = await api('/api/admin/time-blocks', { blocks });
+    if (r.error) return fail(r.error);
+    ttDirty[c] = false;
+    msgEl.textContent = '✓ Time Table saved.';
+    msgEl.style.color = 'var(--wa)';
+    msgEl.classList.remove('hidden');
+    loadAdmin();
+  });
+}
 
 // ---- Guider (keyword answers from clinic info only — no server LLM) ----
 const ANSWERS = [
@@ -730,23 +1289,32 @@ $('#gClose').onclick = () => { try { speechSynthesis.cancel(); } catch (e) { /* 
   const btn = $('#guiderBtn'), panel = $('#guiderPanel');
   const saved = JSON.parse(localStorage.getItem('guider-pos') || 'null');
   if (saved) { btn.style.right = 'auto'; btn.style.left = saved.x + 'px'; btn.style.top = saved.y + 'px'; btn.style.bottom = 'auto'; }
-  let sx, sy, ox, oy, moved = false, suppress = false;
+  let sx, sy, ox, oy, moved = false, suppress = false, suppressClick = false;
   btn.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; const r = btn.getBoundingClientRect(); ox = r.left; oy = r.top; moved = false; btn.setPointerCapture(e.pointerId); });
   btn.addEventListener('pointermove', e => {
     if (sx === undefined) return;
     const dx = e.clientX - sx, dy = e.clientY - sy;
     if (Math.abs(dx) + Math.abs(dy) > 6) moved = true;
-    if (moved) { btn.style.left = Math.max(0, Math.min(innerWidth - 64, ox + dx)) + 'px'; btn.style.top = Math.max(0, Math.min(innerHeight - 64, oy + dy)) + 'px'; btn.style.right = 'auto'; btn.style.bottom = 'auto'; }
+    if (moved) { btn.style.left = Math.max(0, Math.min(innerWidth - 24, ox + dx)) + 'px'; btn.style.top = Math.max(0, Math.min(innerHeight - 24, oy + dy)) + 'px'; btn.style.right = 'auto'; btn.style.bottom = 'auto'; }
   });
   btn.addEventListener('pointerup', () => {
     if (moved) { const r = btn.getBoundingClientRect(); localStorage.setItem('guider-pos', JSON.stringify({ x: r.left, y: r.top })); suppress = true; }
     else if (!suppress) panel.classList.toggle('open');
     else suppress = false;
     sx = undefined;
+    // A real tap also fires a click right after pointerup — swallow it
+    // so the panel is not toggled twice.
+    suppressClick = true; setTimeout(() => { suppressClick = false; }, 0);
   });
+  // Click fallback: keyboards, assistive tech and synthetic clicks do not
+  // fire pointer events, so a plain click must also open the panel.
+  btn.addEventListener('click', () => { if (!suppressClick) panel.classList.toggle('open'); });
 })();
 
 // ---- Init ----
 fillDateBoxes('#d', todayStr()); fillDateBoxes('#a', todayStr());
 applyLang(); loadNext();
-if (adminToken) { $('#adminSec').classList.remove('hidden'); loadAdmin(); }
+// Patient site next-token card refreshes live every 5s while it is open,
+// so a token taken at the clinic shows up here too.
+setInterval(() => { if (!$('#siteView').classList.contains('hidden')) loadNext(); }, 5000);
+if (adminToken) showAdmin();

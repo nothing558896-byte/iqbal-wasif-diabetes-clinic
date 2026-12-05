@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#0b5563">
 <link rel="stylesheet" href="/style.css"></head>
 <body>
+<div id="siteView">
 <div id="splash" role="presentation">
   <div id="fallingFlowers" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"></div>
   <div class="side left" aria-hidden="true"><span style="font-size:36px;color:#fda4af">✿</span><span class="late" style="font-size:28px;color:#fde68a">✿</span><span style="font-size:40px;color:#fbcfe8">✿</span><span class="late" style="font-size:28px;color:#fecdd3">✿</span><span style="font-size:36px;color:#fef3c7">✿</span></div>
@@ -36,7 +37,7 @@
     <a href="#tests" id="mGuide"><span class="ico">🧪</span><span data-i="menuTests">Tests &amp; Sugar Guide</span></a>
     <a href="tel:+923333162692"><span class="ico">📞</span><span><span data-i="callWord">Call</span> <span dir="ltr">0333 3162692</span></span></a>
     <div class="div"></div>
-    <button id="mAdmin" class="admin-link"><span class="ico">🛡</span><span data-i="menuAdminLogin">Admin Login</span></button>
+    <button id="mAdmin" class="admin-link"><span class="ico">🛡</span><span id="mAdminLabel" data-i="menuAdminLogin">Admin Login</span></button>
   </div></div>
 </div></header>
 
@@ -173,23 +174,6 @@
   <p class="note"><span data-i="sourceLabel">Values ka source:</span> <a href="https://diabetesjournals.org/care/article-split/49/Supplement_1/S27/163926/2-Diagnosis-and-Classification-of-Diabetes" target="_blank" rel="noopener">American Diabetes Association — Standards of Care in Diabetes</a></p>
 </section>
 
-<section id="adminSec" class="hidden">
-  <div class="card"><h2 class="sec">🛡 Admin — Token Register</h2>
-    <div class="row" style="margin-top:12px"><button class="btn small" id="histBtn">📜 History</button><button class="btn small ghost" id="logoutBtn">Logout</button></div>
-    <div id="histList" class="hidden" style="margin-top:10px"></div>
-    <div class="row" style="margin-top:16px"><div><label>Date</label><div class="date3"><div class="box"><input id="aDay" inputmode="numeric" maxlength="2" autocomplete="off"></div><span class="sep">/</span><div class="box"><input id="aMonth" inputmode="numeric" maxlength="2" autocomplete="off"></div><span class="sep">/</span><div class="box wide"><input id="aYear" inputmode="numeric" maxlength="4" autocomplete="off"></div></div></div><div><label>Clinic</label><select id="aClinic"><option value="jampur">Jampur</option><option value="dgkhan">DG Khan</option></select></div></div>
-    <div id="nextCards" class="admin-next"></div>
-    <div id="counts" class="stat-grid" style="margin-top:12px"></div>
-    <h3 style="margin-top:20px">Add Patient (Walk-in)</h3>
-    <div class="row" style="margin-top:8px"><input id="wName" placeholder="Patient name"><input id="wPhone" placeholder="Phone"></div>
-    <div class="row" style="margin-top:8px"><input id="wToken" type="number" placeholder="Token (blank = next)"><button class="btn small" id="wWa">WhatsApp Greeting</button><button class="btn small sms" id="wSms">SMS Greeting</button></div>
-    <button class="btn" id="wSave" style="margin-top:10px">Patient Save Karein</button>
-    <h3 style="margin-top:20px">Register</h3><div id="register" style="overflow-x:auto"></div>
-    <h3 style="margin-top:20px">Daily Totals</h3><div class="row" style="margin-top:8px"><input id="totJ" type="number" placeholder="Jampur total"><input id="totD" type="number" placeholder="DG Khan total"><button class="btn small" id="totSave">Save Totals</button></div>
-    <h3 style="margin-top:20px">Time Table</h3><div id="timeTable"></div><button class="btn small" id="ttSave" style="margin-top:8px">Save Time Table</button>
-  </div>
-</section>
-
 <footer class="site">
   <p class="n">Iqbal Wasif Diabetes Clinic</p>
   <p class="u" dir="rtl" lang="ur">ڈاکٹر واصف اقبال شوگر سنٹر</p>
@@ -201,18 +185,114 @@
 <div id="live"><div class="top"><span>Iqbal Wasif Diabetes Clinic</span><button class="close" id="liveClose" aria-label="Close">✕</button></div>
 <div class="mid"><div class="name" id="liveName"></div><div class="phone" id="livePhone"></div><div class="k" id="liveKicker">Token Number</div><div class="num" id="liveNum">—</div><div class="loc" id="liveLoc"></div><div class="time" id="liveTime"></div><div class="date" id="liveDate"></div></div></div>
 
-<button id="guiderBtn" title="Guider"><span class="avatar">✦<span class="dot"></span></span><span class="tag">Guider</span></button>
+<button id="guiderBtn" class="dot" title="Guider" aria-label="Guider se poochhein"></button>
 <div id="guiderPanel" role="dialog" aria-label="Guider">
   <div class="g-head"><div class="who"><span class="av">✦<span class="dot"></span></span><div><h3>Guider</h3><p data-i="aiSubtitle">Clinic ka guider — token, timing aur sugar ki maloomat</p></div></div><button class="g-close" id="gClose" aria-label="Close">✕</button></div>
   <div id="guiderMsgs"><div class="msg ai" id="guiderWelcome"></div></div>
   <div id="chips" style="padding:0 12px 8px"></div>
   <div class="g-foot"><div class="row2"><input id="gInput" placeholder="Apna sawal likhein…"><button class="icon-btn" id="gMic" aria-label="Mic">🎤</button><button class="icon-btn send" id="gSend" aria-label="Send">➤</button></div><p class="disc" data-i="aiDisclaimer">Ye sirf aam maloomat hai — ilaaj ka faisla doctor hi karega.</p></div>
 </div>
+</div><!-- /siteView -->
 
-<div id="loginModal" class="hidden"><div class="box"><h2>Admin Login</h2>
-<form id="loginForm"><label>Gmail</label><input id="lgEmail" type="email" autocomplete="off"><label style="margin-top:10px">Password</label><input id="lgPass" type="password" autocomplete="off"><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="lgRemember" style="width:auto"> Remember me</label><button class="btn" type="submit" style="margin-top:12px">Login</button></form>
-<button class="btn ghost" id="forgotBtn" style="margin-top:8px">Forgot Password</button>
-<div id="forgotBox" class="hidden" style="margin-top:10px"><p class="muted">6-digit OTP will be sent to drwasifdiabetes@gmail.com (valid 10 min).</p><button class="btn small" id="sendOtp">Send OTP</button><div class="row" style="margin-top:8px"><input id="otpCode" placeholder="OTP"><input id="newPass" type="password" placeholder="New password"></div><button class="btn small" id="resetBtn" style="margin-top:8px">Set New Password &amp; Login</button></div>
+<!-- Admin — a completely separate full view, like the original: the patient site is NOT shown below it -->
+<div id="adminView" class="hidden">
+  <header class="admin-head"><div class="wrap">
+    <button type="button" id="backToSite" class="btn small ghost" style="width:auto">← Website</button>
+    <p class="admin-title">Admin Panel</p>
+    <button type="button" id="liveInd" class="live-ind" aria-label="Live admins — kon online hai"><span class="live-dot"></span><span id="liveText">LIVE</span></button>
+    <div class="admin-actions">
+      <button type="button" id="histBtn" class="btn small" style="width:auto">📜 History</button>
+      <button type="button" id="logoutBtn" class="btn small ghost" style="width:auto">Logout</button>
+    </div>
+  </div></header>
+  <div id="livePanel" class="hidden"><div class="lp-card">
+    <div class="lp-head"><b>Live Admins — abhi online</b><button type="button" id="liveClose" class="abtn" aria-label="Close">✕</button></div>
+    <div id="liveList"></div>
+    <p class="note" data-i="liveNote">Location shown is approximate area only — never an exact address.</p>
+  </div></div>
+  <main class="admin-main">
+    <section id="histSec" class="hidden">
+      <div class="hist-top"><h2 class="sec">📜 History — Pichhle Din</h2><button type="button" id="histClose" class="btn small ghost" style="width:auto">✕ Band Karein</button></div>
+      <p class="sub">Jis din ke patients dekhne hain, us date par tap karein — woh din register ki tarah khul jayega.</p>
+      <div id="histList" class="hist-list"></div>
+    </section>
+    <div id="adminLoading" class="hidden"><p class="loading">Register load ho raha hai…</p></div>
+    <div id="adminError" class="hidden"><div class="card" style="text-align:center">
+      <p style="font-weight:700" id="adminErrorTitle"></p>
+      <p class="sub" id="adminErrorText"></p>
+      <button type="button" id="adminErrorBtn" class="btn" style="margin-top:12px"></button>
+    </div></div>
+    <div id="adminBody" class="hidden">
+      <div class="hl-box">
+        <p class="hl-t" data-i="guideTitle">Register Guide</p>
+        <p data-i="guideText">All changes made here apply to the patient site instantly. Token times and WhatsApp messages are generated from the Settings and Time Table below.</p>
+        <div class="lg">
+          <span><i class="dot" style="background:#111"></i><span data-i="lgNotArr">Not Arrived</span></span>
+          <span><i class="dot" style="background:var(--danger)"></i><span data-i="lgPend">Pending — Arrived</span></span>
+          <span><i class="dot" style="background:var(--wa)"></i><span data-i="lgComp">Complete</span></span>
+          <span style="font-weight:500;color:var(--dim)" data-i="lgHint">Side button: 1st tap = Arrived · 2nd tap = Complete</span>
+        </div>
+      </div>
+      <div class="admin-title-row" style="margin-top:16px">
+        <h1>Token Register</h1>
+        <div><span class="lbl">Date</span>
+          <div class="date3">
+            <div class="box"><label for="aDay">Day</label><input id="aDay" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+            <span class="sep">/</span>
+            <div class="box"><label for="aMonth">Month</label><input id="aMonth" inputmode="numeric" maxlength="2" autocomplete="off"></div>
+            <span class="sep">/</span>
+            <div class="box wide"><label for="aYear">Year</label><input id="aYear" inputmode="numeric" maxlength="4" autocomplete="off"></div>
+          </div>
+          <div class="err hidden" id="aDateErr">Sahi date likhein — din, mahina aur saal teeno durust hon.</div>
+        </div>
+      </div>
+      <form id="settingsForm" class="card" style="margin-top:16px">
+        <h2 class="card-h" data-i="setTitle">⚙️ Daily Token Settings</h2>
+        <p class="sub" data-i="setSub">Daily token limit for each clinic.</p>
+        <div class="row" style="margin-top:12px">
+          <div><label for="totJ" data-i="totJ">Jampur — tokens per day</label><input id="totJ" inputmode="numeric" autocomplete="off"></div>
+          <div><label for="totD" data-i="totD">DG Khan — tokens per day</label><input id="totD" inputmode="numeric" autocomplete="off"></div>
+        </div>
+        <p class="err hidden" id="settingsMsg" style="background:none;padding:0"></p>
+        <button type="submit" class="btn" style="margin-top:12px" data-i="saveSettings">Save Settings</button>
+      </form>
+      <div class="card" style="margin-top:16px">
+        <h2 class="card-h" data-i="nextTitle">Next Token — Patient Site</h2>
+        <div id="nextCards" class="admin-next"></div>
+      </div>
+      <div class="loc-tabs" id="locTabs" role="group" aria-label="Clinic location"></div>
+      <p id="adminNotice" class="err hidden"></p>
+      <div class="stat-grid" id="counts" style="margin-top:16px"></div>
+      <div class="reg-list" id="register"></div>
+      <section class="tt-sec">
+        <h2 class="sec" data-i="ttTitle">🕐 Time Table</h2>
+        <p class="sub" data-i="ttSub">Token ranges and their times — for both clinics.</p>
+        <div id="timeTable" class="tt-wrap"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div id="loginModal" class="hidden"><div class="box"><h2 data-i="loginTitle">Admin Login</h2>
+<form id="loginForm"><label data-i="lblEmail">Admin Email</label><input id="lgEmail" type="email" autocomplete="off"><label style="margin-top:10px" data-i="lblPass">Password</label><input id="lgPass" type="password" autocomplete="off"><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="lgRemember" style="width:auto"> <span data-i="rememberT">Remember me</span></label><button class="btn" type="submit" style="margin-top:12px" data-i="loginBtn">Login</button></form>
+<button class="btn ghost" id="forgotBtn" style="margin-top:8px" data-i="forgotT">Forgot Password</button>
+<div id="forgotBox" class="hidden" style="margin-top:10px"><p class="muted" data-i="forgotText">A 6-digit verification code will be sent to the admin email address. The code is valid for 10 minutes.</p><button class="btn small" id="sendOtp" data-i="sendCode">Send Code</button><div class="row" style="margin-top:8px"><input id="otpCode" placeholder="OTP"><input id="newPass" type="password" placeholder="New password"></div><button class="btn small" id="resetBtn" style="margin-top:8px" data-i="resetBtn">Set New Password &amp; Login</button></div>
 <div class="muted" id="loginErr" style="margin-top:8px"></div>
-<button class="btn ghost" id="loginClose" style="margin-top:8px">Close</button></div></div>
+<button class="btn ghost" id="loginClose" style="margin-top:8px" data-i="cancelT">Cancel</button></div></div>
+
+<!-- Location gate — admin panel does NOT open until location is allowed.
+     Shown after login, before the admin view. Like a bank app: location
+     first, then the panel. -->
+<div id="locGate" class="hidden"><div class="box">
+  <h2 data-i="locGateTitle">Location Required</h2>
+  <p class="sub" style="line-height:1.6" data-i="locGateText">Location must be turned on before the Admin Panel opens, so the LIVE list can show which admin is online and from where. Only an approximate area is shown — never an exact address.</p>
+  <ul class="loc-steps">
+    <li data-i="locStep1">Turn on your phone Location / GPS.</li>
+    <li data-i="locStep2">In Chrome: Site settings → Location → Allow.</li>
+    <li data-i="locStep3">Then tap Try Again below.</li>
+  </ul>
+  <p class="err hidden" id="locGateErr"></p>
+  <button class="btn" id="locRetry" style="margin-top:12px" data-i="locTryAgain">Try Again</button>
+  <button class="btn ghost" id="locBack" style="margin-top:8px" data-i="locBack">← Back to Website</button>
+</div></div>
 <script src="/app.js"></script></body></html>
