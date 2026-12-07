@@ -399,3 +399,40 @@ footer.site .s{margin-top:4px;font-size:12px;color:var(--dim)}
 /* Admin header clock — small live pill, 12-hour time, top corner */
 .admin-clock{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--border);background:var(--surface);border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;white-space:nowrap}
 
+
+/* Admin notifications — fixed top banner, swipe to dismiss.
+   Colours (same as the prototype): black = new token, red = arrived,
+   green = complete, teal = message saved/reset. */
+.admin-notif{position:fixed;top:calc(10px + env(safe-area-inset-top, 0px));left:50%;transform:translateX(-50%);width:min(94vw,560px);border-radius:14px;padding:13px 16px;font-size:15px;font-weight:700;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:80;display:none;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.admin-notif.show{display:block}
+.admin-notif.black{background:#111}
+.admin-notif.red{background:#b3352b}
+.admin-notif.green{background:#1e7d46}
+.admin-notif.teal{background:#0b5563}
+
+/* Coloured stat tiles — one colour per status */
+.stat.total{background:rgba(11,85,99,.10);border:1px solid #0b5563}
+.stat.total b,.stat.total span{color:#0b5563}
+.stat.booked{background:var(--surface);border:1px solid var(--text)}
+.stat.booked b,.stat.booked span{color:var(--text)}
+.stat.notarr{background:#111;border:1px solid #111}
+.stat.notarr b{color:#fff}
+.stat.notarr span{color:rgba(255,255,255,.85)}
+.stat.pending{background:rgba(179,53,43,.10);border:1px solid #b3352b}
+.stat.pending b,.stat.pending span{color:#b3352b}
+.stat.complete{background:rgba(30,125,70,.12);border:1px solid #1e7d46}
+.stat.complete b,.stat.complete span{color:#1e7d46}
+
+/* WhatsApp Messages editor (below the Time Table) */
+.msg-sec{margin-top:32px}
+.msg-list{display:grid;gap:8px;margin-top:16px}
+.msg-item{display:flex;width:100%;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:14px;font-size:15px;font-weight:700;color:var(--text);text-align:start;cursor:pointer}
+.msg-item .chev{font-size:20px;color:var(--dim);flex-shrink:0}
+.msg-item.on{border-color:var(--accent);background:var(--surface-alt)}
+.msg-item.on .chev{color:var(--accent)}
+.msg-pick-q{margin:12px 0 0;font-size:14px;font-weight:700}
+#msgEditor{margin-top:12px}
+#msgEditor textarea{min-height:220px;font-size:15px;line-height:1.6}
+.msg-chips{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.msg-chips code{background:var(--surface-alt);border:1px solid var(--border);border-radius:6px;padding:2px 8px;font-size:13px;direction:ltr}
+.msg-note{border-radius:12px;padding:8px 12px;font-size:14px;font-weight:700;margin-top:12px;background:rgba(30,125,70,.12);color:#1e7d46}

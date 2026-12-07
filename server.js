@@ -11,7 +11,7 @@ const { Pool } = require('pg');
 // Build number — bump on every deploy, together with the ?v= in
 // index.html and the BUILD const in public/app.js. The app checks
 // /api/version on load and reloads once if the running code is stale.
-const BUILD = '4';
+const BUILD = '5';
 
 const app = express();
 app.use(express.json({ limit: '1mb' }));
@@ -52,6 +52,134 @@ const DEFAULT_BLOCKS = {
   ],
 };
 const DAILY_TOTAL = { jampur: 60, dgkhan: 50 };
+
+// ---- WhatsApp message templates (per clinic, admin-editable) ----
+// Defaults are Faisal's original texts, exactly as the site has always
+// sent them. {name} {token} {clinic} {time} {date} {phone} are filled
+// in automatically by the client. The admin edits any of the 8
+// templates (4 types x 2 clinics) in the Messages editor below the
+// Time Table; edited texts are stored in the settings table
+// (msg_<clinic>_<type>) and served by GET /api/messages.
+const MSG_TYPES = ['greet', 'share', 'thanks', 'missed'];
+const MSG_DEFAULT = {
+  jampur: {
+    greet: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (جام پور) میں آپ کی اپوائنٹمنٹ کنفرم ہو گئی ہے۔
+دن: {date}
+ٹوکن نمبر: {token}
+متوقع وقت: {time}
+
+براہ کرم اپنی پرانی رپورٹس اور ادویات ساتھ لائیں۔ اپوائنٹمنٹ میں کسی بھی تبدیلی کی صورت میں ہمیں مطلع کریں۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+    share: `Assalam-o-Alaikum! Meri online token booking hai:
+Name: {name}
+Phone: {phone}
+Token No: {token}
+Location: Jampur
+Time: {time}`,
+    thanks: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (جام پور) میں تشریف لانے کا بہت بہت شکریہ۔
+آپ کی آج ({date}) کی وزٹ مکمل ہو گئی ہے — ٹوکن نمبر: {token}۔
+امید ہے آپ کو ڈاکٹر صاحب سے مل کر تسلی ہوئی ہوگی۔ براہ کرم دوائیں وقت پر اور باقاعدگی سے استعمال کریں، پرہیز کا خاص خیال رکھیں، اور اگلی وزٹ پر اپنی رپورٹس ضرور ساتھ لائیں۔
+اللہ تعالیٰ آپ کو مکمل صحت و تندرستی عطا فرمائے۔ کسی بھی رہنمائی کے لیے ہم سے رابطہ کریں۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+    missed: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (جام پور) سے رابطہ کیا جا رہا ہے۔
+ہماری معلومات کے مطابق آپ کی اپوائنٹمنٹ {date} کو تھی — ٹوکن نمبر: {token}۔
+متوقع وقت: {time} تھا۔
+ہمیں معلوم ہوا کہ آپ آج کلینک تشریف نہیں لا سکے۔ امید ہے خیریت ہوگی۔ براہ کرم ہمیں بتائیں کہ آپ کس وجہ سے نہیں آ سکے، تاکہ ہم آپ کے لیے نئی اپوائنٹمنٹ کا بہتر بندوبست کر سکیں۔
+آپ اسی نمبر پر جواب دے کر یا کال کر کے نئی اپوائنٹمنٹ بک کرا سکتے ہیں۔ آپ کی صحت ہماری پہلی ترجیح ہے۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+  },
+  dgkhan: {
+    greet: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (ڈی جی خان) میں آپ کی اپوائنٹمنٹ کنفرم ہو گئی ہے۔
+دن: {date}
+ٹوکن نمبر: {token}
+متوقع وقت: {time}
+
+براہ کرم اپنی پرانی رپورٹس اور ادویات ساتھ لائیں۔ اپوائنٹمنٹ میں کسی بھی تبدیلی کی صورت میں ہمیں مطلع کریں۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+    share: `Assalam-o-Alaikum! Meri online token booking hai:
+Name: {name}
+Phone: {phone}
+Token No: {token}
+Location: DG Khan
+Time: {time}`,
+    thanks: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (ڈی جی خان) میں تشریف لانے کا بہت بہت شکریہ۔
+آپ کی آج ({date}) کی وزٹ مکمل ہو گئی ہے — ٹوکن نمبر: {token}۔
+امید ہے آپ کو ڈاکٹر صاحب سے مل کر تسلی ہوئی ہوگی۔ براہ کرم دوائیں وقت پر اور باقاعدگی سے استعمال کریں، پرہیز کا خاص خیال رکھیں، اور اگلی وزٹ پر اپنی رپورٹس ضرور ساتھ لائیں۔
+اللہ تعالیٰ آپ کو مکمل صحت و تندرستی عطا فرمائے۔ کسی بھی رہنمائی کے لیے ہم سے رابطہ کریں۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+    missed: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (ڈی جی خان) سے رابطہ کیا جا رہا ہے۔
+ہماری معلومات کے مطابق آپ کی اپوائنٹمنٹ {date} کو تھی — ٹوکن نمبر: {token}۔
+متوقع وقت: {time} تھا۔
+ہمیں معلوم ہوا کہ آپ آج کلینک تشریف نہیں لا سکے۔ امید ہے خیریت ہوگی۔ براہ کرم ہمیں بتائیں کہ آپ کس وجہ سے نہیں آ سکے، تاکہ ہم آپ کے لیے نئی اپوائنٹمنٹ کا بہتر بندوبست کر سکیں۔
+آپ اسی نمبر پر جواب دے کر یا کال کر کے نئی اپوائنٹمنٹ بک کرا سکتے ہیں۔ آپ کی صحت ہماری پہلی ترجیح ہے۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+  },
+};
+function msgKey(clinic, type) { return 'msg_' + clinic + '_' + type; }
+async function getMessages() {
+  const out = { jampur: {}, dgkhan: {} };
+  let rows = [];
+  try { const r = await pool.query("SELECT key, value FROM settings WHERE key LIKE 'msg_%'"); rows = r.rows; } catch { /* defaults */ }
+  const saved = Object.fromEntries(rows.map(r => [r.key, r.value]));
+  for (const c of ['jampur', 'dgkhan']) for (const ty of MSG_TYPES) {
+    out[c][ty] = saved[msgKey(c, ty)] ?? MSG_DEFAULT[c][ty];
+  }
+  return out;
+}
+
+// ---- Booking rules (fake appointments rokne ke liye) ----
+// 1) Phone number must be EXACTLY 11 digits (0 + 10 digits).
+// 2) Same name + same phone cannot book again on the same date —
+//    a second token needs the name OR the number to be different.
+// 3) Max 3 tokens per phone number per date, Jampur + DG Khan combined.
+function normName(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+function isPhone11(phone) { return /^0\d{10}$/.test(normPhone(phone)); }
+async function countPhoneOnDate(phone, date, excludeId) {
+  const params = [phone, date];
+  let sql = 'SELECT COUNT(*) AS n FROM bookings WHERE phone=$1 AND date=$2';
+  if (excludeId) { sql += ' AND id<>$3'; params.push(excludeId); }
+  const r = await pool.query(sql, params);
+  return parseInt(r.rows[0].n, 10);
+}
+async function hasExactBooking(phone, name, date, excludeId) {
+  const params = [phone, date];
+  let sql = 'SELECT patient_name FROM bookings WHERE phone=$1 AND date=$2';
+  if (excludeId) { sql += ' AND id<>$3'; params.push(excludeId); }
+  const r = await pool.query(sql, params);
+  const want = normName(name);
+  return r.rows.some(x => normName(x.patient_name) === want);
+}
+// Returns an error code ('phone_11' | 'same_name_phone' | 'max_3') or null.
+async function bookingRuleError(phone, name, date, excludeId) {
+  if (!isPhone11(phone)) return 'phone_11';
+  if (await hasExactBooking(phone, name, date, excludeId)) return 'same_name_phone';
+  if (await countPhoneOnDate(phone, date, excludeId) >= 3) return 'max_3';
+  return null;
+}
 
 async function initDb() {
   await pool.query(`CREATE TABLE IF NOT EXISTS bookings(
@@ -167,12 +295,22 @@ app.post('/api/book', async (req, res) => {
     const { name, phone, clinic, date } = req.body || {};
     if (!name || !phone || !['jampur', 'dgkhan'].includes(clinic) || !date) return res.status(400).json({ error: 'missing fields' });
     if (isSunday(date)) return res.status(400).json({ error: 'Sunday closed' });
-    const n = await nextToken(clinic, date);
-    if (!n.token) return res.status(400).json({ error: 'Tokens full for today' });
-    const t = await timeFor(clinic, date, n.token);
-    const r = await pool.query(
-      'INSERT INTO bookings(clinic,token_no,patient_name,phone,date,time_text,status,source) VALUES($1,$2,$3,$4,$5,$6,$7,$8) RETURNING *',
-      [clinic, n.token, String(name).trim(), normPhone(phone), date, t.time, 'booked', 'online']);
+    const ph = normPhone(phone);
+    const ruleErr = await bookingRuleError(ph, name, date, null);
+    if (ruleErr) return res.status(400).json({ error: ruleErr });
+    // Two patients booking at the same instant must not collide on one token:
+    // retry with a freshly computed next token instead of failing.
+    let r = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const n = await nextToken(clinic, date);
+      if (!n.token) return res.status(400).json({ error: 'Tokens full for today' });
+      const t = await timeFor(clinic, date, n.token);
+      r = await pool.query(
+        'INSERT INTO bookings(clinic,token_no,patient_name,phone,date,time_text,status,source) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(clinic,date,token_no) DO NOTHING RETURNING *',
+        [clinic, n.token, String(name).trim(), ph, date, t.time, 'booked', 'online']);
+      if (r.rows.length) break;
+    }
+    if (!r.rows.length) return res.status(500).json({ error: 'Token clash, please try again' });
     res.json({ booking: r.rows[0] });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
@@ -191,6 +329,31 @@ app.get('/api/time-blocks', async (req, res) => {
   try {
     const r = await pool.query('SELECT * FROM time_blocks ORDER BY clinic, from_token');
     res.json({ blocks: r.rows });
+  } catch (e) { res.status(500).json({ error: e.message }); }
+});
+
+// WhatsApp message templates: public read (the patient confirm button
+// uses the token-share template); only an admin can save them.
+app.get('/api/messages', async (req, res) => {
+  try { res.json({ messages: await getMessages() }); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+app.post('/api/admin/messages', requireAdmin, async (req, res) => {
+  try {
+    const { clinic, type, text, reset } = req.body || {};
+    if (!['jampur', 'dgkhan'].includes(clinic) || !MSG_TYPES.includes(type)) {
+      return res.status(400).json({ error: 'bad clinic or message type' });
+    }
+    if (reset) {
+      await pool.query('DELETE FROM settings WHERE key=$1', [msgKey(clinic, type)]);
+      return res.json({ ok: true, text: MSG_DEFAULT[clinic][type] });
+    }
+    if (typeof text !== 'string' || !text.trim() || text.length > 2000) {
+      return res.status(400).json({ error: 'message text required (max 2000 characters)' });
+    }
+    await pool.query("INSERT INTO settings(key,value) VALUES($1,$2) ON CONFLICT(key) DO UPDATE SET value=$2",
+      [msgKey(clinic, type), text]);
+    res.json({ ok: true });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
@@ -302,14 +465,29 @@ app.get('/api/admin/register', requireAdmin, async (req, res) => {
 app.post('/api/admin/add', requireAdmin, async (req, res) => {
   try {
     const { name, phone, clinic, date, token } = req.body || {};
-    if (!name || !phone || !['jampur', 'dgkhan'].includes(clinic)) return res.status(400).json({ error: 'missing fields' });
+    if (!name || !phone || !['jampur', 'dgkhan'].includes(clinic) || !date) return res.status(400).json({ error: 'missing fields' });
+    const ph = normPhone(phone);
+    const ruleErr = await bookingRuleError(ph, name, date, null);
+    if (ruleErr) return res.status(400).json({ error: ruleErr });
     let tokenNo = parseInt(token, 10);
     if (!tokenNo) { const n = await nextToken(clinic, date); if (!n.token) return res.status(400).json({ error: 'Tokens full' }); tokenNo = n.token; }
-    const t = await timeFor(clinic, date, tokenNo);
-    const r = await pool.query(
-      'INSERT INTO bookings(clinic,token_no,patient_name,phone,date,time_text,status,source) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(clinic,date,token_no) DO UPDATE SET patient_name=$3, phone=$4 RETURNING *',
-      [clinic, tokenNo, String(name).trim(), normPhone(phone), date, t.time, 'booked', 'walkin']);
-    res.json({ booking: r.rows[0] });
+    const requested = tokenNo;
+    // Never overwrite another admin's patient: if this token was just taken
+    // (e.g. Bahawalpur + DG Khan admins adding at the same moment), give the
+    // next free token instead of replacing the first patient.
+    let r = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const t = await timeFor(clinic, date, tokenNo);
+      r = await pool.query(
+        'INSERT INTO bookings(clinic,token_no,patient_name,phone,date,time_text,status,source) VALUES($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT(clinic,date,token_no) DO NOTHING RETURNING *',
+        [clinic, tokenNo, String(name).trim(), ph, date, t.time, 'booked', 'walkin']);
+      if (r.rows.length) break;
+      const n = await nextToken(clinic, date);
+      if (!n.token) return res.status(400).json({ error: 'Tokens full' });
+      tokenNo = n.token;
+    }
+    if (!r.rows.length) return res.status(409).json({ error: 'Token already taken, please refresh and try again' });
+    res.json({ booking: r.rows[0], tokenTaken: tokenNo !== requested, requestedToken: requested });
   } catch (e) { res.status(500).json({ error: e.message }); }
 });
 
@@ -326,8 +504,15 @@ app.post('/api/admin/edit', requireAdmin, async (req, res) => {
   try {
     const { id, name, phone } = req.body || {};
     if (!id || !name || String(name).trim().length < 2 || !phone) return res.status(400).json({ error: 'missing fields' });
+    const cur = await pool.query('SELECT date FROM bookings WHERE id=$1', [id]);
+    if (!cur.rows.length) return res.status(404).json({ error: 'booking not found' });
+    const ph = normPhone(phone);
+    // Same booking rules as a new booking — but the row being edited
+    // does not count against itself.
+    const ruleErr = await bookingRuleError(ph, name, cur.rows[0].date, id);
+    if (ruleErr) return res.status(400).json({ error: ruleErr });
     const r = await pool.query('UPDATE bookings SET patient_name=$1, phone=$2 WHERE id=$3 RETURNING *',
-      [String(name).trim(), normPhone(phone), id]);
+      [String(name).trim(), ph, id]);
     if (!r.rows.length) return res.status(404).json({ error: 'booking not found' });
     res.json({ booking: r.rows[0] });
   } catch (e) { res.status(500).json({ error: e.message }); }

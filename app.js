@@ -1,10 +1,10 @@
 // Iqbal Wasif Diabetes Clinic — frontend (no secrets here)
 // Look & wording restored to match the original site: cream/teal theme,
 // real emblem, full Mix/English/Urdu text, original WhatsApp greetings.
-// BUILD 4 — 2026-12-05. Bump this (and the ?v= in index.html) on every
+// BUILD 5 — 2026-12-06. Duplicate-token race fix (server + this line only). Bump this (and the ?v= in index.html) on every
 // deploy, so a phone that had the site open can never keep running a
 // stale cached app.js after a new deploy.
-const BUILD = '4';
+const BUILD = '5';
 const $ = s => document.querySelector(s);
 // Guarded bindings: a missing element must NEVER kill the whole script
 // at load (e.g. if a cached old index.html meets a new app.js, or the
@@ -143,6 +143,23 @@ mix: {
   weekdayToday: 'Aaj', weekdayTomorrow: 'Kal', sundayOff: 'Sunday is Off', liveFrom: 'Logged in from',
   editTitle: 'Token {n} — Edit karein', saveEdit: 'Save Karein',
   editErrName: 'Patient ka naam likhein.', editErrPhone: 'Sahi phone number likhein.',
+  errPhone11: 'Phone number 11 digit ka hona chahiye — 0 se shuru, kul 11 digit (e.g. 03333162692).',
+  errMax3: 'Is number par aaj ke 3 token pehle se hain — ek number par ek din mein zyada se zyada 3 token mil sakte hain.',
+  errSameNamePhone: 'Is naam aur number par aaj ka token pehle se hai — dusra token lene ke liye naam ya number mein se ek change karein.',
+  statTotal: 'Total Tokens', statBooked: 'Booked Patients', statNotArr: 'Booked (Not Arrived)', statPending: 'Pending', statComplete: 'Complete',
+  msgTitle: '💬 WhatsApp Messages',
+  msgSub: 'Neeche message par tap karein, phir Jampur ya DG Khan chunein — us clinic ka message neeche khul kar edit ho jayega.',
+  msgGreet: '💬 Greeting Message (appointment confirmed)', msgShare: '🎟 Token Share Message (patient WhatsApp par bhejta hai)',
+  msgThanks: '🙏 Thank You Message (visit complete)', msgMissed: '❓ Not Arrived Message (patient nahi aa saka)',
+  msgPickClinic: 'Kis clinic ka message change karna hai?',
+  msgPlaceholders: 'Jahan bhi ye likhein, patient ki apni details khud bhar jayengi:',
+  msgSave: 'Save Message', msgReset: 'Reset to Default',
+  msgSaved: '✓ Message saved — naya message ab use ho raha hai',
+  msgResetDone: '✓ Message reset to default',
+  msgEmpty: 'Message khali nahi ho sakta — kuch likhein ya Reset to Default dabayein.',
+  notifNew: (n, name, clinic, time) => `⚫ New Token ${n} — ${name} (${clinic}) · ${time}`,
+  notifArrived: (n, name, clinic) => `🔴 Token ${n} — Pending (patient aa gaya) — ${name} (${clinic})`,
+  notifComplete: (n, name, clinic) => `🟢 Token ${n} — Complete ✓ — ${name} (${clinic})`,
 },
 en: {
   title: 'Iqbal Wasif Diabetes Clinic', headerSub: 'Dr. Wasif Iqbal · Jampur & DG Khan · Sunday Closed',
@@ -249,6 +266,23 @@ en: {
   weekdayToday: 'Today', weekdayTomorrow: 'Tomorrow', sundayOff: 'Sunday is Off', liveFrom: 'Logged in from',
   editTitle: 'Edit Token {n}', saveEdit: 'Save',
   editErrName: 'Please enter the patient’s name.', editErrPhone: 'Please enter a correct phone number.',
+  errPhone11: 'The phone number must be exactly 11 digits, starting with 0 (e.g. 03333162692).',
+  errMax3: 'This number already has 3 tokens for today — a maximum of 3 tokens per number per day.',
+  errSameNamePhone: 'A token already exists for this name and number today — to take another token, change either the name or the number.',
+  statTotal: 'Total Tokens', statBooked: 'Booked Patients', statNotArr: 'Booked (Not Arrived)', statPending: 'Pending', statComplete: 'Complete',
+  msgTitle: '💬 WhatsApp Messages',
+  msgSub: 'Tap a message below, then choose Jampur or DG Khan — that clinic’s message will open underneath for editing.',
+  msgGreet: '💬 Greeting Message (appointment confirmed)', msgShare: '🎟 Token Share Message (patient sends on WhatsApp)',
+  msgThanks: '🙏 Thank You Message (visit complete)', msgMissed: '❓ Not Arrived Message (patient could not come)',
+  msgPickClinic: 'Which clinic’s message do you want to change?',
+  msgPlaceholders: 'Wherever you write these, the patient’s own details are filled in automatically:',
+  msgSave: 'Save Message', msgReset: 'Reset to Default',
+  msgSaved: '✓ Message saved — the new message is now in use',
+  msgResetDone: '✓ Message reset to default',
+  msgEmpty: 'The message cannot be empty — write something or tap Reset to Default.',
+  notifNew: (n, name, clinic, time) => `⚫ New Token ${n} — ${name} (${clinic}) · ${time}`,
+  notifArrived: (n, name, clinic) => `🔴 Token ${n} — Pending (patient has arrived) — ${name} (${clinic})`,
+  notifComplete: (n, name, clinic) => `🟢 Token ${n} — Complete ✓ — ${name} (${clinic})`,
 },
 ur: {
   title: 'اقبال واصف ذیابیطس کلینک', headerSub: 'ڈاکٹر واصف اقبال · جام پور اور ڈی جی خان · اتوار بند',
@@ -356,6 +390,23 @@ ur: {
   weekdayToday: 'آج', weekdayTomorrow: 'کل', sundayOff: 'Sunday is Off', liveFrom: 'لاگ ان کی جگہ',
   editTitle: 'ٹوکن {n} میں ترمیم کریں', saveEdit: 'محفوظ کریں',
   editErrName: 'مریض کا نام لکھیں۔', editErrPhone: 'درست فون نمبر لکھیں۔',
+  errPhone11: 'فون نمبر بالکل 11 ہندسوں کا ہونا چاہیے — 0 سے شروع ہو (مثلاً 03333162692)۔',
+  errMax3: 'اس نمبر پر آج کے 3 ٹوکن پہلے سے ہیں — ایک نمبر پر ایک دن میں زیادہ سے زیادہ 3 ٹوکن مل سکتے ہیں۔',
+  errSameNamePhone: 'اس نام اور نمبر پر آج کا ٹوکن پہلے سے ہے — دوسرا ٹوکن لینے کے لیے نام یا نمبر میں سے ایک تبدیل کریں۔',
+  statTotal: 'کل ٹوکن', statBooked: 'بک شدہ مریض', statNotArr: 'بک شدہ (نہیں آئے)', statPending: 'پینڈنگ', statComplete: 'مکمل',
+  msgTitle: '💬 WhatsApp پیغامات',
+  msgSub: 'نیچے کسی پیغام پر ٹیپ کریں، پھر جام پور یا ڈی جی خان منتخب کریں — اس کلینک کا پیغام نیچے کھل کر ایڈٹ ہو جائے گا۔',
+  msgGreet: '💬 سلامی پیغام (اپوائنٹمنٹ کنفرم)', msgShare: '🎟 ٹوکن شیئر پیغام (مریض WhatsApp پر بھیجتا ہے)',
+  msgThanks: '🙏 شکریہ پیغام (وزٹ مکمل)', msgMissed: '❓ نہ آنے کا پیغام (مریض نہیں آ سکا)',
+  msgPickClinic: 'کس کلینک کا پیغام تبدیل کرنا ہے؟',
+  msgPlaceholders: 'جہاں بھی یہ لکھیں، مریض کی اپنی تفصیل خود بھر جائے گی:',
+  msgSave: 'پیغام محفوظ کریں', msgReset: 'ڈیفالٹ پر واپس کریں',
+  msgSaved: '✓ پیغام محفوظ ہو گیا — نیا پیغام اب استعمال ہو رہا ہے',
+  msgResetDone: '✓ پیغام ڈیفالٹ پر واپس کر دیا گیا',
+  msgEmpty: 'پیغام خالی نہیں ہو سکتا — کچھ لکھیں یا ڈیفالٹ پر واپس کریں۔',
+  notifNew: (n, name, clinic, time) => `⚫ نیا ٹوکن ${n} — ${name} (${clinic}) · ${time}`,
+  notifArrived: (n, name, clinic) => `🔴 ٹوکن ${n} — پینڈنگ (مریض آ گیا) — ${name} (${clinic})`,
+  notifComplete: (n, name, clinic) => `🟢 ٹوکن ${n} — مکمل ✓ — ${name} (${clinic})`,
 },
 };
 const REGULAR_TESTS = {
@@ -416,6 +467,14 @@ function applyLang() {
   refreshClinicTrigger();
   updateWeekdayHint('#d', '#weekdayHint');
   updateWeekdayHint('#a', '#adminWeekdayHint', { banner: true });
+  // Messages editor labels follow the language — list + chooser only;
+  // an open editor's textarea is never touched.
+  if (typeof msgSectionInit !== 'undefined' && msgSectionInit) {
+    renderMsgList();
+    if (msgKind) renderMsgClinicPick();
+    const mt = $('#msgEditorTitle');
+    if (mt && msgKind && msgClinic) mt.textContent = msgKindLabel(msgKind) + ' — ' + CLINIC[msgClinic].name;
+  }
 }
 function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function dateFromBoxes(d, m, y) {
@@ -492,40 +551,148 @@ function formatTimeUrdu(slotLabel) {
   if (second) return `${daypart} ${disp(startMin)} سے ${disp(toMin(second.h, second.m, second.mer))} کے درمیان`;
   return `${daypart} ${disp(startMin)} بجے`;
 }
-function greeting(b) {
-  const loc = b.clinic === 'jampur' ? 'جام پور' : 'ڈی جی خان';
-  const lines = [
-    `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (${loc}) میں آپ کی اپوائنٹمنٹ کنفرم ہو گئی ہے۔`,
-    `دن: ${formatDateUrdu(b.date)}`, `ٹوکن نمبر: ${b.token_no}`,
-  ];
-  const time = formatTimeUrdu(b.time_text);
-  if (time) lines.push(`متوقع وقت: ${time}`);
-  lines.push('', 'براہ کرم اپنی پرانی رپورٹس اور ادویات ساتھ لائیں۔ اپوائنٹمنٹ میں کسی بھی تبدیلی کی صورت میں ہمیں مطلع کریں۔ شکریہ!', '', '*عبد الوھاب*', 'کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک', '03333162692', '03356091111');
-  return lines.join('\n');
+// ---- WhatsApp message templates (per clinic, admin-editable) ----
+// Defaults are Faisal's original texts, exactly as the site has always
+// sent them. {name} {token} {clinic} {time} {date} {phone} are filled
+// in automatically. The admin edits any of the 8 templates (4 types x
+// 2 clinics) in the Messages editor below the Time Table; edited texts
+// are saved on the server (/api/admin/messages) and used everywhere at
+// once — register links and the patient's WhatsApp confirm button.
+// Until the server texts load, the defaults below are used.
+const MSG_DEFAULT = {
+  jampur: {
+    greet: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (جام پور) میں آپ کی اپوائنٹمنٹ کنفرم ہو گئی ہے۔
+دن: {date}
+ٹوکن نمبر: {token}
+متوقع وقت: {time}
+
+براہ کرم اپنی پرانی رپورٹس اور ادویات ساتھ لائیں۔ اپوائنٹمنٹ میں کسی بھی تبدیلی کی صورت میں ہمیں مطلع کریں۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+    share: `Assalam-o-Alaikum! Meri online token booking hai:
+Name: {name}
+Phone: {phone}
+Token No: {token}
+Location: Jampur
+Time: {time}`,
+    thanks: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (جام پور) میں تشریف لانے کا بہت بہت شکریہ۔
+آپ کی آج ({date}) کی وزٹ مکمل ہو گئی ہے — ٹوکن نمبر: {token}۔
+امید ہے آپ کو ڈاکٹر صاحب سے مل کر تسلی ہوئی ہوگی۔ براہ کرم دوائیں وقت پر اور باقاعدگی سے استعمال کریں، پرہیز کا خاص خیال رکھیں، اور اگلی وزٹ پر اپنی رپورٹس ضرور ساتھ لائیں۔
+اللہ تعالیٰ آپ کو مکمل صحت و تندرستی عطا فرمائے۔ کسی بھی رہنمائی کے لیے ہم سے رابطہ کریں۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+    missed: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (جام پور) سے رابطہ کیا جا رہا ہے۔
+ہماری معلومات کے مطابق آپ کی اپوائنٹمنٹ {date} کو تھی — ٹوکن نمبر: {token}۔
+متوقع وقت: {time} تھا۔
+ہمیں معلوم ہوا کہ آپ آج کلینک تشریف نہیں لا سکے۔ امید ہے خیریت ہوگی۔ براہ کرم ہمیں بتائیں کہ آپ کس وجہ سے نہیں آ سکے، تاکہ ہم آپ کے لیے نئی اپوائنٹمنٹ کا بہتر بندوبست کر سکیں۔
+آپ اسی نمبر پر جواب دے کر یا کال کر کے نئی اپوائنٹمنٹ بک کرا سکتے ہیں۔ آپ کی صحت ہماری پہلی ترجیح ہے۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+  },
+  dgkhan: {
+    greet: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (ڈی جی خان) میں آپ کی اپوائنٹمنٹ کنفرم ہو گئی ہے۔
+دن: {date}
+ٹوکن نمبر: {token}
+متوقع وقت: {time}
+
+براہ کرم اپنی پرانی رپورٹس اور ادویات ساتھ لائیں۔ اپوائنٹمنٹ میں کسی بھی تبدیلی کی صورت میں ہمیں مطلع کریں۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+    share: `Assalam-o-Alaikum! Meri online token booking hai:
+Name: {name}
+Phone: {phone}
+Token No: {token}
+Location: DG Khan
+Time: {time}`,
+    thanks: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (ڈی جی خان) میں تشریف لانے کا بہت بہت شکریہ۔
+آپ کی آج ({date}) کی وزٹ مکمل ہو گئی ہے — ٹوکن نمبر: {token}۔
+امید ہے آپ کو ڈاکٹر صاحب سے مل کر تسلی ہوئی ہوگی۔ براہ کرم دوائیں وقت پر اور باقاعدگی سے استعمال کریں، پرہیز کا خاص خیال رکھیں، اور اگلی وزٹ پر اپنی رپورٹس ضرور ساتھ لائیں۔
+اللہ تعالیٰ آپ کو مکمل صحت و تندرستی عطا فرمائے۔ کسی بھی رہنمائی کے لیے ہم سے رابطہ کریں۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+    missed: `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (ڈی جی خان) سے رابطہ کیا جا رہا ہے۔
+ہماری معلومات کے مطابق آپ کی اپوائنٹمنٹ {date} کو تھی — ٹوکن نمبر: {token}۔
+متوقع وقت: {time} تھا۔
+ہمیں معلوم ہوا کہ آپ آج کلینک تشریف نہیں لا سکے۔ امید ہے خیریت ہوگی۔ براہ کرم ہمیں بتائیں کہ آپ کس وجہ سے نہیں آ سکے، تاکہ ہم آپ کے لیے نئی اپوائنٹمنٹ کا بہتر بندوبست کر سکیں۔
+آپ اسی نمبر پر جواب دے کر یا کال کر کے نئی اپوائنٹمنٹ بک کرا سکتے ہیں۔ آپ کی صحت ہماری پہلی ترجیح ہے۔ شکریہ!
+
+*عبد الوھاب*
+کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک
+03333162692
+03356091111`,
+  },
+};
+let MSG = null; // server texts once loaded, else MSG_DEFAULT
+function fillMsg(template, b) {
+  const time = formatTimeUrdu(b.time_text) || b.time_text || '';
+  let out = String(template || '')
+    .replaceAll('{name}', b.patient_name || '')
+    .replaceAll('{phone}', b.phone || '')
+    .replaceAll('{token}', String(b.token_no ?? ''))
+    .replaceAll('{clinic}', CLINIC[b.clinic] ? CLINIC[b.clinic].name : (b.clinic || ''))
+    .replaceAll('{date}', formatDateUrdu(b.date))
+    .replaceAll('{time}', time);
+  // A template line "متوقع وقت:" with no time behind it reads broken —
+  // drop it when there is no time (the old functions only added the
+  // line when a time existed).
+  if (!time) out = out.split('\n').filter(l => !l.trim().startsWith('متوقع وقت:')).join('\n');
+  return out;
 }
-function thankYou(b) {
-  const loc = b.clinic === 'jampur' ? 'جام پور' : 'ڈی جی خان';
-  return [
-    `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (${loc}) میں تشریف لانے کا بہت بہت شکریہ۔`,
-    `آپ کی آج (${formatDateUrdu(b.date)}) کی وزٹ مکمل ہو گئی ہے — ٹوکن نمبر: ${b.token_no}۔`,
-    'امید ہے آپ کو ڈاکٹر صاحب سے مل کر تسلی ہوئی ہوگی۔ براہ کرم دوائیں وقت پر اور باقاعدگی سے استعمال کریں، پرہیز کا خاص خیال رکھیں، اور اگلی وزٹ پر اپنی رپورٹس ضرور ساتھ لائیں۔',
-    'اللہ تعالیٰ آپ کو مکمل صحت و تندرستی عطا فرمائے۔ کسی بھی رہنمائی کے لیے ہم سے رابطہ کریں۔ شکریہ!',
-    '', '*عبد الوھاب*', 'کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک', '03333162692', '03356091111',
-  ].join('\n');
+function msgText(clinic, type) { const m = MSG || MSG_DEFAULT; return (m[clinic] && m[clinic][type]) || MSG_DEFAULT[clinic][type] || ''; }
+function greeting(b) { return fillMsg(msgText(b.clinic, 'greet'), b); }
+function thankYou(b) { return fillMsg(msgText(b.clinic, 'thanks'), b); }
+function missedMsg(b) { return fillMsg(msgText(b.clinic, 'missed'), b); }
+function shareMsg(b) { return fillMsg(msgText(b.clinic, 'share'), b); }
+async function loadMessages() {
+  try {
+    const r = await fetch('/api/messages').then(r => r.json());
+    if (r && r.messages && r.messages.jampur && r.messages.dgkhan) MSG = r.messages;
+  } catch (e) { /* defaults stay in use */ }
 }
-function missedMsg(b) {
-  const loc = b.clinic === 'jampur' ? 'جام پور' : 'ڈی جی خان';
-  const lines = [
-    `السلام علیکم! ڈاکٹر واصف اقبال شوگر کلینک (${loc}) سے رابطہ کیا جا رہا ہے۔`,
-    `ہماری معلومات کے مطابق آپ کی اپوائنٹمنٹ ${formatDateUrdu(b.date)} کو تھی — ٹوکن نمبر: ${b.token_no}۔`,
-  ];
-  const time = formatTimeUrdu(b.time_text);
-  if (time) lines.push(`متوقع وقت: ${time} تھا۔`);
-  lines.push(
-    'ہمیں معلوم ہوا کہ آپ آج کلینک تشریف نہیں لا سکے۔ امید ہے خیریت ہوگی۔ براہ کرم ہمیں بتائیں کہ آپ کس وجہ سے نہیں آ سکے، تاکہ ہم آپ کے لیے نئی اپوائنٹمنٹ کا بہتر بندوبست کر سکیں۔',
-    'آپ اسی نمبر پر جواب دے کر یا کال کر کے نئی اپوائنٹمنٹ بک کرا سکتے ہیں۔ آپ کی صحت ہماری پہلی ترجیح ہے۔ شکریہ!',
-    '', '*عبد الوھاب*', 'کمیونیکیشن منیجر ڈاکٹر واصف شوگر کلینک', '03333162692', '03356091111');
-  return lines.join('\n');
+
+// ---- Phone + booking-rule helpers (client side) ----
+// Phone must be EXACTLY 11 digits (0 + 10 digits); +92/92 prefixes
+// are normalised to 0 first, like the server does.
+function normPhoneClient(p) {
+  let s = String(p || '').replace(/[^0-9+]/g, '');
+  if (s.startsWith('+92')) s = '0' + s.slice(3);
+  else if (s.startsWith('92') && s.length >= 11) s = '0' + s.slice(2);
+  return s;
+}
+function validPhone11(p) { return /^0\d{10}$/.test(normPhoneClient(p)); }
+function normNameClient(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+// Server error codes -> the patient's / admin's language.
+function serverErrText(code) {
+  const T = t();
+  if (code === 'phone_11') return T.errPhone11;
+  if (code === 'max_3') return T.errMax3;
+  if (code === 'same_name_phone') return T.errSameNamePhone;
+  return code;
+}
+// Client-side booking rules (the admin side has the register loaded;
+// the patient side relies on the server's answer for these two).
+// Returns a translated error string, or '' when the booking is allowed.
+function clientRuleError(name, phone, date, excludeId) {
+  const ph = normPhoneClient(phone);
+  const rows = (adminData ? adminData.bookings : []).filter(b => b.date === date && (!excludeId || b.id !== excludeId));
+  if (rows.some(b => normPhoneClient(b.phone) === ph && normNameClient(b.patient_name) === normNameClient(name))) return t().errSameNamePhone;
+  if (rows.filter(b => normPhoneClient(b.phone) === ph).length >= 3) return t().errMax3;
+  return '';
 }
 function waLink(phone, text) { return `https://wa.me/${String(phone).replace(/^0/, '92')}?text=${encodeURIComponent(text)}`; }
 function smsLink(phone, text) { const sep = /iPhone|iPad/.test(navigator.userAgent) ? '&body=' : '?body='; return `sms:${phone}${sep}${encodeURIComponent(text)}`; }
@@ -645,7 +812,7 @@ function renderSlip(b) {
       <button class="btn outline" id="liveBtn" style="margin-top:8px">⛶ ${esc(T.liveBtn)}</button>
       <p class="note" style="text-align:center">${esc(T.slipNote(b.time_text))}</p>
     </div></div>`;
-  const waText = ['Assalam-o-Alaikum! Meri online token booking hai:', `Name: ${b.patient_name}`, `Phone: ${b.phone}`, `Token No: ${b.token_no}`, `Location: ${CLINIC[b.clinic].name}`, `Date: ${b.date}`, `Time: ${b.time_text}`, 'Clinic: Iqbal Wasif Diabetes Clinic'].join('\n');
+  const waText = shareMsg(b);
   $('#waConfirm').onclick = () => window.open(waLink(WA_NUM, waText), '_blank');
   $('#liveBtn').onclick = openLive;
 }
@@ -674,7 +841,7 @@ on('bookForm', 'submit', async e => {
   const errBox = $('#formErr'); errBox.classList.add('hidden'); errBox.textContent = '';
   const name = $('#pName').value.trim(), phone = $('#pPhone').value.trim();
   if (name.length < 2) { errBox.textContent = T.errName; errBox.classList.remove('hidden'); return; }
-  if (!/^[0-9+\-\s]{10,16}$/.test(phone)) { errBox.textContent = T.errPhone; errBox.classList.remove('hidden'); return; }
+  if (!validPhone11(phone)) { errBox.textContent = T.errPhone11; errBox.classList.remove('hidden'); return; }
   const date = dateFromBoxes($('#dDay').value, $('#dMonth').value, $('#dYear').value);
   if (!date || date < todayStr()) { const de = $('#dateErr'); de.textContent = T.dateInvalid; de.classList.remove('hidden'); return; }
   $('#dateErr').classList.add('hidden');
@@ -685,8 +852,11 @@ on('bookForm', 'submit', async e => {
     r = await fetch('/api/book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, phone, clinic, date }) }).then(r => r.json());
   } catch (ex) { r = { error: T.errBooking }; }
   btn.disabled = false; btn.textContent = T.getToken;
-  if (r.error) { errBox.textContent = r.error === 'Tokens full for today' ? T.errFull : r.error; errBox.classList.remove('hidden'); return; }
+  if (r.error) { errBox.textContent = r.error === 'Tokens full for today' ? T.errFull : serverErrText(r.error); errBox.classList.remove('hidden'); return; }
   lastBooking = r.booking;
+  // Same-device admin (a saved session on this phone) sees the booking
+  // as a notification when the panel opens.
+  if (adminToken) adminNotify(T.notifNew(r.booking.token_no, r.booking.patient_name, CLINIC[r.booking.clinic].name, r.booking.time_text), 'black');
   renderSlip(r.booking);
   document.getElementById('slip').scrollIntoView({ behavior: 'smooth' });
   loadNext();
@@ -698,7 +868,7 @@ on('checkForm', 'submit', async e => {
   const T = t();
   const errBox = $('#checkErr'); errBox.classList.add('hidden');
   const phone = $('#checkPhone').value.trim();
-  if (!/^[0-9+\-\s]{10,16}$/.test(phone)) { errBox.textContent = T.errPhoneCheck; errBox.classList.remove('hidden'); return; }
+  if (!validPhone11(phone)) { errBox.textContent = T.errPhone11; errBox.classList.remove('hidden'); return; }
   $('#checkBtn').disabled = true;
   let r;
   try { r = await fetch('/api/my-token', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ phone }) }).then(r => r.json()); }
@@ -791,6 +961,7 @@ let ttDirty = { jampur: false, dgkhan: false };
 let presenceTimer = null;
 let syncTimer = null;
 let lastAdminKey = '';
+let adminData = null; // last loaded register (for client-side rule checks)
 
 async function showAdmin() {
   // Location is mandatory: the panel opens only after it is allowed.
@@ -809,6 +980,7 @@ async function showAdmin() {
   // element used to abort everything after it (register load, clock).
   try { applyLang(); } catch (e) { /* carry on — the register still loads */ }
   loadAdmin();
+  flushAdminNotifs();
   startPresence();
   startSync();
   // Watchdog: the admin body must NEVER stay blank. Loads are capped at
@@ -851,6 +1023,11 @@ function doLogout() {
   pendingLogin = null;
   adminLocInfo = null;
   locDenyCount = 0;
+  notifQueue = []; notifShowing = false;
+  if (notifTimer) { clearTimeout(notifTimer); notifTimer = null; }
+  knownBookingIds = new Set(); knownBookingDate = '';
+  msgSectionInit = false; msgKind = null; msgClinic = null;
+  const nb = $('#adminNotif'); if (nb) nb.className = 'admin-notif';
   clearSession();
   try { sessionStorage.removeItem('presence_id'); } catch (e) { /* ignore */ }
   showSite();
@@ -1079,6 +1256,107 @@ function renderLive(admins) {
 onClick('liveInd', () => { const p = $('#livePanel'); if (!p) return; p.classList.toggle('hidden'); if (!p.classList.contains('hidden')) presencePing(); });
 onClick('livePanelClose', () => { const p = $('#livePanel'); if (p) p.classList.add('hidden'); });
 
+// ---- Admin notifications (top banner) ----
+// New token = BLACK, Arrived = RED, Complete = GREEN, message
+// saved/reset = TEAL. One banner at a time; the rest queue (max 5
+// while the panel is closed, flushed when the admin opens it).
+// Swipe/drag left, right or up (finger or mouse) dismisses a banner;
+// a short drag snaps it back. Otherwise it hides itself after 4.6s.
+let notifQueue = [];
+let notifShowing = false;
+let notifTimer = null;
+function adminNotify(text, colour) {
+  if (!text) return;
+  const open = !$('#adminView').classList.contains('hidden');
+  notifQueue.push({ text, colour });
+  if (!open && notifQueue.length > 5) notifQueue.shift();
+  if (open) showNextNotif();
+}
+function showNextNotif() {
+  if (notifShowing) return;
+  const item = notifQueue.shift();
+  const el = $('#adminNotif');
+  if (!item || !el) return;
+  notifShowing = true;
+  el.textContent = item.text;
+  el.className = 'admin-notif show ' + item.colour;
+  el.style.transform = ''; el.style.opacity = ''; el.style.transition = '';
+  if (notifTimer) clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => dismissNotif(false), 4600);
+}
+function dismissNotif(bySwipe, dx) {
+  const el = $('#adminNotif');
+  if (!el || !notifShowing) return;
+  if (notifTimer) { clearTimeout(notifTimer); notifTimer = null; }
+  notifShowing = false;
+  if (bySwipe) {
+    el.style.transition = 'transform .27s ease, opacity .27s ease';
+    el.style.transform = dx !== undefined
+      ? `translateX(calc(-50% ${dx > 0 ? '+' : '-'} 60vw ${dx > 0 ? '+' : '-'} 220px))`
+      : 'translateX(-50%) translateY(-140px)';
+    el.style.opacity = '0';
+    setTimeout(() => { el.className = 'admin-notif'; el.style.transform = ''; el.style.opacity = ''; el.style.transition = ''; showNextNotif(); }, 280);
+  } else {
+    el.className = 'admin-notif';
+    el.style.transform = ''; el.style.opacity = ''; el.style.transition = '';
+    showNextNotif();
+  }
+}
+function flushAdminNotifs() { if (notifQueue.length) showNextNotif(); }
+// Swipe / drag to dismiss (pointer events: finger and mouse).
+(function () {
+  const el = $('#adminNotif');
+  if (!el) return;
+  let sx, sy, st, dragging = false, dx = 0, dy = 0;
+  el.addEventListener('pointerdown', e => {
+    if (!notifShowing) return;
+    sx = e.clientX; sy = e.clientY; st = Date.now(); dragging = true; dx = 0; dy = 0;
+    try { el.setPointerCapture(e.pointerId); } catch (_) { /* ignore */ }
+    if (notifTimer) { clearTimeout(notifTimer); notifTimer = null; }
+    el.style.transition = 'none';
+  });
+  el.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    dx = e.clientX - sx; dy = e.clientY - sy;
+    const dampY = dy > 0 ? dy * 0.35 : dy;
+    el.style.transform = `translateX(calc(-50% + ${dx}px)) translateY(${dampY}px)`;
+    const dist = Math.abs(dx) + Math.abs(dy);
+    el.style.opacity = String(Math.max(0.35, 1 - dist / 400));
+  });
+  const endDrag = () => {
+    if (!dragging) return;
+    dragging = false;
+    const dt = Date.now() - st;
+    const flick = dt < 240;
+    if (Math.abs(dx) > 70 || (flick && Math.abs(dx) > 34)) { dismissNotif(true, dx); return; }
+    if (dy < -50 || (flick && dy < -30)) { dismissNotif(true, undefined); return; }
+    el.style.transition = 'transform .2s ease, opacity .2s ease';
+    el.style.transform = ''; el.style.opacity = '';
+    if (notifTimer) clearTimeout(notifTimer);
+    notifTimer = setTimeout(() => dismissNotif(false), 3000);
+  };
+  el.addEventListener('pointerup', endDrag);
+  el.addEventListener('pointercancel', endDrag);
+})();
+
+// New bookings seen by the admin: the register refresh (every 5s) and
+// every admin load compare booking ids with the last snapshot — a
+// booking that was not there before fires a BLACK notification.
+// The first load for a date only sets the snapshot (no banners for
+// bookings that were already there).
+let knownBookingIds = new Set();
+let knownBookingDate = '';
+function noteNewBookings(data, date) {
+  if (!data || !Array.isArray(data.bookings)) return;
+  if (knownBookingDate !== date) { knownBookingDate = date; knownBookingIds = new Set(data.bookings.map(b => b.id)); return; }
+  for (const b of data.bookings) {
+    if (!knownBookingIds.has(b.id)) {
+      adminNotify(t().notifNew(b.token_no, b.patient_name, CLINIC[b.clinic].name, b.time_text), 'black');
+    }
+  }
+  knownBookingIds = new Set(data.bookings.map(b => b.id));
+}
+
 // ---- Live data sync: quiet register refresh every 5s while admin is open ----
 // Only re-renders when the data actually changed, and never while the
 // admin is typing in a form or has a time/add form open — so scroll
@@ -1098,6 +1376,8 @@ async function refreshAdminData(quiet) {
   let data;
   try { data = await api(`/api/admin/register?date=${date}`); } catch (e) { return; }
   if (!data || data.error) return;
+  adminData = data;
+  noteNewBookings(data, date);
   const key = JSON.stringify([data.bookings, data.blocked, data.totals, data.next]);
   if (quiet && key === lastAdminKey) return; // nothing changed — leave the screen alone
   lastAdminKey = key;
@@ -1156,6 +1436,16 @@ async function loadAdmin() {
   $('#settingsMsg').textContent = '';
   $('#settingsMsg').classList.add('hidden');
   lastAdminKey = JSON.stringify([data.bookings, data.blocked, data.totals, data.next]);
+  adminData = data;
+  noteNewBookings(data, date);
+  // WhatsApp Messages editor: load the server texts once per admin
+  // open, then render the closed list. It is never re-rendered by the
+  // 5s refresh, so an open editor is never wiped while the admin types.
+  if (!msgSectionInit) {
+    msgSectionInit = true;
+    try { await withTimeout(loadMessages(), 8000, 'Messages load nahi ho sake.'); } catch (e) { /* defaults stay in use */ }
+    initMsgSection();
+  }
   // If rendering itself fails (bad data shape), show the error box with
   // retry — never leave a blank page behind the header.
   try {
@@ -1195,11 +1485,14 @@ function renderAdmin(data, date) {
     return `<button type="button" class="loc-tab ${adminLoc === c ? 'on' : ''}" data-loc="${c}"><b>${CLINIC[c].name}</b><span>Booked ${k.booked} / ${k.total} · Pending ${k.pending} · Complete ${k.complete}</span></button>`;
   }).join('');
   document.querySelectorAll('#locTabs .loc-tab').forEach(b => b.onclick = () => { adminLoc = b.dataset.loc; try { renderAdmin(data, date); } catch (e) { /* keep the last good view */ } presencePing(); });
-  // Stats: Total Token / Booked / Pending (Laal) / Complete (Sabz) / Baqi
+  // Stats — one colour per status: Total (teal) / Booked / Not Arrived
+  // (black) / Pending (red) / Complete (green).
+  const T = t();
   const k = countsFor(data, adminLoc);
+  const notArr = Math.max(0, k.booked - k.pending - k.complete);
   $('#counts').innerHTML = [
-    ['Total Token', k.total], ['Booked', k.booked], ['Pending (Laal)', k.pending], ['Complete (Sabz)', k.complete], ['Baqi', Math.max(0, k.total - k.booked)],
-  ].map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
+    ['total', T.statTotal, k.total], ['booked', T.statBooked, k.booked], ['notarr', T.statNotArr, notArr], ['pending', T.statPending, k.pending], ['complete', T.statComplete, k.complete],
+  ].map(([cls, l, v]) => `<div class="stat ${cls}"><b>${v}</b><span>${l}</span></div>`).join('');
   // Register rows
   const rows = data.bookings.filter(b => b.clinic === adminLoc);
   const blocked = new Set(data.blocked.filter(b => b.clinic === adminLoc).map(b => b.token_no));
@@ -1280,7 +1573,14 @@ function wireRegister(data, date) {
   const rows = data.bookings.filter(b => b.clinic === adminLoc);
   const byId = id => rows.find(x => x.id === +id);
   reg.querySelectorAll('[data-status]').forEach(btn => btn.onclick = async () => {
-    await api('/api/admin/status', { id: +btn.dataset.status, status: btn.dataset.next }); loadAdmin();
+    const next = btn.dataset.next;
+    const r = await api('/api/admin/status', { id: +btn.dataset.status, status: next });
+    if (r && r.booking) {
+      // Aa Gaye button is the black one; Undo back to Pending is the plain one.
+      if (next === 'pending' && btn.classList.contains('black')) adminNotify(t().notifArrived(r.booking.token_no, r.booking.patient_name, CLINIC[r.booking.clinic].name), 'red');
+      else if (next === 'complete') adminNotify(t().notifComplete(r.booking.token_no, r.booking.patient_name, CLINIC[r.booking.clinic].name), 'green');
+    }
+    loadAdmin();
   });
   reg.querySelectorAll('[data-block]').forEach(btn => btn.onclick = async () => {
     await api('/api/admin/block', { clinic: adminLoc, date, token: +btn.dataset.block, blocked: !btn.classList.contains('off') }); loadAdmin();
@@ -1350,9 +1650,11 @@ function openEditForm(b) {
     const name = box.querySelector('[data-edit-name]').value.trim();
     const phone = box.querySelector('[data-edit-phone]').value.trim();
     if (name.length < 2) { errEl.textContent = t().editErrName; errEl.classList.remove('hidden'); return; }
-    if (!/^[0-9+\-\s]{10,16}$/.test(phone)) { errEl.textContent = t().editErrPhone; errEl.classList.remove('hidden'); return; }
+    if (!validPhone11(phone)) { errEl.textContent = t().errPhone11; errEl.classList.remove('hidden'); return; }
+    const ruleErr = clientRuleError(name, phone, b.date, b.id);
+    if (ruleErr) { errEl.textContent = ruleErr; errEl.classList.remove('hidden'); return; }
     const r = await api('/api/admin/edit', { id: b.id, name, phone });
-    if (r.error) { errEl.textContent = r.error; errEl.classList.remove('hidden'); return; }
+    if (r.error) { errEl.textContent = serverErrText(r.error); errEl.classList.remove('hidden'); return; }
     loadAdmin();
   };
 }
@@ -1371,14 +1673,14 @@ function openAddForm(n, date) {
       <button type="button" class="btn small" data-add-save>Add Patient</button></div>`;
   box.classList.remove('hidden');
   const errEl = box.querySelector('[data-add-err]');
-  const validPhone = () => /^[0-9+\-\s]{10,16}$/.test(box.querySelector('[data-add-phone]').value.trim());
+  const validPhone = () => validPhone11(box.querySelector('[data-add-phone]').value.trim());
   box.querySelector('[data-add-wa]').onclick = () => {
-    if (!validPhone()) { errEl.textContent = 'Greeting bhejne ke liye pehle upar sahi phone number likhein.'; errEl.classList.remove('hidden'); return; }
+    if (!validPhone()) { errEl.textContent = t().errPhone11; errEl.classList.remove('hidden'); return; }
     const b = { clinic: adminLoc, date, token_no: n, time_text: slot };
     window.open(waLink(box.querySelector('[data-add-phone]').value.trim(), greeting(b)), '_blank');
   };
   box.querySelector('[data-add-sms]').onclick = e => {
-    if (!validPhone()) { e.preventDefault(); errEl.textContent = 'Greeting bhejne ke liye pehle upar sahi phone number likhein.'; errEl.classList.remove('hidden'); return; }
+    if (!validPhone()) { e.preventDefault(); errEl.textContent = t().errPhone11; errEl.classList.remove('hidden'); return; }
     const b = { clinic: adminLoc, date, token_no: n, time_text: slot };
     e.currentTarget.href = smsLink(box.querySelector('[data-add-phone]').value.trim(), greeting(b));
   };
@@ -1386,9 +1688,12 @@ function openAddForm(n, date) {
     const name = box.querySelector('[data-add-name]').value.trim();
     const phone = box.querySelector('[data-add-phone]').value.trim();
     if (name.length < 2) { errEl.textContent = 'Patient ka naam likhein.'; errEl.classList.remove('hidden'); return; }
-    if (!/^[0-9+\-\s]{10,16}$/.test(phone)) { errEl.textContent = 'Sahi phone number likhein.'; errEl.classList.remove('hidden'); return; }
+    if (!validPhone()) { errEl.textContent = t().errPhone11; errEl.classList.remove('hidden'); return; }
+    const ruleErr = clientRuleError(name, phone, date, null);
+    if (ruleErr) { errEl.textContent = ruleErr; errEl.classList.remove('hidden'); return; }
     const r = await api('/api/admin/add', { name, phone, clinic: adminLoc, date, token: n });
-    if (r.error) { errEl.textContent = r.error; errEl.classList.remove('hidden'); return; }
+    if (r.error) { errEl.textContent = serverErrText(r.error); errEl.classList.remove('hidden'); return; }
+    if (r.tokenTaken) { errEl.textContent = 'Token ' + r.requestedToken + ' pehle se bhara tha — patient ko Token ' + r.booking.token_no + ' mila.'; errEl.classList.remove('hidden'); }
     loadAdmin();
   };
 }
@@ -1506,6 +1811,91 @@ function renderTimeTable() {
   });
 }
 
+// ---- WhatsApp Messages editor (below the Time Table) ----
+// A closed list: Greeting / Token Share / Thank You / Not Arrived.
+// Tap one -> choose Jampur or DG Khan -> only that clinic's editor
+// opens below. Save/Reset affect only that one clinic + message.
+// Edited texts are saved on the server and used everywhere at once.
+// The section is rendered once per admin open — never by the 5s
+// refresh — so an open editor is never wiped while the admin types.
+let msgKind = null; // 'greet' | 'share' | 'thanks' | 'missed'
+let msgClinic = null; // 'jampur' | 'dgkhan'
+let msgSectionInit = false;
+const MSG_KINDS = ['greet', 'share', 'thanks', 'missed'];
+function msgKindLabel(kind) { const T = t(); return { greet: T.msgGreet, share: T.msgShare, thanks: T.msgThanks, missed: T.msgMissed }[kind]; }
+function initMsgSection() { renderMsgList(); renderMsgClinicPick(); renderMsgEditor(); }
+function renderMsgList() {
+  const list = $('#msgList');
+  if (!list) return;
+  list.innerHTML = MSG_KINDS.map(k => `<button type="button" class="msg-item ${msgKind === k ? 'on' : ''}" data-msg-kind="${k}" aria-expanded="${msgKind === k}"><span>${esc(msgKindLabel(k))}</span><span class="chev">›</span></button>`).join('');
+  list.querySelectorAll('[data-msg-kind]').forEach(b => b.onclick = () => {
+    msgKind = b.dataset.msgKind; msgClinic = null;
+    renderMsgList(); renderMsgClinicPick(); renderMsgEditor();
+    const pick = $('#msgClinicPick'); if (pick) pick.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+function renderMsgClinicPick() {
+  const pick = $('#msgClinicPick');
+  if (!pick) return;
+  if (!msgKind) { pick.classList.add('hidden'); pick.innerHTML = ''; return; }
+  const T = t();
+  pick.classList.remove('hidden');
+  pick.innerHTML = `<p class="msg-pick-q" id="msgPickQ">${esc(T.msgPickClinic)}</p>
+    <div class="loc-tabs" style="margin-top:8px">${['jampur', 'dgkhan'].map(c => `<button type="button" class="loc-tab ${msgClinic === c ? 'on' : ''}" data-msg-clinic="${c}"><b>${CLINIC[c].name}</b><span>${CLINIC[c].hours}</span></button>`).join('')}</div>`;
+  pick.querySelectorAll('[data-msg-clinic]').forEach(b => b.onclick = () => {
+    msgClinic = b.dataset.msgClinic;
+    renderMsgClinicPick(); renderMsgEditor();
+    const ed = $('#msgEditor'); if (ed) ed.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+function renderMsgEditor() {
+  const ed = $('#msgEditor');
+  if (!ed) return;
+  if (!msgKind || !msgClinic) { ed.classList.add('hidden'); ed.innerHTML = ''; return; }
+  const T = t();
+  ed.classList.remove('hidden');
+  ed.innerHTML = `<p class="ef-title" id="msgEditorTitle">${esc(msgKindLabel(msgKind))} — ${CLINIC[msgClinic].name}</p>
+    <textarea id="msgText" rows="10" dir="auto">${esc(msgText(msgClinic, msgKind))}</textarea>
+    <p class="note" style="margin-top:8px">${esc(T.msgPlaceholders)}</p>
+    <div class="msg-chips">${['{name}', '{token}', '{clinic}', '{time}', '{date}', '{phone}'].map(c => `<code>${c}</code>`).join(' ')}</div>
+    <p class="err hidden" id="msgErr"></p>
+    <p class="msg-note hidden" id="msgNote"></p>
+    <div class="row" style="margin-top:8px">
+      <button type="button" class="btn small" id="msgSave">${esc(T.msgSave)}</button>
+      <button type="button" class="btn small ghost" id="msgReset">${esc(T.msgReset)}</button>
+    </div>`;
+  $('#msgSave').onclick = saveMsg;
+  $('#msgReset').onclick = resetMsg;
+}
+async function saveMsg() {
+  const ta = $('#msgText'), errEl = $('#msgErr'), noteEl = $('#msgNote');
+  if (!ta || !msgKind || !msgClinic) return;
+  const text = ta.value;
+  if (errEl) errEl.classList.add('hidden');
+  if (!text.trim()) { if (errEl) { errEl.textContent = t().msgEmpty; errEl.classList.remove('hidden'); } return; }
+  const r = await api('/api/admin/messages', { clinic: msgClinic, type: msgKind, text });
+  if (r.error) { if (errEl) { errEl.textContent = serverErrText(r.error); errEl.classList.remove('hidden'); } return; }
+  if (!MSG) MSG = JSON.parse(JSON.stringify(MSG_DEFAULT));
+  MSG[msgClinic][msgKind] = text;
+  if (noteEl) { noteEl.textContent = t().msgSaved; noteEl.classList.remove('hidden'); }
+  adminNotify(t().msgSaved, 'teal');
+  loadAdmin();
+}
+async function resetMsg() {
+  const errEl = $('#msgErr');
+  if (!msgKind || !msgClinic) return;
+  if (errEl) errEl.classList.add('hidden');
+  const r = await api('/api/admin/messages', { clinic: msgClinic, type: msgKind, reset: true });
+  if (r.error) { if (errEl) { errEl.textContent = serverErrText(r.error); errEl.classList.remove('hidden'); } return; }
+  if (!MSG) MSG = JSON.parse(JSON.stringify(MSG_DEFAULT));
+  MSG[msgClinic][msgKind] = MSG_DEFAULT[msgClinic][msgKind];
+  renderMsgEditor();
+  const noteEl = $('#msgNote');
+  if (noteEl) { noteEl.textContent = t().msgResetDone; noteEl.classList.remove('hidden'); }
+  adminNotify(t().msgResetDone, 'teal');
+  loadAdmin();
+}
+
 // ---- Guider (keyword answers from clinic info only — no server LLM) ----
 const ANSWERS = [
   { k: ['timing', 'time', 'timings', 'khula', 'bajay', 'ٹائمنگ', 'وقت', 'کب'], a: 'Jampur: 8:00 AM – 2:00 PM. DG Khan: 4:00 PM – 9:00 PM. Sunday closed.' },
@@ -1603,6 +1993,9 @@ fillDateBoxes('#d', todayStr()); fillDateBoxes('#a', todayStr());
 // booking form and the admin menu still have to work.
 try { applyLang(); } catch (e) { /* carry on in the default language */ }
 loadNext();
+// Message templates (server texts when available, else defaults) —
+// the patient's WhatsApp confirm button uses the token-share template.
+loadMessages();
 // If this tab is running a stale cached build after a deploy, reload
 // once so it picks up the new files (silent; only on the patient site).
 checkBuildFresh();

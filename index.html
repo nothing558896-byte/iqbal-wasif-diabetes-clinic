@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ur" data-build="4"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Build 4 — 2026-12-05: location-gate fix + LIVE full location + History sheet + silent day rollover + 12-hour admin clock + weekday/Sunday + clinic sheet + Edit/Delete + single live map. -->
+<html lang="ur" data-build="5"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Build 5 — 2026-12-07: duplicate-token fix + admin notifications + coloured stat tiles + WhatsApp Messages editor + 11-digit / max-3 / same-name rules. -->
 <title>Iqbal Wasif Diabetes Clinic — Jampur &amp; DG Khan</title>
 <meta name="description" content="Dr Wasif Iqbal Diabetes Clinic — online token booking, Jampur 8am-2pm, DG Khan 4pm-9pm, Sunday closed. Call 0333 3162692.">
 <meta name="theme-color" content="#0b5563">
-<link rel="stylesheet" href="/style.css?v=4"></head>
+<link rel="stylesheet" href="/style.css?v=5"></head>
 <body>
 <div id="siteView">
 <div id="splash" role="presentation">
@@ -208,6 +208,7 @@
       </div>
     </div>
   </div></header>
+  <div class="admin-notif" id="adminNotif" role="status" aria-live="polite"></div>
   <div id="livePanel" class="hidden"><div class="lp-card">
     <div class="lp-head"><b>Live Admins — abhi online</b><button type="button" id="livePanelClose" class="abtn" aria-label="Close">✕</button></div>
     <div id="liveList"></div>
@@ -274,6 +275,13 @@
         <p class="sub" data-i="ttSub">Token ranges and their times — for both clinics.</p>
         <div id="timeTable" class="tt-wrap"></div>
       </section>
+      <section class="msg-sec">
+        <h2 class="sec" data-i="msgTitle">💬 WhatsApp Messages</h2>
+        <p class="sub" data-i="msgSub">Tap a message below, then choose Jampur or DG Khan — that clinic’s message will open underneath for editing.</p>
+        <div id="msgList" class="msg-list"></div>
+        <div id="msgClinicPick" class="hidden"></div>
+        <div id="msgEditor" class="hidden"></div>
+      </section>
     </div>
   </main>
 </div>
@@ -319,4 +327,4 @@
   <button type="button" class="sheet-opt" id="histPickD"><span><b>DG Khan</b><small>4:00 PM – 9:00 PM</small></span><span class="tick">✓</span></button>
   <button type="button" class="btn ghost sheet-cancel" id="histSheetCancel" data-i="cancelT">Cancel</button>
 </div>
-<script src="/app.js?v=4"></script></body></html>
+<script src="/app.js?v=5"></script></body></html>
