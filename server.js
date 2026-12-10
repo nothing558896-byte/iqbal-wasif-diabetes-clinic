@@ -11,7 +11,7 @@ const { Pool } = require('pg');
 // Build number — bump on every deploy, together with the ?v= in
 // index.html and the BUILD const in public/app.js. The app checks
 // /api/version on load and reloads once if the running code is stale.
-const BUILD = '5';
+const BUILD = '6';
 
 const app = express();
 app.use(express.json({ limit: '1mb' }));
@@ -261,11 +261,13 @@ async function nextToken(clinic, date) {
   const blocked = await pool.query(
     'SELECT token_no FROM blocked_tokens WHERE clinic=$1 AND date=$2', [clinic, date]);
   const used = new Set([...booked.rows.map(r => r.token_no), ...blocked.rows.map(r => r.token_no)]);
-  let n = 11;
-  if (booked.rows.length) n = Math.max(...booked.rows.map(r => r.token_no)) + 1;
-  while (used.has(n) && n <= total) n++;
-  if (n > total) return { token: null, total };
-  return { token: n, total };
+  // Build 6: tokens are ALWAYS sequential — the smallest free number from 11 up.
+  // An admin may still give any patient any number by hand (admin/add takes an
+  // explicit token), but the automatic number never jumps past a gap: if the
+  // admin gave someone 35, the next patient still gets 11 (or 12, 13 ... —
+  // the smallest free one), never 36 while 11..34 are free.
+  for (let n = 11; n <= total; n++) if (!used.has(n)) return { token: n, total };
+  return { token: null, total };
 }
 function mailer() {
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) return null;
@@ -369,8 +371,10 @@ app.post('/api/admin/login', async (req, res) => {
   if (!hash) return res.status(503).json({ error: 'Admin password not set on server (ADMIN_PASSWORD_HASH). See README.' });
   if (String(email || '').toLowerCase() !== ADMIN_EMAIL) return res.status(401).json({ error: 'Wrong Gmail or password' });
   if (!bcrypt.compareSync(String(password || ''), hash)) return res.status(401).json({ error: 'Wrong Gmail or password' });
-  const days = remember ? 30 : 1;
-  res.json({ token: sign({ email: ADMIN_EMAIL, exp: Date.now() + days * 864e5 }) });
+  // Build 6 (Faisal 2026-12-10): Remember Me remembers the Gmail only —
+  // it must NOT keep the login. Token is always short-lived (1 day);
+  // the browser keeps it in sessionStorage only, so closing the tab ends it.
+  res.json({ token: sign({ email: ADMIN_EMAIL, exp: Date.now() + 864e5 }) });
 });
 
 app.post('/api/admin/forgot', async (req, res) => {

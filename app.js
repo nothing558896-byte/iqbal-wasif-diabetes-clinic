@@ -1,10 +1,10 @@
 // Iqbal Wasif Diabetes Clinic — frontend (no secrets here)
-// Look & wording restored to match the original site: cream/teal theme,
-// real emblem, full Mix/English/Urdu text, original WhatsApp greetings.
-// BUILD 5 — 2026-12-06. Duplicate-token race fix (server + this line only). Bump this (and the ?v= in index.html) on every
+// Build 6 look: cool blue-grey professional theme, real emblem,
+// full Mix/English/Urdu text, original WhatsApp greetings.
+// BUILD 6 — 2026-12-10. Sequential tokens (smallest free from 11) + professional theme + short text. Bump this (and the ?v= in index.html) on every
 // deploy, so a phone that had the site open can never keep running a
 // stale cached app.js after a new deploy.
-const BUILD = '5';
+const BUILD = '6';
 const $ = s => document.querySelector(s);
 // Guarded bindings: a missing element must NEVER kill the whole script
 // at load (e.g. if a cached old index.html meets a new app.js, or the
@@ -42,59 +42,59 @@ mix: {
   menuLocations: 'Locations & Timings', menuAbout: 'Doctor & Clinic', menuTests: 'Tests & Sugar Guide',
   callWord: 'Call', menuAdminPanel: 'Admin Panel', menuAdminLogin: 'Admin Login',
   footerSunday: 'Sunday — Clinic Closed (Off)',
-  welcomeLine1: 'Dr. Wasif Iqbal Diabetes Clinic mein', welcomeLine2: 'aap ko dil se khush aamdeed kehte hain',
-  welcomeTap: 'Aage badhne ke liye kahin bhi tap karein',
+  welcomeLine1: 'Dr. Wasif Iqbal Diabetes Clinic mein', welcomeLine2: 'khush aamdeed',
+  welcomeTap: 'Aage badhne ke liye tap karein',
   bookKicker: 'Online Token Booking', bookTitle: 'Book Online Token',
-  bookSubtitle: 'Sirf naam aur phone number likhein — aap ko foran token number aur us ka time mil jayega.',
+  bookSubtitle: 'Naam aur phone likhein — token aur time foran milega.',
   chooseClinic: 'Clinic choose karein', patientName: 'Patient ka naam', phoneNumber: 'Phone number',
   dateLabel: 'Date', dayLabel: 'Day', monthLabel: 'Month', yearLabel: 'Year',
   dateInvalid: 'Sahi date likhein — din, mahina aur saal teeno durust hon.',
   yourToken: 'Aap ko ye token milega', tokenLoading: 'Token number load ho raha hai…',
   tokenLoadError: 'Token number load nahi ho saka. Page refresh karein.',
-  sundayMsg: 'Sunday clinic band hota hai — is din koi token nahi milta. Monday se Saturday koi din choose karein.',
-  fullMsg: 'Is clinic ke is din ke tamam token lag chuke hain. Koi aur din choose karein.',
+  sundayMsg: 'Sunday clinic band hai — koi token nahi. Monday–Saturday chunein.',
+  fullMsg: 'Is din ke tamam token lag chuke hain — koi aur din chunein.',
   nextKicker: 'Abhi ye token number mil raha hai', timeWord: 'Time',
-  nextNote: 'Neeche booking karein — aap ko yehi agla number milega.',
-  onlineNote: 'Online token 11 number se shuru hote hain — pehle 10 token sirf clinic par aane walon ke liye hain.',
+  nextNote: 'Yehi agla number milega.',
+  onlineNote: 'Online token 11 se shuru — pehle 10 sirf clinic par.',
   getToken: 'Get My Token', gettingToken: 'Token ban raha hai…',
   errName: 'Apna naam likhein (patient name).', errPhone: 'Sahi phone number likhein.',
   errSunday: 'Sunday clinic band hota hai. Koi aur din choose karein.',
   errFull: 'Is clinic ke aaj ke tamam token khatam ho gaye hain. Koi aur din choose karein.',
   errBooking: 'Booking nahi ho saki. Dobara try karein.',
   checkKicker: 'Apni Booking Check Karein', checkTitle: 'Apna Token Check Karein',
-  checkSubtitle: 'Jis phone number se booking ki thi, wahi number likhein — aap ka token number, clinic aur time yahin show ho jayega.',
+  checkSubtitle: 'Booking wala phone number likhein — token yahin milega.',
   checkBtn: 'Check Karein', checking: 'Check ho raha hai…',
   errPhoneCheck: 'Sahi phone number likhein — wahi number jo booking par diya tha.',
   errCheck: 'Booking check nahi ho saki. Dobara try karein.',
-  noBooking: 'Is number par koi booking nahi mili. Number check karke dobara try karein, ya upar se nayi booking kar lein.',
+  noBooking: 'Is number par koi booking nahi — number check karein ya nayi booking karein.',
   tokenWord: 'Token', statusBooked: 'Booked', statusPending: 'Clinic Par Hain — Pending (Baari Ka Intezaar)', statusGone: 'Visit Complete Ho Gaya ✓',
   slipHeader: 'Aap ka Token', tokenNumberLabel: 'Token Number',
-  step2: 'Step 2 — Lazmi: Booking abhi confirm NAHI hui. Neeche wala WhatsApp button dabaa kar apni details clinic ko bhejein — tab hi booking confirm hogi.',
+  step2: 'Step 2 — Lazmi: WhatsApp button se details clinic ko bhejein — tab booking confirm hogi.',
   waConfirm: 'WhatsApp par Confirm Karein', liveBtn: 'Show Full Screen — Live Display',
   slipNote: slot => `Clinic par apna token number aur ye time batayein: ${slot}`, closeLive: 'Close live display',
   locTitle: 'Locations & Timings', daysLine: 'Monday – Saturday · Sunday Closed', openMaps: 'Open in Maps',
   callWhatsapp: 'Call / WhatsApp',
-  locBlurb: 'Dr. Wasif Iqbal — ڈاکٹر واصف اقبال شوگر سنٹر. Diabetes (sugar) ke mareezon ki dekh bhaal, dono clinics par.',
+  locBlurb: 'Diabetes (sugar) ki dekh bhaal — dono clinics par.',
   aboutTitle: 'Doctor & Clinic',
-  aboutText: 'Iqbal Wasif Diabetes Clinic — ڈاکٹر واصف اقبال شوگر سنٹر. Sugar (diabetes) ke mareezon ki mukammal dekh bhaal: sugar checkup, reports ki rehnumai, dawai aur khurak (diet) ka mansooba — Jampur aur DG Khan, dono clinics par.',
+  aboutText: 'Sugar (diabetes) ki mukammal dekh bhaal — checkup, reports, dawai aur diet — Jampur aur DG Khan.',
   chipJampur: 'Jampur · 8:00 AM – 2:00 PM', chipDgkhan: 'DG Khan · 4:00 PM – 9:00 PM',
   testsTitle: 'Tests & Sugar Guide',
-  testsIntro: 'Apni reports khud samjhein — HbA1c aur sugar tests ki normal values neeche di gayi hain. Ye aam maloomat hain; aakhri tashkhees (diagnosis) aap ki reports dekh kar doctor hi karega.',
-  photoCaption: 'Ghar par glucometer se sugar check karna aasan hai — apni readings likh kar rakhein aur clinic aate waqt saath laayein.',
-  hba1cText: 'HbA1c aap ki pichle 2–3 mahine ki average sugar batata hai. Ye diabetes ka sab se ahem test hai — sugar ke mareez ko ye har 3 mahine baad karwana chahiye.',
+  testsIntro: 'Reports khud samjhein — HbA1c aur sugar ki normal values neeche hain. Aakhri faisla doctor karega.',
+  photoCaption: 'Ghar par sugar check karein — readings likh kar clinic laayein.',
+  hba1cText: 'HbA1c pichle 2–3 mahine ki average sugar batata hai — har 3 mahine baad karwayein.',
   normal: 'Normal', preDiabetes: 'Pre-Diabetes', preDiabetesLong: 'Pre-Diabetes (khatre ki hadd)', diabetes: 'Diabetes',
   targetRow: 'Sugar ke mareez ka aam target', below57: '5.7% se kam', ge65: '6.5% ya zyada', below7: '7% se kam',
-  hba1cNote: 'Har mareez ka personal target us ki sehat ke hisaab se doctor tay karta hai.',
+  hba1cNote: 'Har mareez ka target doctor tay karta hai.',
   sugarValuesTitle: 'Sugar Tests ki Normal Values', allMgdl: 'Saari values mg/dL mein hain.',
   fastingTitle: 'Fasting Sugar — khali pait', fastingNote: 'Kam az kam 8 ghante kuch khaya piya na ho (pani chalega).',
   below100: '100 se kam', ge126: '126 ya zyada', postmealTitle: 'Khane ke 2 ghante baad wali Sugar',
   below140: '140 se kam', ge200: '200 ya zyada', randomTitle: 'Random Sugar — kisi bhi waqt',
-  randomNote: 'Diabetes ki alamat (zyada pyaas, baar baar peshab, thakawat) ke saath ye reading diabetes ki taraf ishara karti hai.',
+  randomNote: 'Zyada pyaas, baar baar peshab ya thakawat ke saath ye diabetes ki taraf ishara karti hai.',
   sourceLabel: 'Values ka source:', regularTestsTitle: 'Diabetes ke mareezon ke liye zaroori tests', tipsTitle: 'Sugar control mein madadgar baatain',
   reportTitle: 'Apni Report ki Value Check Karein',
-  reportIntro: 'Apni lab report par jo number likha hai, woh yahan likh kar Search karein — hum bata denge ke aap ki value kis range mein aati hai: normal, pre-diabetes ya diabetes.',
+  reportIntro: 'Report wala number likhein — hum bata denge: normal, pre-diabetes ya diabetes.',
   testFasting: 'Fasting Sugar', testPostmeal: 'Khane ke 2 ghante baad', testRandom: 'Random Sugar', searchBtn: 'Search',
-  reportDisclaimer: 'Ye aam maloomat hain — aakhri tashkhees (diagnosis) aap ki reports dekh kar doctor hi karega.',
+  reportDisclaimer: 'Aam maloomat — aakhri faisla doctor karega.',
   errReportEmpty: 'Apni report wala number likhein.',
   errReportRange: (label, min, max) => `Sahi number likhein — ${label} ki value ${min} se ${max} ke darmiyan hoti hai.`,
   resNormal: 'Normal', resPre: 'Pre-Diabetes', resDiabetesRange: 'Diabetes ki range', resRandomHigh: 'Diabetes ki taraf ishara', resBelow200: '200 se kam hai',
@@ -107,29 +107,29 @@ mix: {
   postmealNormalDetail: 'Khane ke 2 ghante baad wali sugar normal range mein hai.',
   randomHighDetail: 'Random sugar 200 ya zyada — khaas taur par zyada pyaas, baar baar peshab ya thakawat ke saath — diabetes ki taraf ishara karti hai. Report lekar doctor ko dikhayein.',
   randomLowDetail: 'Sirf random reading se diabetes confirm nahi hoti. Behtar jaanch ke liye fasting sugar aur HbA1c test karwayein aur report doctor ko dikhayein.',
-  aiTitle: 'Guider', aiSubtitle: 'Clinic ka guider — token, timing aur sugar ki maloomat',
+  aiTitle: 'Guider', aiSubtitle: 'Token · Timing · Sugar',
   aiOpenLabel: 'Guider se poochhein', aiCloseLabel: 'Guider band karein',
-  aiWelcome: 'Assalam-o-Alaikum! Mein Guider hoon — clinic ka madadgar. Token book karna, apna token check karna, clinic ki timings ya sugar test ki maloomat — jo poochhna ho, neeche likh dein ya mic dabakar bol kar poochhein.',
+  aiWelcome: 'Assalam-o-Alaikum! Mein Guider hoon. Token, timings ya sugar — jo poochhna ho, likhein ya mic dabayein.',
   aiPlaceholder: 'Apna sawal likhein…', aiSendLabel: 'Bhejein', aiThinking: 'Jawab likha ja raha hai…',
   aiError: 'Jawab nahi mil saka. Dobara try karein, ya clinic ko call karein: 0333 3162692.',
-  aiDisclaimer: 'Ye sirf aam maloomat hai — ilaaj ka faisla doctor hi karega.',
+  aiDisclaimer: 'Aam maloomat — ilaaj ka faisla doctor karega.',
   aiQuick: ['Token kaise book karoon?', 'Clinic ki timings kya hain?', 'Apna token kaise check karoon?', 'HbA1c kitna hona chahiye?'],
   aiMicLabel: 'Bol kar sawal poochhein', aiMicStopLabel: 'Sunna band karein', aiListening: 'Sun raha hoon — boliye…',
   aiSpeakLabel: 'Jawab sunein', aiStopSpeakLabel: 'Awaaz band karein',
   guideTitle: 'Register Guide',
-  guideText: 'All changes made here apply to the patient site instantly. Token times and WhatsApp messages are generated from the Settings and Time Table below.',
+  guideText: 'Yahan ki tabdeeli patient site par foran lagti hai.',
   lgNotArr: 'Not Arrived', lgPend: 'Pending — Arrived', lgComp: 'Complete',
   lgHint: 'Side button: 1st tap = Arrived · 2nd tap = Complete',
   setTitle: '⚙️ Daily Token Settings', setSub: 'Daily token limit for each clinic.',
   totJ: 'Jampur — tokens per day', totD: 'DG Khan — tokens per day',
   saveSettings: 'Save Settings', nextTitle: 'Next Token — Patient Site',
-  ttTitle: '🕐 Time Table', ttSub: 'Token ranges and their times — for both clinics.',
+  ttTitle: '🕐 Time Table', ttSub: 'Token ranges aur un ke times — dono clinics.',
   loginTitle: 'Admin Login', lblEmail: 'Admin Email', lblPass: 'Password', rememberT: 'Remember me', loginBtn: 'Login', forgotT: 'Forgot Password',
-  forgotText: 'A 6-digit verification code will be sent to the admin email address. The code is valid for 10 minutes.',
+  forgotText: '6-digit code admin email par bheja jayega — 10 minute ke liye valid.',
   sendCode: 'Send Code', resetBtn: 'Set New Password & Login', cancelT: 'Cancel',
-  liveNote: 'Location shown is approximate area only — never an exact address.',
+  liveNote: 'Sirf area dikhta hai — exact address nahi.',
   locGateTitle: 'Location Required',
-  locGateText: 'Location must be turned on before the Admin Panel opens, so the LIVE list can show which admin is online and from where. Only an approximate area is shown — never an exact address.',
+  locGateText: 'Admin Panel se pehle Location on karein — LIVE list ke liye. Sirf area dikhta hai, exact address nahi.',
   locStep1: 'Turn on your phone Location / GPS.',
   locStep2: 'In Chrome: Site settings → Location → Allow.',
   locStep3: 'Then tap Try Again below.',
@@ -148,7 +148,7 @@ mix: {
   errSameNamePhone: 'Is naam aur number par aaj ka token pehle se hai — dusra token lene ke liye naam ya number mein se ek change karein.',
   statTotal: 'Total Tokens', statBooked: 'Booked Patients', statNotArr: 'Booked (Not Arrived)', statPending: 'Pending', statComplete: 'Complete',
   msgTitle: '💬 WhatsApp Messages',
-  msgSub: 'Neeche message par tap karein, phir Jampur ya DG Khan chunein — us clinic ka message neeche khul kar edit ho jayega.',
+  msgSub: 'Message par tap karein, clinic chunein, edit karein.',
   msgGreet: '💬 Greeting Message (appointment confirmed)', msgShare: '🎟 Token Share Message (patient WhatsApp par bhejta hai)',
   msgThanks: '🙏 Thank You Message (visit complete)', msgMissed: '❓ Not Arrived Message (patient nahi aa saka)',
   msgPickClinic: 'Kis clinic ka message change karna hai?',
@@ -168,56 +168,56 @@ en: {
   callWord: 'Call', menuAdminPanel: 'Admin Panel', menuAdminLogin: 'Admin Login', footerSunday: 'Sunday — Clinic Closed',
   welcomeLine1: 'Welcome to', welcomeLine2: 'Dr. Wasif Iqbal Diabetes Clinic', welcomeTap: 'Tap anywhere to continue',
   bookKicker: 'Online Token Booking', bookTitle: 'Book Online Token',
-  bookSubtitle: 'Just enter your name and phone number — you will get your token number and its time right away.',
+  bookSubtitle: 'Enter your name and phone — get your token and time instantly.',
   chooseClinic: 'Choose your clinic', patientName: 'Patient name', phoneNumber: 'Phone number',
   dateLabel: 'Date', dayLabel: 'Day', monthLabel: 'Month', yearLabel: 'Year',
   dateInvalid: 'Enter a valid date — day, month and year must all be correct.',
   yourToken: 'You will get this token', tokenLoading: 'Loading the token number…',
   tokenLoadError: 'The token number could not be loaded. Please refresh the page.',
-  sundayMsg: 'The clinic is closed on Sunday — no tokens are given on this day. Please choose a day from Monday to Saturday.',
-  fullMsg: 'All tokens for this clinic on this day are taken. Please choose another day.',
+  sundayMsg: 'The clinic is closed on Sunday — no tokens. Choose Monday–Saturday.',
+  fullMsg: 'All tokens for this day are taken — please choose another day.',
   nextKicker: 'This token number is being given now', timeWord: 'Time',
-  nextNote: 'Book below — you will get this very next number.',
-  onlineNote: 'Online tokens start from number 11 — the first 10 tokens are only for patients who come to the clinic.',
+  nextNote: 'This is the next number you will get.',
+  onlineNote: 'Online tokens start at 11 — the first 10 are for walk-in patients.',
   getToken: 'Get My Token', gettingToken: 'Creating your token…',
   errName: "Please enter the patient's name.", errPhone: 'Please enter a correct phone number.',
   errSunday: 'The clinic is closed on Sunday. Please choose another day.',
   errFull: "All of today's tokens for this clinic are finished. Please choose another day.",
   errBooking: 'The booking could not be made. Please try again.',
   checkKicker: 'Check Your Booking', checkTitle: 'Check Your Token',
-  checkSubtitle: 'Enter the same phone number you booked with — your token number, clinic and time will appear here.',
+  checkSubtitle: 'Enter the phone number used for booking — your token will appear here.',
   checkBtn: 'Check', checking: 'Checking…',
   errPhoneCheck: 'Please enter a correct phone number — the same number you gave when booking.',
   errCheck: 'Your booking could not be checked. Please try again.',
-  noBooking: 'No booking was found for this number. Check the number and try again, or make a new booking above.',
+  noBooking: 'No booking for this number — check it, or make a new booking.',
   tokenWord: 'Token', statusBooked: 'Booked', statusPending: 'At the Clinic — Pending (Waiting for Your Turn)', statusGone: 'Visit Completed ✓',
   slipHeader: 'Your Token', tokenNumberLabel: 'Token Number',
-  step2: 'Step 2 — Required: Your booking is NOT confirmed yet. Press the WhatsApp button below and send your details to the clinic — only then will your booking be confirmed.',
+  step2: 'Step 2 — Required: Send your details on WhatsApp — only then is your booking confirmed.',
   waConfirm: 'Confirm on WhatsApp', liveBtn: 'Show Full Screen — Live Display',
   slipNote: slot => `At the clinic, tell them your token number and this time: ${slot}`, closeLive: 'Close live display',
   locTitle: 'Locations & Timings', daysLine: 'Monday – Saturday · Sunday Closed', openMaps: 'Open in Maps',
   callWhatsapp: 'Call / WhatsApp',
-  locBlurb: 'Dr. Wasif Iqbal — Dr Wasif Iqbal Sugar Centre. Care for diabetes (sugar) patients at both clinics.',
+  locBlurb: 'Diabetes care — at both clinics.',
   aboutTitle: 'Doctor & Clinic',
-  aboutText: 'Iqbal Wasif Diabetes Clinic — Dr Wasif Iqbal Sugar Centre. Complete care for diabetes (sugar) patients: sugar checkups, guidance on reports, and a medicine and diet plan — at both clinics, Jampur and DG Khan.',
+  aboutText: 'Complete diabetes care — checkup, reports, medicine and diet — in Jampur and DG Khan.',
   chipJampur: 'Jampur · 8:00 AM – 2:00 PM', chipDgkhan: 'DG Khan · 4:00 PM – 9:00 PM',
   testsTitle: 'Tests & Sugar Guide',
-  testsIntro: 'Understand your own reports — the normal values for HbA1c and sugar tests are given below. This is general information; the final diagnosis is made by the doctor after seeing your reports.',
-  photoCaption: 'Checking sugar at home with a glucometer is easy — write your readings down and bring them when you come to the clinic.',
-  hba1cText: 'HbA1c shows your average sugar over the last 2–3 months. It is the most important diabetes test — a sugar patient should have it done every 3 months.',
+  testsIntro: 'Understand your reports — normal HbA1c and sugar values below. The doctor makes the final diagnosis.',
+  photoCaption: 'Check sugar at home — bring your readings to the clinic.',
+  hba1cText: 'HbA1c shows your average sugar over the last 2–3 months — repeat every 3 months.',
   normal: 'Normal', preDiabetes: 'Pre-Diabetes', preDiabetesLong: 'Pre-Diabetes (borderline)', diabetes: 'Diabetes',
   targetRow: 'Usual target for a sugar patient', below57: 'Below 5.7%', ge65: '6.5% or more', below7: 'Below 7%',
-  hba1cNote: "Each patient's personal target is set by the doctor according to their health.",
+  hba1cNote: 'Your target is set by the doctor.',
   sugarValuesTitle: 'Normal Values of Sugar Tests', allMgdl: 'All values are in mg/dL.',
   fastingTitle: 'Fasting Sugar — empty stomach', fastingNote: 'Nothing eaten or drunk for at least 8 hours (water is fine).',
   below100: 'Below 100', ge126: '126 or more', postmealTitle: 'Sugar 2 Hours After a Meal',
   below140: 'Below 140', ge200: '200 or more', randomTitle: 'Random Sugar — at any time',
-  randomNote: 'With diabetes symptoms (excessive thirst, frequent urination, tiredness), this reading points towards diabetes.',
+  randomNote: 'With thirst, frequent urination or tiredness, this points towards diabetes.',
   sourceLabel: 'Source of the values:', regularTestsTitle: 'Important tests for diabetes patients', tipsTitle: 'Things that help control sugar',
   reportTitle: 'Check Your Report Value',
-  reportIntro: 'Type the number written on your lab report here and press Search — we will tell you which range your value falls in: normal, pre-diabetes or diabetes.',
+  reportIntro: 'Enter the number from your lab report — we will tell you: normal, pre-diabetes or diabetes.',
   testFasting: 'Fasting Sugar', testPostmeal: '2 hours after a meal', testRandom: 'Random Sugar', searchBtn: 'Search',
-  reportDisclaimer: 'This is general information — the final diagnosis is made by the doctor after seeing your reports.',
+  reportDisclaimer: 'General information — the doctor makes the final diagnosis.',
   errReportEmpty: 'Please enter the number from your report.',
   errReportRange: (label, min, max) => `Please enter a correct number — a ${label} value is between ${min} and ${max}.`,
   resNormal: 'Normal', resPre: 'Pre-Diabetes', resDiabetesRange: 'Diabetes range', resRandomHigh: 'Points to diabetes', resBelow200: 'Below 200',
@@ -230,29 +230,29 @@ en: {
   postmealNormalDetail: 'Your sugar 2 hours after a meal is in the normal range.',
   randomHighDetail: 'A random sugar of 200 or more — especially with excessive thirst, frequent urination or tiredness — points towards diabetes. Bring your report and show it to the doctor.',
   randomLowDetail: 'Diabetes cannot be confirmed from a random reading alone. For a proper check, get a fasting sugar and HbA1c test done and show the report to the doctor.',
-  aiTitle: 'Guider', aiSubtitle: 'Your clinic guider — tokens, timings and sugar information',
+  aiTitle: 'Guider', aiSubtitle: 'Token · Timing · Sugar',
   aiOpenLabel: 'Ask Guider', aiCloseLabel: 'Close Guider',
-  aiWelcome: "Hello! I am Guider, the clinic's helper. Ask me how to book a token, how to check your token, the clinic timings, or about sugar tests — type your question below, or tap the mic and ask by speaking.",
+  aiWelcome: 'Hello! I am Guider. Ask about tokens, timings or sugar — type below or tap the mic.',
   aiPlaceholder: 'Type your question…', aiSendLabel: 'Send', aiThinking: 'Writing the answer…',
   aiError: 'Could not get an answer. Please try again, or call the clinic: 0333 3162692.',
-  aiDisclaimer: 'General information only — treatment decisions are made by the doctor.',
+  aiDisclaimer: 'General information — the doctor decides treatment.',
   aiQuick: ['How do I book a token?', 'What are the clinic timings?', 'How do I check my token?', 'What should my HbA1c be?'],
   aiMicLabel: 'Ask by speaking', aiMicStopLabel: 'Stop listening', aiListening: 'Listening — please speak…',
   aiSpeakLabel: 'Listen to the answer', aiStopSpeakLabel: 'Stop the voice',
   guideTitle: 'Register Guide',
-  guideText: 'All changes made here apply to the patient site instantly. Token times and WhatsApp messages are generated from the Settings and Time Table below.',
+  guideText: 'Changes here apply to the patient site instantly.',
   lgNotArr: 'Not Arrived', lgPend: 'Pending — Arrived', lgComp: 'Complete',
   lgHint: 'Side button: 1st tap = Arrived · 2nd tap = Complete',
   setTitle: '⚙️ Daily Token Settings', setSub: 'Daily token limit for each clinic.',
   totJ: 'Jampur — tokens per day', totD: 'DG Khan — tokens per day',
   saveSettings: 'Save Settings', nextTitle: 'Next Token — Patient Site',
-  ttTitle: '🕐 Time Table', ttSub: 'Token ranges and their times — for both clinics.',
+  ttTitle: '🕐 Time Table', ttSub: 'Token ranges and their times — both clinics.',
   loginTitle: 'Admin Login', lblEmail: 'Admin Email', lblPass: 'Password', rememberT: 'Remember me', loginBtn: 'Login', forgotT: 'Forgot Password',
-  forgotText: 'A 6-digit verification code will be sent to the admin email address. The code is valid for 10 minutes.',
+  forgotText: 'A 6-digit code will be sent to the admin email — valid for 10 minutes.',
   sendCode: 'Send Code', resetBtn: 'Set New Password & Login', cancelT: 'Cancel',
-  liveNote: 'Location shown is approximate area only — never an exact address.',
+  liveNote: 'Area only — never an exact address.',
   locGateTitle: 'Location Required',
-  locGateText: 'Location must be turned on before the Admin Panel opens, so the LIVE list can show which admin is online and from where. Only an approximate area is shown — never an exact address.',
+  locGateText: 'Turn on Location before the Admin Panel opens — for the LIVE list. Area only, never an exact address.',
   locStep1: 'Turn on your phone Location / GPS.',
   locStep2: 'In Chrome: Site settings → Location → Allow.',
   locStep3: 'Then tap Try Again below.',
@@ -271,7 +271,7 @@ en: {
   errSameNamePhone: 'A token already exists for this name and number today — to take another token, change either the name or the number.',
   statTotal: 'Total Tokens', statBooked: 'Booked Patients', statNotArr: 'Booked (Not Arrived)', statPending: 'Pending', statComplete: 'Complete',
   msgTitle: '💬 WhatsApp Messages',
-  msgSub: 'Tap a message below, then choose Jampur or DG Khan — that clinic’s message will open underneath for editing.',
+  msgSub: 'Tap a message, choose a clinic, then edit.',
   msgGreet: '💬 Greeting Message (appointment confirmed)', msgShare: '🎟 Token Share Message (patient sends on WhatsApp)',
   msgThanks: '🙏 Thank You Message (visit complete)', msgMissed: '❓ Not Arrived Message (patient could not come)',
   msgPickClinic: 'Which clinic’s message do you want to change?',
@@ -289,59 +289,59 @@ ur: {
   languageLabel: 'زبان منتخب کریں', menuBook: 'آن لائن ٹوکن بک کریں', menuCheck: 'اپنا ٹوکن چیک کریں',
   menuLocations: 'مقامات اور اوقات', menuAbout: 'ڈاکٹر اور کلینک', menuTests: 'ٹیسٹ اور شوگر گائیڈ',
   callWord: 'کال کریں', menuAdminPanel: 'ایڈمن پینل', menuAdminLogin: 'ایڈمن لاگ ان', footerSunday: 'اتوار — کلینک بند ہے',
-  welcomeLine1: 'ڈاکٹر واصف اقبال شوگر کلینک میں', welcomeLine2: 'آپ کو دل سے خوش آمدید کہتے ہیں',
-  welcomeTap: 'آگے بڑھنے کے لیے کہیں بھی ٹیپ کریں',
+  welcomeLine1: 'ڈاکٹر واصف اقبال شوگر کلینک میں', welcomeLine2: 'خوش آمدید',
+  welcomeTap: 'آگے بڑھنے کے لیے ٹیپ کریں',
   bookKicker: 'آن لائن ٹوکن بکنگ', bookTitle: 'آن لائن ٹوکن بک کریں',
-  bookSubtitle: 'صرف اپنا نام اور فون نمبر لکھیں — آپ کو فوراً ٹوکن نمبر اور اس کا وقت مل جائے گا۔',
+  bookSubtitle: 'نام اور فون لکھیں — ٹوکن اور وقت فوراً ملے گا۔',
   chooseClinic: 'کلینک منتخب کریں', patientName: 'مریض کا نام', phoneNumber: 'فون نمبر',
   dateLabel: 'تاریخ', dayLabel: 'دن', monthLabel: 'مہینہ', yearLabel: 'سال',
   dateInvalid: 'درست تاریخ لکھیں — دن، مہینہ اور سال تینوں درست ہوں۔',
   yourToken: 'آپ کو یہ ٹوکن ملے گا', tokenLoading: 'ٹوکن نمبر لوڈ ہو رہا ہے…',
   tokenLoadError: 'ٹوکن نمبر لوڈ نہیں ہو سکا۔ صفحہ ریفریش کریں۔',
-  sundayMsg: 'اتوار کو کلینک بند ہوتا ہے — اس دن کوئی ٹوکن نہیں ملتا۔ پیر سے ہفتہ کوئی دن منتخب کریں۔',
-  fullMsg: 'اس کلینک کے اس دن کے تمام ٹوکن لگ چکے ہیں۔ کوئی اور دن منتخب کریں۔',
+  sundayMsg: 'اتوار کو کلینک بند ہے — کوئی ٹوکن نہیں۔ پیر تا ہفتہ منتخب کریں۔',
+  fullMsg: 'اس دن کے تمام ٹوکن لگ چکے ہیں — کوئی اور دن منتخب کریں۔',
   nextKicker: 'ابھی یہ ٹوکن نمبر مل رہا ہے', timeWord: 'وقت',
-  nextNote: 'نیچے بکنگ کریں — آپ کو یہی اگلا نمبر ملے گا۔',
-  onlineNote: 'آن لائن ٹوکن 11 نمبر سے شروع ہوتے ہیں — پہلے 10 ٹوکن صرف کلینک پر آنے والوں کے لیے ہیں۔',
+  nextNote: 'یہی اگلا نمبر ملے گا۔',
+  onlineNote: 'آن لائن ٹوکن 11 سے شروع — پہلے 10 صرف کلینک پر۔',
   getToken: 'میرا ٹوکن حاصل کریں', gettingToken: 'ٹوکن بن رہا ہے…',
   errName: 'مریض کا نام لکھیں۔', errPhone: 'درست فون نمبر لکھیں۔',
   errSunday: 'اتوار کو کلینک بند ہوتا ہے۔ کوئی اور دن منتخب کریں۔',
   errFull: 'اس کلینک کے آج کے تمام ٹوکن ختم ہو گئے ہیں۔ کوئی اور دن منتخب کریں۔',
   errBooking: 'بکنگ نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
   checkKicker: 'اپنی بکنگ چیک کریں', checkTitle: 'اپنا ٹوکن چیک کریں',
-  checkSubtitle: 'جس فون نمبر سے بکنگ کی تھی، وہی نمبر لکھیں — آپ کا ٹوکن نمبر، کلینک اور وقت یہیں نظر آ جائے گا۔',
+  checkSubtitle: 'بکنگ والا فون نمبر لکھیں — ٹوکن یہیں ملے گا۔',
   checkBtn: 'چیک کریں', checking: 'چیک ہو رہا ہے…',
   errPhoneCheck: 'درست فون نمبر لکھیں — وہی نمبر جو بکنگ پر دیا تھا۔',
   errCheck: 'بکنگ چیک نہیں ہو سکی۔ دوبارہ کوشش کریں۔',
-  noBooking: 'اس نمبر پر کوئی بکنگ نہیں ملی۔ نمبر چیک کر کے دوبارہ کوشش کریں، یا اوپر سے نئی بکنگ کر لیں۔',
+  noBooking: 'اس نمبر پر کوئی بکنگ نہیں — نمبر چیک کریں یا نئی بکنگ کریں۔',
   tokenWord: 'ٹوکن', statusBooked: 'بک ہو چکا ہے', statusPending: 'کلینک پر ہیں — پینڈنگ (باری کا انتظار)', statusGone: 'وزٹ مکمل ہو گئی ✓',
   slipHeader: 'آپ کا ٹوکن', tokenNumberLabel: 'ٹوکن نمبر',
-  step2: 'مرحلہ 2 — لازمی: بکنگ ابھی کنفرم نہیں ہوئی۔ نیچے والا WhatsApp بٹن دبا کر اپنی تفصیل کلینک کو بھیجیں — تب ہی بکنگ کنفرم ہوگی۔',
+  step2: 'مرحلہ 2 — لازمی: WhatsApp بٹن سے تفصیل بھیجیں — تب بکنگ کنفرم ہوگی۔',
   waConfirm: 'WhatsApp پر کنفرم کریں', liveBtn: 'فل سکرین دکھائیں — لائیو ڈسپلے',
   slipNote: slot => `کلینک پر اپنا ٹوکن نمبر اور یہ وقت بتائیں: ${slot}`, closeLive: 'لائیو ڈسپلے بند کریں',
   locTitle: 'مقامات اور اوقات', daysLine: 'پیر – ہفتہ · اتوار بند', openMaps: 'نقشے (Maps) میں کھولیں',
   callWhatsapp: 'کال / WhatsApp',
-  locBlurb: 'ڈاکٹر واصف اقبال — ڈاکٹر واصف اقبال شوگر سنٹر۔ ذیابیطس (شوگر) کے مریضوں کی دیکھ بھال، دونوں کلینکوں پر۔',
+  locBlurb: 'ذیابیطس (شوگر) کی دیکھ بھال — دونوں کلینکوں پر۔',
   aboutTitle: 'ڈاکٹر اور کلینک',
-  aboutText: 'اقبال واصف ذیابیطس کلینک — ڈاکٹر واصف اقبال شوگر سنٹر۔ شوگر (ذیابیطس) کے مریضوں کی مکمل دیکھ بھال: شوگر چیک اپ، رپورٹس کی رہنمائی، دوائی اور خوراک (ڈائیٹ) کا منصوبہ — جام پور اور ڈی جی خان، دونوں کلینکوں پر۔',
+  aboutText: 'شوگر (ذیابیطس) کی مکمل دیکھ بھال — چیک اپ، رپورٹس، دوائی اور خوراک — جام پور اور ڈی جی خان۔',
   chipJampur: 'جام پور · 8:00 AM – 2:00 PM', chipDgkhan: 'ڈی جی خان · 4:00 PM – 9:00 PM',
   testsTitle: 'ٹیسٹ اور شوگر گائیڈ',
-  testsIntro: 'اپنی رپورٹس خود سمجھیں — HbA1c اور شوگر ٹیسٹ کی نارمل قدریں نیچے دی گئی ہیں۔ یہ عام معلومات ہیں؛ آخری تشخیص آپ کی رپورٹس دیکھ کر ڈاکٹر ہی کرے گا۔',
-  photoCaption: 'گھر پر گلوکومیٹر سے شوگر چیک کرنا آسان ہے — اپنی ریڈنگز لکھ کر رکھیں اور کلینک آتے وقت ساتھ لائیں۔',
-  hba1cText: 'HbA1c آپ کی پچھلے 2–3 مہینوں کی اوسط شوگر بتاتا ہے۔ یہ ذیابیطس کا سب سے اہم ٹیسٹ ہے — شوگر کے مریض کو یہ ہر 3 مہینے بعد کروانا چاہیے۔',
+  testsIntro: 'رپورٹس خود سمجھیں — HbA1c اور شوگر کی نارمل قدریں نیچے ہیں۔ آخری فیصلہ ڈاکٹر کرے گا۔',
+  photoCaption: 'گھر پر شوگر چیک کریں — ریڈنگز لکھ کر کلینک لائیں۔',
+  hba1cText: 'HbA1c پچھلے 2–3 مہینوں کی اوسط شوگر بتاتا ہے — ہر 3 مہینے بعد کروائیں۔',
   normal: 'نارمل', preDiabetes: 'پری ڈایابیٹیز', preDiabetesLong: 'پری ڈایابیٹیز (خطرے کی حد)', diabetes: 'ذیابیطس (شوگر)',
   targetRow: 'شوگر کے مریض کا عام ہدف', below57: '5.7% سے کم', ge65: '6.5% یا زیادہ', below7: '7% سے کم',
-  hba1cNote: 'ہر مریض کا ذاتی ہدف اس کی صحت کے حساب سے ڈاکٹر طے کرتا ہے۔',
+  hba1cNote: 'ہر مریض کا ہدف ڈاکٹر طے کرتا ہے۔',
   sugarValuesTitle: 'شوگر ٹیسٹ کی نارمل قدریں', allMgdl: 'تمام قدریں mg/dL میں ہیں۔',
   fastingTitle: 'فاسٹنگ شوگر — خالی پیٹ', fastingNote: 'کم از کم 8 گھنٹے کچھ کھایا پیا نہ ہو (پانی چلے گا)۔',
   below100: '100 سے کم', ge126: '126 یا زیادہ', postmealTitle: 'کھانے کے 2 گھنٹے بعد والی شوگر',
   below140: '140 سے کم', ge200: '200 یا زیادہ', randomTitle: 'رینڈم شوگر — کسی بھی وقت',
-  randomNote: 'ذیابیطس کی علامات (زیادہ پیاس، بار بار پیشاب، تھکاوٹ) کے ساتھ یہ ریڈنگ ذیابیطس کی طرف اشارہ کرتی ہے۔',
+  randomNote: 'زیادہ پیاس، بار بار پیشاب یا تھکاوٹ کے ساتھ یہ ذیابیطس کی طرف اشارہ کرتی ہے۔',
   sourceLabel: 'قدروں کا ماخذ:', regularTestsTitle: 'ذیابیطس کے مریضوں کے لیے ضروری ٹیسٹ', tipsTitle: 'شوگر کنٹرول میں مددگار باتیں',
   reportTitle: 'اپنی رپورٹ کی قدر چیک کریں',
-  reportIntro: 'اپنی لیب رپورٹ پر جو نمبر لکھا ہے، وہ یہاں لکھ کر تلاش کریں — ہم بتا دیں گے کہ آپ کی قدر کس حد میں آتی ہے: نارمل، پری ڈایابیٹیز یا ذیابیطس۔',
+  reportIntro: 'رپورٹ والا نمبر لکھیں — ہم بتا دیں گے: نارمل، پری ڈایابیٹیز یا ذیابیطس۔',
   testFasting: 'فاسٹنگ شوگر', testPostmeal: 'کھانے کے 2 گھنٹے بعد', testRandom: 'رینڈم شوگر', searchBtn: 'تلاش کریں',
-  reportDisclaimer: 'یہ عام معلومات ہیں — آخری تشخیص آپ کی رپورٹس دیکھ کر ڈاکٹر ہی کرے گا۔',
+  reportDisclaimer: 'عام معلومات — آخری فیصلہ ڈاکٹر کرے گا۔',
   errReportEmpty: 'اپنی رپورٹ والا نمبر لکھیں۔',
   errReportRange: (label, min, max) => `درست نمبر لکھیں — ${label} کی قدر ${min} سے ${max} کے درمیان ہوتی ہے۔`,
   resNormal: 'نارمل', resPre: 'پری ڈایابیٹیز', resDiabetesRange: 'ذیابیطس کی حد', resRandomHigh: 'ذیابیطس کی طرف اشارہ', resBelow200: '200 سے کم ہے',
@@ -354,29 +354,29 @@ ur: {
   postmealNormalDetail: 'کھانے کے 2 گھنٹے بعد والی شوگر نارمل حد میں ہے۔',
   randomHighDetail: 'رینڈم شوگر 200 یا زیادہ — خاص طور پر زیادہ پیاس، بار بار پیشاب یا تھکاوٹ کے ساتھ — ذیابیطس کی طرف اشارہ کرتی ہے۔ رپورٹ لے کر ڈاکٹر کو دکھائیں۔',
   randomLowDetail: 'صرف رینڈم ریڈنگ سے ذیابیطس کنفرم نہیں ہوتی۔ بہتر جانچ کے لیے فاسٹنگ شوگر اور HbA1c ٹیسٹ کروائیں اور رپورٹ ڈاکٹر کو دکھائیں۔',
-  aiTitle: 'گائیڈر', aiSubtitle: 'کلینک کا گائیڈر — ٹوکن، ٹائمنگ اور شوگر کی معلومات',
+  aiTitle: 'گائیڈر', aiSubtitle: 'ٹوکن · ٹائمنگ · شوگر',
   aiOpenLabel: 'گائیڈر سے پوچھیں', aiCloseLabel: 'گائیڈر بند کریں',
-  aiWelcome: 'السلام علیکم! میں گائیڈر ہوں — کلینک کا مددگار۔ ٹوکن بک کرنا، اپنا ٹوکن چیک کرنا، کلینک کی ٹائمنگ یا شوگر ٹیسٹ کی معلومات — جو پوچھنا ہو، نیچے لکھ دیں یا مائیک دبا کر بول کر پوچھیں۔',
+  aiWelcome: 'السلام علیکم! میں گائیڈر ہوں۔ ٹوکن، ٹائمنگ یا شوگر — جو پوچھنا ہو، لکھیں یا مائیک دبائیں۔',
   aiPlaceholder: 'اپنا سوال لکھیں…', aiSendLabel: 'بھیجیں', aiThinking: 'جواب لکھا جا رہا ہے…',
   aiError: 'جواب نہیں مل سکا۔ دوبارہ کوشش کریں، یا کلینک کو کال کریں: 0333 3162692۔',
-  aiDisclaimer: 'یہ صرف عام معلومات ہے — علاج کا فیصلہ ڈاکٹر ہی کرے گا۔',
+  aiDisclaimer: 'عام معلومات — علاج کا فیصلہ ڈاکٹر کرے گا۔',
   aiQuick: ['ٹوکن کیسے بک کروں؟', 'کلینک کی ٹائمنگ کیا ہے؟', 'اپنا ٹوکن کیسے چیک کروں؟', 'HbA1c کتنا ہونا چاہیے؟'],
   aiMicLabel: 'بول کر سوال پوچھیں', aiMicStopLabel: 'سننا بند کریں', aiListening: 'سن رہا ہوں — بولیے…',
   aiSpeakLabel: 'جواب سنیں', aiStopSpeakLabel: 'آواز بند کریں',
   guideTitle: 'رجسٹر گائیڈ',
-  guideText: 'یہاں کی گئی ہر تبدیلی مریضوں کی سائٹ پر فوراً لاگو ہوتی ہے۔ ٹوکن کا وقت اور واٹس ایپ پیغامات نیچے والی سیٹنگز اور ٹائم ٹیبل سے بنتے ہیں۔',
+  guideText: 'یہاں کی تبدیلی مریضوں کی سائٹ پر فوراً لگتی ہے۔',
   lgNotArr: 'نہیں آئے', lgPend: 'زیر التوا — آ گئے', lgComp: 'مکمل',
   lgHint: 'سائیڈ بٹن: پہلا کلک = آ گئے · دوسرا کلک = مکمل',
   setTitle: '⚙️ روزانہ ٹوکن سیٹنگز', setSub: 'ہر کلینک کے روزانہ ٹوکن کی حد۔',
   totJ: 'جامپور — روزانہ ٹوکن', totD: 'ڈی جی خان — روزانہ ٹوکن',
   saveSettings: 'سیٹنگز محفوظ کریں', nextTitle: 'اگلا ٹوکن — مریض سائٹ',
-  ttTitle: '🕐 ٹائم ٹیبل', ttSub: 'ٹوکن کی حدیں اور ان کے اوقات — دونوں کلینکس کے لیے۔',
+  ttTitle: '🕐 ٹائم ٹیبل', ttSub: 'ٹوکن کی حدیں اور ان کے اوقات — دونوں کلینک۔',
   loginTitle: 'ایڈمن لاگ ان', lblEmail: 'ایڈمن ای میل', lblPass: 'پاس ورڈ', rememberT: 'مجھے یاد رکھیں', loginBtn: 'لاگ ان', forgotT: 'پاس ورڈ بھول گئے',
-  forgotText: 'ایڈمن ای میل پر 6 ہندسوں کا تصدیقی کوڈ بھیجا جائے گا۔ کوڈ 10 منٹ کے لیے کارآمد ہے۔',
+  forgotText: '6 ہندسوں کا کوڈ ایڈمن ای میل پر بھیجا جائے گا — 10 منٹ کے لیے کارآمد۔',
   sendCode: 'کوڈ بھیجیں', resetBtn: 'نیا پاس ورڈ لگائیں اور لاگ ان کریں', cancelT: 'منسوخ کریں',
-  liveNote: 'لوکیشن صرف تقریبی علاقہ دکھاتی ہے — درست پتہ کبھی نہیں۔',
+  liveNote: 'صرف علاقہ دکھتا ہے — درست پتہ نہیں۔',
   locGateTitle: 'لوکیشن درکار ہے',
-  locGateText: 'ایڈمن پینل کھولنے سے پہلے لوکیشن آن کرنا ضروری ہے، تاکہ LIVE لسٹ میں دکھایا جا سکے کہ کون سا ایڈمن کہاں سے آن لائن ہے۔ صرف تقریبی علاقہ دکھایا جاتا ہے — درست پتہ نہیں۔',
+  locGateText: 'ایڈمن پینل سے پہلے لوکیشن آن کریں — LIVE لسٹ کے لیے۔ صرف علاقہ دکھتا ہے، درست پتہ نہیں۔',
   locStep1: 'فون کی Location / GPS آن کریں۔',
   locStep2: 'Chrome میں سائٹ سیٹنگز کھولیں → Location → Allow کریں۔',
   locStep3: 'پھر نیچے Try Again دبائیں۔',
@@ -395,7 +395,7 @@ ur: {
   errSameNamePhone: 'اس نام اور نمبر پر آج کا ٹوکن پہلے سے ہے — دوسرا ٹوکن لینے کے لیے نام یا نمبر میں سے ایک تبدیل کریں۔',
   statTotal: 'کل ٹوکن', statBooked: 'بک شدہ مریض', statNotArr: 'بک شدہ (نہیں آئے)', statPending: 'پینڈنگ', statComplete: 'مکمل',
   msgTitle: '💬 WhatsApp پیغامات',
-  msgSub: 'نیچے کسی پیغام پر ٹیپ کریں، پھر جام پور یا ڈی جی خان منتخب کریں — اس کلینک کا پیغام نیچے کھل کر ایڈٹ ہو جائے گا۔',
+  msgSub: 'پیغام پر ٹیپ کریں، کلینک منتخب کریں، ایڈٹ کریں۔',
   msgGreet: '💬 سلامی پیغام (اپوائنٹمنٹ کنفرم)', msgShare: '🎟 ٹوکن شیئر پیغام (مریض WhatsApp پر بھیجتا ہے)',
   msgThanks: '🙏 شکریہ پیغام (وزٹ مکمل)', msgMissed: '❓ نہ آنے کا پیغام (مریض نہیں آ سکا)',
   msgPickClinic: 'کس کلینک کا پیغام تبدیل کرنا ہے؟',
@@ -423,21 +423,22 @@ const CONTROL_TIPS = {
 let lang = localStorage.getItem('site-lang') || 'mix';
 let clinic = 'jampur';
 let adminToken = loadSession();
-// "Remember me" sessions live in localStorage (they survive the browser
-// closing); without it the session lives in sessionStorage and ends with
-// the browser session — like the original. The old 'admin_token' key is
-// still read once, for sessions saved by the earlier package.
+// Build 6 — Remember Me, corrected by Faisal (2026-12-10): it remembers the
+// Gmail ONLY (prefilled next time). The password is never saved and must be
+// typed fresh every time, and the login is NEVER kept: the session token
+// lives in sessionStorage only and ends when the tab/browser closes.
+// Any kept login left in localStorage by Build 5 is dropped on load.
 function loadSession() {
   try {
-    return localStorage.getItem('admin_session') || sessionStorage.getItem('admin_session') || localStorage.getItem('admin_token') || '';
+    localStorage.removeItem('admin_session'); localStorage.removeItem('admin_token');
+    return sessionStorage.getItem('admin_session') || '';
   } catch (e) { return ''; }
 }
-function storeSession(token, remember) {
+function storeSession(token) {
   try {
-    localStorage.removeItem('admin_session'); sessionStorage.removeItem('admin_session'); localStorage.removeItem('admin_token');
-    if (remember) localStorage.setItem('admin_session', token);
-    else sessionStorage.setItem('admin_session', token);
-  } catch (e) { try { localStorage.setItem('admin_token', token); } catch (_) { /* ignore */ } }
+    localStorage.removeItem('admin_session'); localStorage.removeItem('admin_token');
+    sessionStorage.setItem('admin_session', token);
+  } catch (e) { /* ignore */ }
 }
 function clearSession() {
   try { localStorage.removeItem('admin_session'); sessionStorage.removeItem('admin_session'); localStorage.removeItem('admin_token'); } catch (e) { /* ignore */ }
@@ -698,28 +699,9 @@ function waLink(phone, text) { return `https://wa.me/${String(phone).replace(/^0
 function smsLink(phone, text) { const sep = /iPhone|iPad/.test(navigator.userAgent) ? '&body=' : '?body='; return `sms:${phone}${sep}${encodeURIComponent(text)}`; }
 function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
 
-// ---- Splash: 20 falling flowers (original positions/sizes/colours) + tap to skip ----
+// ---- Splash: clean professional welcome (Build 6 — flowers removed) + tap to skip ----
 (function () {
-  const FALLING = [
-    ['3%', '28px', '#fda4af', '3.4s', '0s'], ['9%', '20px', '#fbcfe8', '2.9s', '0.7s'],
-    ['15%', '32px', '#fde68a', '3.8s', '1.4s'], ['21%', '24px', '#fecdd3', '3.1s', '0.3s'],
-    ['27%', '20px', '#f9a8d4', '2.7s', '1.9s'], ['33%', '28px', '#fef3c7', '3.6s', '1.1s'],
-    ['39%', '24px', '#fda4af', '3.0s', '2.3s'], ['45%', '32px', '#fbcfe8', '3.9s', '0.5s'],
-    ['51%', '20px', '#fde68a', '2.8s', '1.6s'], ['57%', '28px', '#fecdd3', '3.3s', '0.9s'],
-    ['63%', '24px', '#f9a8d4', '3.5s', '2.1s'], ['69%', '20px', '#fef3c7', '2.9s', '0.2s'],
-    ['75%', '32px', '#fda4af', '3.7s', '1.3s'], ['81%', '24px', '#fbcfe8', '3.2s', '1.8s'],
-    ['87%', '28px', '#fde68a', '3.4s', '0.6s'], ['93%', '20px', '#fecdd3', '2.8s', '2.5s'],
-    ['12%', '24px', '#fef3c7', '3.6s', '2.7s'], ['48%', '24px', '#fecdd3', '3.1s', '2.9s'],
-    ['66%', '28px', '#fbcfe8', '3.8s', '3.1s'], ['90%', '24px', '#f9a8d4', '3.3s', '3.3s'],
-  ];
-  const box = $('#fallingFlowers');
-  if (box) FALLING.forEach(f => {
-    const s = document.createElement('span'); s.className = 'flower'; s.textContent = '✿';
-    s.style.left = f[0]; s.style.fontSize = f[1]; s.style.color = f[2];
-    s.style.animationDuration = f[3]; s.style.animationDelay = f[4];
-    box.appendChild(s);
-  });
-  setTimeout(() => { const el = $('#splash'); if (el) el.remove(); }, 3700);
+  setTimeout(() => { const el = $('#splash'); if (el) el.remove(); }, 2400);
   on('splash', 'click', () => { const el = $('#splash'); if (el) el.remove(); });
 })();
 
@@ -1034,8 +1016,12 @@ function doLogout() {
 }
 function openLogin() {
   $('#loginModal').classList.remove('hidden');
+  // Gmail is prefilled ONLY if Remember Me was ticked on the last login.
+  // Password is always empty — it is typed fresh every time, never saved.
+  $('#lgPass').value = '';
   const saved = localStorage.getItem('admin_email');
   if (saved) { $('#lgEmail').value = saved; $('#lgRemember').checked = true; }
+  else { $('#lgEmail').value = ''; $('#lgRemember').checked = false; }
 }
 onClick('loginClose', () => { const m = $('#loginModal'); if (m) m.classList.add('hidden'); });
 onClick('forgotBtn', () => { const b = $('#forgotBox'); if (b) b.classList.toggle('hidden'); });
@@ -1199,7 +1185,7 @@ async function completeLoginIfLocated() {
   if (!ok) return; // gate is showing; Try Again resumes from here
   const p = pendingLogin; pendingLogin = null;
   if (!p) return;
-  adminToken = p.token; storeSession(adminToken, p.remember);
+  adminToken = p.token; storeSession(adminToken); // session only — never kept (see loadSession)
   if (p.remember) localStorage.setItem('admin_email', p.email); else localStorage.removeItem('admin_email');
   showAdmin();
 }

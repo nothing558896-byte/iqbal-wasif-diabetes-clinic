@@ -1,24 +1,21 @@
 <!DOCTYPE html>
-<html lang="ur" data-build="5"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Build 5 — 2026-12-07: duplicate-token fix + admin notifications + coloured stat tiles + WhatsApp Messages editor + 11-digit / max-3 / same-name rules. -->
+<html lang="ur" data-build="6"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Build 6 — 2026-12-10: sequential tokens (smallest free from 11) + professional theme + short text. -->
 <title>Iqbal Wasif Diabetes Clinic — Jampur &amp; DG Khan</title>
 <meta name="description" content="Dr Wasif Iqbal Diabetes Clinic — online token booking, Jampur 8am-2pm, DG Khan 4pm-9pm, Sunday closed. Call 0333 3162692.">
-<meta name="theme-color" content="#0b5563">
-<link rel="stylesheet" href="/style.css?v=5"></head>
+<meta name="theme-color" content="#0e4a5e">
+<link rel="stylesheet" href="/style.css?v=6"></head>
 <body>
 <div id="siteView">
 <div id="splash" role="presentation">
-  <div id="fallingFlowers" aria-hidden="true" style="position:absolute;inset:0;overflow:hidden;pointer-events:none"></div>
-  <div class="side left" aria-hidden="true"><span style="font-size:36px;color:#fda4af">✿</span><span class="late" style="font-size:28px;color:#fde68a">✿</span><span style="font-size:40px;color:#fbcfe8">✿</span><span class="late" style="font-size:28px;color:#fecdd3">✿</span><span style="font-size:36px;color:#fef3c7">✿</span></div>
-  <div class="side right" aria-hidden="true"><span class="late" style="font-size:32px;color:#fde68a">✿</span><span style="font-size:40px;color:#fecdd3">✿</span><span class="late" style="font-size:28px;color:#f9a8d4">✿</span><span style="font-size:36px;color:#fda4af">✿</span><span class="late" style="font-size:32px;color:#fef3c7">✿</span></div>
   <div class="content">
     <img src="/clinic-emblem.jpg" alt="Dr. Wasif — Diabetes Centre">
     <p class="salam" dir="rtl" lang="ur">السلام علیکم</p>
     <p class="khush" dir="rtl" lang="ur">خوش آمدید</p>
-    <p class="line"><span style="color:#fda4af">♥</span><span id="welcomeLine1">Dr. Wasif Iqbal Diabetes Clinic mein</span><span style="color:#fda4af">♥</span></p>
-    <p class="line2" id="welcomeLine2">aap ko dil se khush aamdeed kehte hain</p>
+    <p class="line"><span id="welcomeLine1">Dr. Wasif Iqbal Diabetes Clinic</span></p>
+    <p class="line2" id="welcomeLine2">khush aamdeed</p>
     <p class="places">Jampur · DG Khan</p>
-    <p class="tap" id="welcomeTap">Aage badhne ke liye kahin bhi tap karein</p>
+    <p class="tap" id="welcomeTap">Aage badhne ke liye tap karein</p>
   </div>
 </div>
 
@@ -47,7 +44,7 @@
   <div class="card">
     <p class="kicker" data-i="bookKicker">Online Token Booking</p>
     <h1 class="title" data-i="bookTitle">Book Online Token</h1>
-    <p class="sub" data-i="bookSubtitle">Sirf naam aur phone number likhein — aap ko foran token number aur us ka time mil jayega.</p>
+    <p class="sub" data-i="bookSubtitle">Naam aur phone likhein — token aur time foran milega.</p>
     <form id="bookForm">
       <div class="field"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:8px" data-i="chooseClinic">Clinic choose karein</span>
         <button type="button" class="clinic-trigger" id="clinicTrigger"><span class="ct-main"><b id="ctName">Jampur</b><span id="ctTime">8:00 AM – 2:00 PM</span></span><span class="ct-chev">⌄</span></button>
@@ -66,8 +63,8 @@
         <div id="weekdayHint" class="weekday-hint hidden"></div>
       </div>
       <div class="field"><span style="display:block;font-size:14px;font-weight:600;margin-bottom:8px" data-i="yourToken">Aap ko ye token milega</span>
-        <div id="nextBox"><div class="next-box"><p class="k" data-i="nextKicker">Abhi ye token number mil raha hai</p><p class="n" id="nextNum">—</p><p class="t" id="nextTime"></p><p class="note" id="nextNote" data-i="nextNote">Neeche booking karein — aap ko yehi agla number milega.</p></div></div>
-        <p class="note" data-i="onlineNote">Online token 11 number se shuru hote hain — pehle 10 token sirf clinic par aane walon ke liye hain.</p>
+        <div id="nextBox"><div class="next-box"><p class="k" data-i="nextKicker">Abhi ye token number mil raha hai</p><p class="n" id="nextNum">—</p><p class="t" id="nextTime"></p><p class="note" id="nextNote" data-i="nextNote">Yehi agla number milega.</p></div></div>
+        <p class="note" data-i="onlineNote">Online token 11 se shuru — pehle 10 sirf clinic par.</p>
       </div>
       <div class="field"><div class="err hidden" id="formErr"></div><button class="btn" type="submit" data-i="getToken">Get My Token</button></div>
     </form>
@@ -79,7 +76,7 @@
   <div class="card">
     <p class="kicker" data-i="checkKicker">Apni Booking Check Karein</p>
     <h2 class="title" data-i="checkTitle">Apna Token Check Karein</h2>
-    <p class="sub" data-i="checkSubtitle">Jis phone number se booking ki thi, wahi number likhein — aap ka token number, clinic aur time yahin show ho jayega.</p>
+    <p class="sub" data-i="checkSubtitle">Booking wala phone number likhein — token yahin milega.</p>
     <form id="checkForm" style="margin-top:16px;display:flex;gap:8px">
       <input id="checkPhone" placeholder="03XX XXXXXXX" dir="ltr" inputmode="tel" autocomplete="tel" style="flex:1;min-width:0">
       <button class="btn" id="checkBtn" type="submit" style="width:auto;flex-shrink:0">🔍 <span data-i="checkBtn">Check Karein</span></button>
@@ -109,7 +106,7 @@
   </div>
   <div class="call-card"><h3 data-i="callWhatsapp">Call / WhatsApp</h3>
     <div class="nums"><a href="tel:+923333162692">📞 <span dir="ltr">0333 3162692</span></a><a href="tel:+923356091111">📞 <span dir="ltr">0335 6091111</span></a></div>
-    <p class="sub" style="margin-top:12px" data-i="locBlurb">Dr. Wasif Iqbal — ڈاکٹر واصف اقبال شوگر سنٹر. Diabetes (sugar) ke mareezon ki dekh bhaal, dono clinics par.</p>
+    <p class="sub" style="margin-top:12px" data-i="locBlurb">Diabetes (sugar) ki dekh bhaal — dono clinics par.</p>
   </div>
 </section>
 
@@ -119,7 +116,7 @@
     <img src="/clinic-emblem.jpg" alt="Dr. Wasif Iqbal — Diabetes Centre, clinic ki photo" loading="lazy">
     <div class="pad">
       <h3>Dr. Wasif Iqbal</h3>
-      <p class="sub" style="margin-top:4px;line-height:1.6" data-i="aboutText">Iqbal Wasif Diabetes Clinic — ڈاکٹر واصف اقبال شوگر سنٹر. Sugar (diabetes) ke mareezon ki mukammal dekh bhaal: sugar checkup, reports ki rehnumai, dawai aur khurak (diet) ka mansooba — Jampur aur DG Khan, dono clinics par.</p>
+      <p class="sub" style="margin-top:4px;line-height:1.6" data-i="aboutText">Sugar (diabetes) ki mukammal dekh bhaal — checkup, reports, dawai aur diet — Jampur aur DG Khan.</p>
       <div class="chips"><span data-i="chipJampur">Jampur · 8:00 AM – 2:00 PM</span><span data-i="chipDgkhan">DG Khan · 4:00 PM – 9:00 PM</span><span data-i="daysLine">Monday – Saturday · Sunday Closed</span></div>
       <a href="#book" class="btn" style="display:inline-block;width:auto;margin-top:16px;text-decoration:none" data-i="menuBook">Book Online Token</a>
     </div>
@@ -128,11 +125,11 @@
 
 <section id="tests">
   <h2 class="sec"><span class="ico">🧪</span><span data-i="testsTitle">Tests &amp; Sugar Guide</span></h2>
-  <p class="sub" style="margin-top:8px;line-height:1.6" data-i="testsIntro">Apni reports khud samjhein — HbA1c aur sugar tests ki normal values neeche di gayi hain. Ye aam maloomat hain; aakhri tashkhees (diagnosis) aap ki reports dekh kar doctor hi karega.</p>
-  <div class="guide-photo"><img src="/glucose-test.jpg" alt="Glucometer se ungli par blood sugar test" loading="lazy"><p data-i="photoCaption">Ghar par glucometer se sugar check karna aasan hai — apni readings likh kar rakhein aur clinic aate waqt saath laayein.</p></div>
+  <p class="sub" style="margin-top:8px;line-height:1.6" data-i="testsIntro">Reports khud samjhein — HbA1c aur sugar ki normal values neeche hain. Aakhri faisla doctor karega.</p>
+  <div class="guide-photo"><img src="/glucose-test.jpg" alt="Glucometer se ungli par blood sugar test" loading="lazy"><p data-i="photoCaption">Ghar par sugar check karein — readings likh kar clinic laayein.</p></div>
 
   <div class="card" style="margin-top:16px"><h3>HbA1c Test</h3>
-    <p class="sub" style="line-height:1.6" data-i="hba1cText">HbA1c aap ki pichle 2–3 mahine ki average sugar batata hai. Ye diabetes ka sab se ahem test hai — sugar ke mareez ko ye har 3 mahine baad karwana chahiye.</p>
+    <p class="sub" style="line-height:1.6" data-i="hba1cText">HbA1c pichle 2–3 mahine ki average sugar batata hai — har 3 mahine baad karwayein.</p>
     <div class="range-box">
       <div><span class="lbl" data-i="normal">Normal</span><span class="tone ok" data-i="below57">5.7% se kam</span></div>
       <div><span class="lbl" data-i="preDiabetesLong">Pre-Diabetes (khatre ki hadd)</span><span class="tone warn">5.7% – 6.4%</span></div>
@@ -152,7 +149,7 @@
   </div>
 
   <div class="report-card"><h3>🔍 <span data-i="reportTitle">Apni Report ki Value Check Karein</span></h3>
-    <p class="sub" style="line-height:1.6" data-i="reportIntro">Apni lab report par jo number likha hai, woh yahan likh kar Search karein — hum bata denge ke aap ki value kis range mein aati hai: normal, pre-diabetes ya diabetes.</p>
+    <p class="sub" style="line-height:1.6" data-i="reportIntro">Report wala number likhein — hum bata denge: normal, pre-diabetes ya diabetes.</p>
     <div class="test-pick" id="rcPick" role="group" aria-label="Test">
       <button type="button" data-test="hba1c" class="on">HbA1c<small>%</small></button>
       <button type="button" data-test="fasting"><span data-i="testFasting">Fasting Sugar</span><small>mg/dL</small></button>
@@ -185,10 +182,10 @@
 
 <button id="guiderBtn" class="dot" title="Guider" aria-label="Guider se poochhein"></button>
 <div id="guiderPanel" role="dialog" aria-label="Guider">
-  <div class="g-head"><div class="who"><span class="av">✦<span class="dot"></span></span><div><h3>Guider</h3><p data-i="aiSubtitle">Clinic ka guider — token, timing aur sugar ki maloomat</p></div></div><button class="g-close" id="gClose" aria-label="Close">✕</button></div>
+  <div class="g-head"><div class="who"><span class="av">✦<span class="dot"></span></span><div><h3>Guider</h3><p data-i="aiSubtitle">Token · Timing · Sugar</p></div></div><button class="g-close" id="gClose" aria-label="Close">✕</button></div>
   <div id="guiderMsgs"><div class="msg ai" id="guiderWelcome"></div></div>
   <div id="chips" style="padding:0 12px 8px"></div>
-  <div class="g-foot"><div class="row2"><input id="gInput" placeholder="Apna sawal likhein…"><button class="icon-btn" id="gMic" aria-label="Mic">🎤</button><button class="icon-btn send" id="gSend" aria-label="Send">➤</button></div><p class="disc" data-i="aiDisclaimer">Ye sirf aam maloomat hai — ilaaj ka faisla doctor hi karega.</p></div>
+  <div class="g-foot"><div class="row2"><input id="gInput" placeholder="Apna sawal likhein…"><button class="icon-btn" id="gMic" aria-label="Mic">🎤</button><button class="icon-btn send" id="gSend" aria-label="Send">➤</button></div><p class="disc" data-i="aiDisclaimer">Aam maloomat — ilaaj ka faisla doctor karega.</p></div>
 </div>
 </div><!-- /siteView -->
 
@@ -217,7 +214,7 @@
   <main class="admin-main">
     <section id="histSec" class="hidden">
       <div class="hist-top"><h2 class="sec" id="histTitle">📜 History — Pichhle Din</h2><div style="display:flex;gap:8px;flex-shrink:0"><button type="button" id="histChange" class="btn small" style="width:auto" data-i="histChange">Change Clinic</button><button type="button" id="histClose" class="btn small ghost" style="width:auto">✕ Band Karein</button></div></div>
-      <p class="sub">Jis din ke patients dekhne hain, us date par tap karein — woh din register ki tarah khul jayega.</p>
+      <p class="sub">Date par tap karein — woh din register ki tarah khul jayega.</p>
       <div id="histList" class="hist-list"></div>
     </section>
     <div id="adminLoading" class="hidden"><p class="loading">Register load ho raha hai…</p></div>
@@ -229,7 +226,7 @@
     <div id="adminBody" class="hidden">
       <div class="hl-box">
         <p class="hl-t" data-i="guideTitle">Register Guide</p>
-        <p data-i="guideText">All changes made here apply to the patient site instantly. Token times and WhatsApp messages are generated from the Settings and Time Table below.</p>
+        <p data-i="guideText">Yahan ki tabdeeli patient site par foran lagti hai.</p>
         <div class="lg">
           <span><i class="dot" style="background:#111"></i><span data-i="lgNotArr">Not Arrived</span></span>
           <span><i class="dot" style="background:var(--danger)"></i><span data-i="lgPend">Pending — Arrived</span></span>
@@ -253,7 +250,7 @@
       </div>
       <form id="settingsForm" class="card" style="margin-top:16px">
         <h2 class="card-h" data-i="setTitle">⚙️ Daily Token Settings</h2>
-        <p class="sub" data-i="setSub">Daily token limit for each clinic.</p>
+        <p class="sub" data-i="setSub">Har clinic ke din ke token.</p>
         <div class="row" style="margin-top:12px">
           <div><label for="totJ" data-i="totJ">Jampur — tokens per day</label><input id="totJ" inputmode="numeric" autocomplete="off"></div>
           <div><label for="totD" data-i="totD">DG Khan — tokens per day</label><input id="totD" inputmode="numeric" autocomplete="off"></div>
@@ -272,12 +269,12 @@
       <div class="reg-list" id="register"></div>
       <section class="tt-sec">
         <h2 class="sec" data-i="ttTitle">🕐 Time Table</h2>
-        <p class="sub" data-i="ttSub">Token ranges and their times — for both clinics.</p>
+        <p class="sub" data-i="ttSub">Token ranges aur un ke times — dono clinics.</p>
         <div id="timeTable" class="tt-wrap"></div>
       </section>
       <section class="msg-sec">
         <h2 class="sec" data-i="msgTitle">💬 WhatsApp Messages</h2>
-        <p class="sub" data-i="msgSub">Tap a message below, then choose Jampur or DG Khan — that clinic’s message will open underneath for editing.</p>
+        <p class="sub" data-i="msgSub">Message par tap karein, clinic chunein, edit karein.</p>
         <div id="msgList" class="msg-list"></div>
         <div id="msgClinicPick" class="hidden"></div>
         <div id="msgEditor" class="hidden"></div>
@@ -289,7 +286,7 @@
 <div id="loginModal" class="hidden"><div class="box"><h2 data-i="loginTitle">Admin Login</h2>
 <form id="loginForm"><label data-i="lblEmail">Admin Email</label><input id="lgEmail" type="email" autocomplete="off"><label style="margin-top:10px" data-i="lblPass">Password</label><input id="lgPass" type="password" autocomplete="off"><label style="display:flex;gap:8px;align-items:center;margin-top:10px"><input type="checkbox" id="lgRemember" style="width:auto"> <span data-i="rememberT">Remember me</span></label><button class="btn" type="submit" style="margin-top:12px" data-i="loginBtn">Login</button></form>
 <button class="btn ghost" id="forgotBtn" style="margin-top:8px" data-i="forgotT">Forgot Password</button>
-<div id="forgotBox" class="hidden" style="margin-top:10px"><p class="muted" data-i="forgotText">A 6-digit verification code will be sent to the admin email address. The code is valid for 10 minutes.</p><button class="btn small" id="sendOtp" data-i="sendCode">Send Code</button><div class="row" style="margin-top:8px"><input id="otpCode" placeholder="OTP"><input id="newPass" type="password" placeholder="New password"></div><button class="btn small" id="resetBtn" style="margin-top:8px" data-i="resetBtn">Set New Password &amp; Login</button></div>
+<div id="forgotBox" class="hidden" style="margin-top:10px"><p class="muted" data-i="forgotText">6-digit code admin email par bheja jayega — 10 minute ke liye valid.</p><button class="btn small" id="sendOtp" data-i="sendCode">Send Code</button><div class="row" style="margin-top:8px"><input id="otpCode" placeholder="OTP"><input id="newPass" type="password" placeholder="New password"></div><button class="btn small" id="resetBtn" style="margin-top:8px" data-i="resetBtn">Set New Password &amp; Login</button></div>
 <div class="muted" id="loginErr" style="margin-top:8px"></div>
 <button class="btn ghost" id="loginClose" style="margin-top:8px" data-i="cancelT">Cancel</button></div></div>
 
@@ -298,7 +295,7 @@
      first, then the panel. -->
 <div id="locGate" class="hidden"><div class="box">
   <h2 data-i="locGateTitle">Location Required</h2>
-  <p class="sub" style="line-height:1.6" data-i="locGateText">Location must be turned on before the Admin Panel opens, so the LIVE list can show which admin is online and from where. Only an approximate area is shown — never an exact address.</p>
+  <p class="sub" style="line-height:1.6" data-i="locGateText">Admin Panel se pehle Location on karein — LIVE list ke liye. Sirf area dikhta hai, exact address nahi.</p>
   <ul class="loc-steps">
     <li data-i="locStep1">Turn on your phone Location / GPS.</li>
     <li data-i="locStep2">In Chrome: Site settings → Location → Allow.</li>
@@ -327,4 +324,4 @@
   <button type="button" class="sheet-opt" id="histPickD"><span><b>DG Khan</b><small>4:00 PM – 9:00 PM</small></span><span class="tick">✓</span></button>
   <button type="button" class="btn ghost sheet-cancel" id="histSheetCancel" data-i="cancelT">Cancel</button>
 </div>
-<script src="/app.js?v=5"></script></body></html>
+<script src="/app.js?v=6"></script></body></html>
